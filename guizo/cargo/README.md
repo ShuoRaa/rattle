@@ -4,13 +4,13 @@ This runs the tests of a program, times it, shows which lines ran, looks for inp
 
 **None of its commands proves anything.** A test tries the inputs that somebody wrote. A proof covers every input, and [`guizo prove`](../toolchain/README.md) is the command that checks one. When a test, a measurement or a build here ends well, the command says that nothing was proved.
 
-| | |
-|---|---|
-| Origin | [openrattleorg/rattle](https://github.com/openrattleorg/rattle), the folder `stack/cargo-rattle` |
-| Commit | `a0582d826dd6f805ca2345c12ac156852eceab3c` |
-| Licence | Apache-2.0, in [LICENSE](LICENSE) |
-| Level | PORTED. It is a program in Python, and no proof is about it |
-| Tests | The ones that came with it, without those [named below](#what-was-left-out), and [`test_guizo.py`](tests/test_guizo.py) |
+<!-- A list, because a table of these cells is wider than the page. -->
+
+- **Origin**<br>[openrattleorg/rattle](https://github.com/openrattleorg/rattle), the folder `stack/cargo-rattle`
+- **Commit**<br>`a0582d826dd6f805ca2345c12ac156852eceab3c`
+- **Licence**<br>Apache-2.0, in [LICENSE](LICENSE)
+- **Level**<br>PORTED. It is a program in Python, and no proof is about it
+- **Tests**<br>The ones that came with it, without those [named below](#what-was-left-out), and [`test_guizo.py`](tests/test_guizo.py)
 
 ## Use it
 

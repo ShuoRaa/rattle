@@ -300,8 +300,11 @@ def _shown_by(it: Feature) -> str:
 
 
 def _row(it: Feature, origins: dict[str, str]) -> str:
-    cells = (it.name, it.state, _shown_by(it), origins[it.origin], it.note)
-    return "|" + "".join(f" {bars} |" if (bars := cell.replace("|", "\\|")) else " |" for cell in cells)
+    """An item of a list and not a row of a table: the names of the tests made most of the tables wider than the page."""
+    parts = [f"- **{it.name}**: {it.state}", f"**Shown by:** {_shown_by(it)}"]
+    if origins[it.origin]:
+        parts.append(f"**From:** {origins[it.origin]}")
+    return "<br>".join(parts + [it.note] * bool(it.note))
 
 
 def page(areas: list[Area], rows: list[Feature], ran: dict[str, Run], ports: Iterable[Port], repos: dict[str, str]) -> str:
@@ -329,7 +332,7 @@ def page(areas: list[Area], rows: list[Feature], ran: dict[str, Run], ports: Ite
         "[What is guaranteed](GUARANTEES.md) says what is proved and what is only tested.",
         "",
         f"Most of this is not our work. Of the {len(works)} that work, {rattle} came with Rattle, which Anthropic wrote, "
-        f"{own} were made here, and {len(works) - rattle - own} came from other projects. The column **From** says it for "
+        f"{own} were made here, and {len(works) - rattle - own} came from other projects. **From** says it for "
         "each row.",
         "",
         "`registry-check` compares this list with the tree on every change. It fails when a file that a row names is gone or "
@@ -341,6 +344,6 @@ def page(areas: list[Area], rows: list[Feature], ran: dict[str, Run], ports: Ite
         *(f"| [{kind}]({ran[kind].url}) | {what}. [Record](../measurements/{ran[kind].record}) |" for kind, what in RUNS.items() if any(it.run == kind for it in rows)),
     ]
     for area in areas:
-        lines += ["", f"## {area.name}", "", "| What | State | Shown by | From | Note |", "|---|---|---|---|---|"]
+        lines += ["", f"## {area.name}", ""]
         lines += [_row(it, origins) for it in sorted(rows, key=lambda it: STATES.index(it.state)) if it.area == area.id]
     return "\n".join(lines) + "\n"

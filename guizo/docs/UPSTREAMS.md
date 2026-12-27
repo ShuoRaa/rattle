@@ -28,13 +28,13 @@ Guizo follows other projects on purpose and continuously. The list is [registry/
 
 `python3 guizo/tools/run.py watch` asks the forge about every repository in one request per 40 entries, writes a snapshot and compares it with [registry/snapshots/latest.json](../registry/snapshots/latest.json).
 
-| Event | Meaning | What to do |
-|---|---|---|
-| BASE_MOVED | Rattle's head is no longer the fork's base. | Read the upstream change. Fast-forward `upstream-main`. Open a pull request that merges it into `main`, and let the provenance guard and the builds judge it. Move the base tag and `base_commit` only in that pull request. |
-| HEAD_MOVED, NEW_RELEASE | A followed project changed. | Review it at the entry's cadence and record what matters in [RESEARCH.md](RESEARCH.md). |
-| LICENSE_CHANGED, LICENSE_MISMATCH | The licence on the forge differs from before, or from the registry. | Stop any port from that project until [LICENSE_POLICY.md](LICENSE_POLICY.md) is satisfied again. |
-| ARCHIVED, MISSING, RENAMED | The project stopped, vanished or moved. | Update the entry, with `gone` for one that vanished. Take its links off the pages, and keep the name of the authors wherever the fork has work of theirs. Decide whether a mirror or a replacement is needed. |
-| BACK | A project that the registry calls gone resolves again. | Read what is there now, and take `gone` out. |
+<!-- A list, because a table of these cells is wider than the page. Each item starts with: Event. -->
+
+- **BASE_MOVED**<br>**Meaning:** Rattle's head is no longer the fork's base.<br>**What to do:** Read the upstream change. Fast-forward `upstream-main`. Open a pull request that merges it into `main`, and let the provenance guard and the builds judge it. Move the base tag and `base_commit` only in that pull request.
+- **HEAD_MOVED, NEW_RELEASE**<br>**Meaning:** A followed project changed.<br>**What to do:** Review it at the entry's cadence and record what matters in [RESEARCH.md](RESEARCH.md).
+- **LICENSE_CHANGED, LICENSE_MISMATCH**<br>**Meaning:** The licence on the forge differs from before, or from the registry.<br>**What to do:** Stop any port from that project until [LICENSE_POLICY.md](LICENSE_POLICY.md) is satisfied again.
+- **ARCHIVED, MISSING, RENAMED**<br>**Meaning:** The project stopped, vanished or moved.<br>**What to do:** Update the entry, with `gone` for one that vanished. Take its links off the pages, and keep the name of the authors wherever the fork has work of theirs. Decide whether a mirror or a replacement is needed.
+- **BACK**<br>**Meaning:** A project that the registry calls gone resolves again.<br>**What to do:** Read what is there now, and take `gone` out.
 
 The committed snapshot changes only through a reviewed pull request, so every review of the upstreams leaves a trace in history.
 

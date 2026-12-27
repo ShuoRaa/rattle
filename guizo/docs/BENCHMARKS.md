@@ -4,21 +4,21 @@
 
 This project has measured five things: the build of the AnTT checker, five times on x86-64, on machines with four different processor models, and twice on ARM64; the bootstrap of the compiler, once to the end, once until the limit of the run stopped it, and once to the end from the state of that stopped run; the build of the compiler with one that is already built, once from each of three sources; the proofs of two small programs with the logic and the library below them, in three runs; and the speed of two programs that other people wrote, next to Rust and C, in two runs. Every other performance figure in its documents is DOCUMENTED UPSTREAM and cites where upstream states it. Dates and times on this page are UTC.
 
-| Figure | Value | Label | Source |
-|---|---|---|---|
-| Build of AnTT on a free hosted machine | 760, 759, 749, 939 and 976 seconds, one run each | MEASURED | [The build of the checker](#the-build-of-the-checker) |
-| Build of AnTT on a free hosted ARM64 machine | 563 and 603 seconds, one run each | MEASURED | [On ARM64](#on-arm64) |
-| Bootstrap of the compiler on a free hosted machine | 14,682 seconds, one run | MEASURED | [The bootstrap of the compiler](#the-bootstrap-of-the-compiler) |
-| The same bootstrap on another free hosted machine | Not finished in 19,200 seconds, one run: stage 1 alone took 16,432 | MEASURED | [The second run](#the-second-run-which-did-not-finish) |
-| The same bootstrap, resumed from the stopped run on a third machine | Stages 2 to 5 in 3,132 seconds, one run, and a compiler with the same bytes as the first | MEASURED | [The resumed second build](#the-resumed-second-build) |
-| Build of the compiler with one that is already built, on a free hosted machine | 2,436, 2,432 and 3,646 seconds, one run from each of three sources | MEASURED | [The builds with a compiler for stage 1](#the-builds-with-a-compiler-for-stage-1) |
-| Two programs of other people, against Rust | Between 1.06 and 1.62 times Rust's time in two runs, and 6.4 and 6.7 times in a loop that Rust turns into vector instructions | MEASURED | [The programs that it makes](#the-programs-that-it-makes-next-to-those-of-rust-and-c) |
-| Build of AnTT | About 15 minutes and 9 GiB of memory | DOCUMENTED UPSTREAM | `antt/README.md:59` |
-| Bootstrap of the compiler | Four to six hours on 12 cores with 32 GiB | DOCUMENTED UPSTREAM | `rattle/README.md:55` |
-| Build of the compiler with one that is already built | About 45 minutes | DOCUMENTED UPSTREAM | `rattle/README.md:62` |
-| First build of the logic and standard library with an existing compiler | About 5 minutes on 12 cores | DOCUMENTED UPSTREAM | `rattle/README.md:38` |
-| The same, as far as a small program needs it, on a free hosted machine | 645 and 509 seconds with upstream's `cat`, and 769 with the fork's `installments`, in three runs | MEASURED | [SMALL_PROGRAM.md](SMALL_PROGRAM.md#what-else-was-proved-on-the-way) |
-| The compiler's tests | About 90 and 45 minutes on 12 cores | DOCUMENTED UPSTREAM | `rattle/README.md:66` |
+<!-- A list, because a table of these cells is wider than the page. Each item starts with: Figure. -->
+
+- **Build of AnTT on a free hosted machine**<br>**Value:** 760, 759, 749, 939 and 976 seconds, one run each<br>**Label:** MEASURED · **Source:** [The build of the checker](#the-build-of-the-checker)
+- **Build of AnTT on a free hosted ARM64 machine**<br>**Value:** 563 and 603 seconds, one run each<br>**Label:** MEASURED · **Source:** [On ARM64](#on-arm64)
+- **Bootstrap of the compiler on a free hosted machine**<br>**Value:** 14,682 seconds, one run · **Label:** MEASURED · **Source:** [The bootstrap of the compiler](#the-bootstrap-of-the-compiler)
+- **The same bootstrap on another free hosted machine**<br>**Value:** Not finished in 19,200 seconds, one run: stage 1 alone took 16,432<br>**Label:** MEASURED · **Source:** [The second run](#the-second-run-which-did-not-finish)
+- **The same bootstrap, resumed from the stopped run on a third machine**<br>**Value:** Stages 2 to 5 in 3,132 seconds, one run, and a compiler with the same bytes as the first<br>**Label:** MEASURED · **Source:** [The resumed second build](#the-resumed-second-build)
+- **Build of the compiler with one that is already built, on a free hosted machine**<br>**Value:** 2,436, 2,432 and 3,646 seconds, one run from each of three sources<br>**Label:** MEASURED<br>**Source:** [The builds with a compiler for stage 1](#the-builds-with-a-compiler-for-stage-1)
+- **Two programs of other people, against Rust**<br>**Value:** Between 1.06 and 1.62 times Rust's time in two runs, and 6.4 and 6.7 times in a loop that Rust turns into vector instructions<br>**Label:** MEASURED · **Source:** [The programs that it makes](#the-programs-that-it-makes-next-to-those-of-rust-and-c)
+- **Build of AnTT**<br>**Value:** About 15 minutes and 9 GiB of memory<br>**Label:** DOCUMENTED UPSTREAM · **Source:** `antt/README.md:59`
+- **Bootstrap of the compiler**<br>**Value:** Four to six hours on 12 cores with 32 GiB<br>**Label:** DOCUMENTED UPSTREAM · **Source:** `rattle/README.md:55`
+- **Build of the compiler with one that is already built**<br>**Value:** About 45 minutes · **Label:** DOCUMENTED UPSTREAM · **Source:** `rattle/README.md:62`
+- **First build of the logic and standard library with an existing compiler**<br>**Value:** About 5 minutes on 12 cores · **Label:** DOCUMENTED UPSTREAM · **Source:** `rattle/README.md:38`
+- **The same, as far as a small program needs it, on a free hosted machine**<br>**Value:** 645 and 509 seconds with upstream's `cat`, and 769 with the fork's `installments`, in three runs<br>**Label:** MEASURED · **Source:** [SMALL_PROGRAM.md](SMALL_PROGRAM.md#what-else-was-proved-on-the-way)
+- **The compiler's tests**<br>**Value:** About 90 and 45 minutes on 12 cores<br>**Label:** DOCUMENTED UPSTREAM · **Source:** `rattle/README.md:66`
 
 The inventory found thin evidence for upstream's claims about the speed of compiled code: one suite with results labelled preliminary and no committed raw timings ([inventory/03-backend-bootstrap-tcb.md](inventory/03-backend-bootstrap-tcb.md), reviewed on 2026-12-21).
 
@@ -28,26 +28,26 @@ Five runs on x86-64, three on 2026-12-20 and two on 2026-12-21, and two on ARM64
 
 Common to the five runs on x86-64:
 
-| Fact | Value |
-|---|---|
-| Command | `cargo build --release -p antt -p antt-core` |
-| Sources | Tree `622e065c08bc3f4300aabff45c91902fb0d28b38` of `antt/`, unchanged from the upstream base |
-| Toolchain | `rustc 1.99.0-nightly (d453bdd8f 2026-08-14)`, the one upstream pins |
-| Kind of machine | Hosted runner, a virtual machine on shared hardware, 4 logical processors, 3.0 GiB of swap, Ubuntu 24.04.5 |
-| Result | `antt` of 56,484,992 bytes and `antt-core` of 6,511,096 bytes |
+<!-- A list, because a table of these cells is wider than the page. Each item starts with: Fact. -->
+
+- **Command**<br>**Value:** `cargo build --release -p antt -p antt-core`
+- **Sources**<br>**Value:** Tree `622e065c08bc3f4300aabff45c91902fb0d28b38` of `antt/`, unchanged from the upstream base
+- **Toolchain**<br>**Value:** `rustc 1.99.0-nightly (d453bdd8f 2026-08-14)`, the one upstream pins
+- **Kind of machine**<br>**Value:** Hosted runner, a virtual machine on shared hardware, 4 logical processors, 3.0 GiB of swap, Ubuntu 24.04.5
+- **Result**<br>**Value:** `antt` of 56,484,992 bytes and `antt-core` of 6,511,096 bytes
 
 Each run:
 
-| Fact | First run | Second run | Third run | Fourth run | Fifth run |
-|---|---|---|---|---|---|
-| Processor | AMD EPYC 9V74 | Intel Xeon 6975P-C | Intel Xeon 6975P-C | AMD EPYC 7763 | Intel Xeon Platinum 8573C |
-| Memory | 15.6 GiB | 15.3 GiB | 15.3 GiB | 15.6 GiB | 15.6 GiB |
-| Kernel | Linux 7.0.0-1020-azure | Linux 7.0.0-1018-aws | Linux 7.0.0-1018-aws | Linux 7.0.0-1020-azure | Linux 7.0.0-1020-azure |
-| Wall time | 760 seconds | 759 seconds | 749 seconds | 939 seconds | 976 seconds |
-| Peak memory of the largest single process | 6,295,576 KiB, which is 6.0 GiB | 6,296,716 KiB, which is 6.0 GiB | 6,296,300 KiB, which is 6.0 GiB | 6,295,092 KiB, which is 6.0 GiB | 6,296,984 KiB, which is 6.0 GiB |
-| SHA-256 of `antt` | `db6338550f00bbfe003f36f2dd62b6e70a6ee3c759cdd569335ab763299c853a` | `c3d0705cbf1d3504476573e2cfb597a61d7e4c96e93bf889bdcaf8a9cad948f5` | `aa429237086d1497849e850b362d50de67608709ef7aa66f37411a7702e98e3f` | `54c1b8eaf744870add87cb81374ccb96611491558653e618fb2626b8c261e81b` | `5976ea153c05bb41a5913120d658997d182f062ff9c6bb27410a043b4658e9d2` |
-| Run | [50668799626](https://github.com/cfigueiroa/guizo/actions/runs/50668799626) | [50671592443](https://github.com/cfigueiroa/guizo/actions/runs/50671592443) | [50681582448](https://github.com/cfigueiroa/guizo/actions/runs/50681582448) | [50741560487](https://github.com/cfigueiroa/guizo/actions/runs/50741560487) | [50809303892](https://github.com/cfigueiroa/guizo/actions/runs/50809303892) |
-| Raw data | [measurements/antt-build-run-50668799626.json](../measurements/antt-build-run-50668799626.json) | [measurements/antt-build-run-50671592443.json](../measurements/antt-build-run-50671592443.json) | [measurements/antt-build-run-50681582448.json](../measurements/antt-build-run-50681582448.json) | [measurements/antt-build-run-50741560487.json](../measurements/antt-build-run-50741560487.json) | [measurements/antt-recheck-run-50809303892.json](../measurements/antt-recheck-run-50809303892.json) |
+<!-- A list, because a table of these cells is wider than the page. Each item starts with: Fact. -->
+
+- **Processor**<br>**First run:** AMD EPYC 9V74 · **Second run:** Intel Xeon 6975P-C · **Third run:** Intel Xeon 6975P-C · **Fourth run:** AMD EPYC 7763 · **Fifth run:** Intel Xeon Platinum 8573C
+- **Memory**<br>**First run:** 15.6 GiB · **Second run:** 15.3 GiB · **Third run:** 15.3 GiB · **Fourth run:** 15.6 GiB · **Fifth run:** 15.6 GiB
+- **Kernel**<br>**First run:** Linux 7.0.0-1020-azure · **Second run:** Linux 7.0.0-1018-aws · **Third run:** Linux 7.0.0-1018-aws · **Fourth run:** Linux 7.0.0-1020-azure · **Fifth run:** Linux 7.0.0-1020-azure
+- **Wall time**<br>**First run:** 760 seconds · **Second run:** 759 seconds · **Third run:** 749 seconds · **Fourth run:** 939 seconds · **Fifth run:** 976 seconds
+- **Peak memory of the largest single process**<br>**First run:** 6,295,576 KiB, which is 6.0 GiB<br>**Second run:** 6,296,716 KiB, which is 6.0 GiB<br>**Third run:** 6,296,300 KiB, which is 6.0 GiB<br>**Fourth run:** 6,295,092 KiB, which is 6.0 GiB<br>**Fifth run:** 6,296,984 KiB, which is 6.0 GiB
+- **SHA-256 of `antt`**<br>**First run:** `db6338550f00bbfe003f36f2dd62b6e70a6ee3c759cdd569335ab763299c853a`<br>**Second run:** `c3d0705cbf1d3504476573e2cfb597a61d7e4c96e93bf889bdcaf8a9cad948f5`<br>**Third run:** `aa429237086d1497849e850b362d50de67608709ef7aa66f37411a7702e98e3f`<br>**Fourth run:** `54c1b8eaf744870add87cb81374ccb96611491558653e618fb2626b8c261e81b`<br>**Fifth run:** `5976ea153c05bb41a5913120d658997d182f062ff9c6bb27410a043b4658e9d2`
+- **Run**<br>**First run:** [50668799626](https://github.com/cfigueiroa/guizo/actions/runs/50668799626) · **Second run:** [50671592443](https://github.com/cfigueiroa/guizo/actions/runs/50671592443) · **Third run:** [50681582448](https://github.com/cfigueiroa/guizo/actions/runs/50681582448) · **Fourth run:** [50741560487](https://github.com/cfigueiroa/guizo/actions/runs/50741560487) · **Fifth run:** [50809303892](https://github.com/cfigueiroa/guizo/actions/runs/50809303892)
+- **Raw data**<br>**First run:** [measurements/antt-build-run-50668799626.json](../measurements/antt-build-run-50668799626.json)<br>**Second run:** [measurements/antt-build-run-50671592443.json](../measurements/antt-build-run-50671592443.json)<br>**Third run:** [measurements/antt-build-run-50681582448.json](../measurements/antt-build-run-50681582448.json)<br>**Fourth run:** [measurements/antt-build-run-50741560487.json](../measurements/antt-build-run-50741560487.json)<br>**Fifth run:** [measurements/antt-recheck-run-50809303892.json](../measurements/antt-recheck-run-50809303892.json)
 
 The fifth run is the step Build of the workflow `antt-recheck`, which runs the same script, `guizo/ci/antt-build.sh`. Its record keeps what the script printed under `build.metrics`, and the machine's facts under `machine`.
 
@@ -72,14 +72,14 @@ Common to the two runs:
 
 Each run:
 
-| Fact | First run | Second run |
-|---|---|---|
-| Processor | Not recorded: `guizo/ci/machine-facts.sh` then read only the line `model name` of `/proc/cpuinfo`, which Linux on ARM64 does not print. It asks `lscpu` when that line is missing since 2026-12-21. | Neoverse-V3 |
-| Wall time | 563 seconds | 603 seconds |
-| Peak memory of the largest single process | 9,657,144 KiB, which is 9.2 GiB | 9,655,600 KiB, which is 9.2 GiB |
-| SHA-256 of `antt` | `e54abf581ba23cbab1cf1cb0c25166b20412e4ab2a25e25c831eec376e2b8ec1` | `5c76926af7b0899806195da6c658c08ac52176d4715a1273c0abb560f7a306b6` |
-| Run | [50809549345](https://github.com/cfigueiroa/guizo/actions/runs/50809549345), job `recheck (arm64)` | [50836164735](https://github.com/cfigueiroa/guizo/actions/runs/50836164735), job `recheck (arm64)` |
-| Raw data | [measurements/antt-recheck-run-50809549345-arm64.json](../measurements/antt-recheck-run-50809549345-arm64.json) | [measurements/antt-recheck-run-50836164735-arm64.json](../measurements/antt-recheck-run-50836164735-arm64.json) |
+<!-- A list, because a table of these cells is wider than the page. Each item starts with: Fact. -->
+
+- **Processor**<br>**First run:** Not recorded: `guizo/ci/machine-facts.sh` then read only the line `model name` of `/proc/cpuinfo`, which Linux on ARM64 does not print. It asks `lscpu` when that line is missing since 2026-12-21.<br>**Second run:** Neoverse-V3
+- **Wall time**<br>**First run:** 563 seconds · **Second run:** 603 seconds
+- **Peak memory of the largest single process**<br>**First run:** 9,657,144 KiB, which is 9.2 GiB<br>**Second run:** 9,655,600 KiB, which is 9.2 GiB
+- **SHA-256 of `antt`**<br>**First run:** `e54abf581ba23cbab1cf1cb0c25166b20412e4ab2a25e25c831eec376e2b8ec1`<br>**Second run:** `5c76926af7b0899806195da6c658c08ac52176d4715a1273c0abb560f7a306b6`
+- **Run**<br>**First run:** [50809549345](https://github.com/cfigueiroa/guizo/actions/runs/50809549345), job `recheck (arm64)`<br>**Second run:** [50836164735](https://github.com/cfigueiroa/guizo/actions/runs/50836164735), job `recheck (arm64)`
+- **Raw data**<br>**First run:** [measurements/antt-recheck-run-50809549345-arm64.json](../measurements/antt-recheck-run-50809549345-arm64.json)<br>**Second run:** [measurements/antt-recheck-run-50836164735-arm64.json](../measurements/antt-recheck-run-50836164735-arm64.json)
 
 In both runs the largest process took about half as much memory again as on x86-64, 9.2 GiB against 6.0, and the build took between three quarters and four fifths of the mean time of the first three runs on x86-64. Two runs, of which only the second names its processor: an anecdote, and nothing here says why the two architectures differ. The two binaries have the same size and different SHA-256, as on x86-64.
 
@@ -87,20 +87,20 @@ In both runs the largest process took about half as much memory again as on x86-
 
 One run, started on 2026-12-20 and finished on 2026-12-21 at 00:24. By rule 3 below it is an anecdote: it shows that the bootstrap fits a free machine, and it is not a timing to compare against.
 
-| Fact | Value |
-|---|---|
-| Command | `guizo/ci/bootstrap-resumable.sh` with a budget of 17,400 seconds. It runs the schedule of `rattle/bootstrap.sh`, stage by stage |
-| Commit | `2638a3b6159cc5bd15488dbcab040915eb03ac52`, the head of `main` when the run started. It is `4c361a7ffdb15166c20cfe9c23dcdc07cc82d92f` since [the rewrite of 2026-12-20](VERIFICATION.md#the-rewrite-of-2026-12-20), with the same tree |
-| Sources | The trees of `rattle/`, `antt/` and `x86-model/`, unchanged from the upstream base |
-| Toolchain | `rustc 1.99.0-nightly (d453bdd8f 2026-08-14)`, the one upstream pins, with the target `x86_64-unknown-linux-musl` |
-| Kind of machine | Hosted runner, a virtual machine on shared hardware, Ubuntu 24.04.5, Linux 7.0.0-1018-aws |
-| Processor | Intel Xeon 6975P-C, 4 logical processors |
-| Memory | 15.3 GiB, and swap raised from 3.0 GiB by 24 GiB before the build |
-| Started from | Nothing. No state of an earlier run existed |
-| Interrupted | No. One run, one attempt |
-| Time waiting for a machine | 1,735 seconds, which is 29 minutes |
-| Run | [50671801586](https://github.com/cfigueiroa/guizo/actions/runs/50671801586) |
-| Raw data | [measurements/bootstrap-run-50671801586.json](../measurements/bootstrap-run-50671801586.json) |
+<!-- A list, because a table of these cells is wider than the page. Each item starts with: Fact. -->
+
+- **Command**<br>**Value:** `guizo/ci/bootstrap-resumable.sh` with a budget of 17,400 seconds. It runs the schedule of `rattle/bootstrap.sh`, stage by stage
+- **Commit**<br>**Value:** `2638a3b6159cc5bd15488dbcab040915eb03ac52`, the head of `main` when the run started. It is `4c361a7ffdb15166c20cfe9c23dcdc07cc82d92f` since [the rewrite of 2026-12-20](VERIFICATION.md#the-rewrite-of-2026-12-20), with the same tree
+- **Sources**<br>**Value:** The trees of `rattle/`, `antt/` and `x86-model/`, unchanged from the upstream base
+- **Toolchain**<br>**Value:** `rustc 1.99.0-nightly (d453bdd8f 2026-08-14)`, the one upstream pins, with the target `x86_64-unknown-linux-musl`
+- **Kind of machine**<br>**Value:** Hosted runner, a virtual machine on shared hardware, Ubuntu 24.04.5, Linux 7.0.0-1018-aws
+- **Processor**<br>**Value:** Intel Xeon 6975P-C, 4 logical processors
+- **Memory**<br>**Value:** 15.3 GiB, and swap raised from 3.0 GiB by 24 GiB before the build
+- **Started from**<br>**Value:** Nothing. No state of an earlier run existed
+- **Interrupted**<br>**Value:** No. One run, one attempt
+- **Time waiting for a machine**<br>**Value:** 1,735 seconds, which is 29 minutes
+- **Run**<br>**Value:** [50671801586](https://github.com/cfigueiroa/guizo/actions/runs/50671801586)
+- **Raw data**<br>**Value:** [measurements/bootstrap-run-50671801586.json](../measurements/bootstrap-run-50671801586.json)
 
 Each stage, as `rattle/bootstrap.sh` describes it (DOCUMENTED UPSTREAM) and as the run timed it (MEASURED):
 
@@ -116,12 +116,12 @@ Each stage, as `rattle/bootstrap.sh` describes it (DOCUMENTED UPSTREAM) and as t
 
 The result:
 
-| Fact | Value |
-|---|---|
-| Stages 4 and 5 | Equal. The script compares the two folders and stops if they differ |
-| `rattle` | 111,869,920 bytes |
-| SHA-256 of `rattle` | `f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0` |
-| Kind of file | An ELF executable for x86-64, static-pie linked and not stripped, as `file` reads its header without running it |
+<!-- A list, because a table of these cells is wider than the page. Each item starts with: Fact. -->
+
+- **Stages 4 and 5**<br>**Value:** Equal. The script compares the two folders and stops if they differ
+- **`rattle`**<br>**Value:** 111,869,920 bytes
+- **SHA-256 of `rattle`**<br>**Value:** `f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0`
+- **Kind of file**<br>**Value:** An ELF executable for x86-64, static-pie linked and not stripped, as `file` reads its header without running it
 
 What these numbers are not:
 
@@ -135,22 +135,22 @@ What these numbers are not:
 
 A second run was started from nothing on 2026-12-21 at 01:14, to build the compiler again and compare the two. Its budget of 320 minutes ran out in stage 2, and it built no compiler (MEASURED, one run).
 
-| Fact | First run | Second run |
-|---|---|---|
-| Sources, toolchain and script | As in the table above | The same three trees, the same toolchain and the same blob of the script |
-| Processor | Intel Xeon 6975P-C, 4 logical processors | Intel Xeon Platinum 8370C at 2.80 GHz, 4 logical processors |
-| Memory | 15.3 GiB, and 24 GiB of added swap | 15.6 GiB, and 24 GiB of added swap |
-| Kernel | Linux 7.0.0-1018-aws | Linux 7.0.0-1020-azure |
-| Budget | 290 minutes | 320 minutes, the most the workflow accepts |
-| Started from | Nothing | Nothing. It was started with `clean` set, and the step that restores a state did not run |
-| Stage 0 | 793 seconds | 918 seconds |
-| Stage 1 | 11,061 seconds | 16,432 seconds |
-| Stage 2 | 2,038 seconds | Stopped after 1,849 seconds. It began with 1,850 seconds of the budget left |
-| Stages 3 to 5 | 790 seconds | Not started |
-| Compiler | Built | Not built |
-| Time waiting for a machine | 1,735 seconds | 4 seconds |
-| Run | [50671801586](https://github.com/cfigueiroa/guizo/actions/runs/50671801586) | [50706143396](https://github.com/cfigueiroa/guizo/actions/runs/50706143396) |
-| Raw data | [measurements/bootstrap-run-50671801586.json](../measurements/bootstrap-run-50671801586.json) | [measurements/bootstrap-run-50706143396.json](../measurements/bootstrap-run-50706143396.json) |
+<!-- A list, because a table of these cells is wider than the page. Each item starts with: Fact. -->
+
+- **Sources, toolchain and script**<br>**First run:** As in the list above<br>**Second run:** The same three trees, the same toolchain and the same blob of the script
+- **Processor**<br>**First run:** Intel Xeon 6975P-C, 4 logical processors<br>**Second run:** Intel Xeon Platinum 8370C at 2.80 GHz, 4 logical processors
+- **Memory**<br>**First run:** 15.3 GiB, and 24 GiB of added swap<br>**Second run:** 15.6 GiB, and 24 GiB of added swap
+- **Kernel**<br>**First run:** Linux 7.0.0-1018-aws · **Second run:** Linux 7.0.0-1020-azure
+- **Budget**<br>**First run:** 290 minutes<br>**Second run:** 320 minutes, the most the workflow accepts
+- **Started from**<br>**First run:** Nothing<br>**Second run:** Nothing. It was started with `clean` set, and the step that restores a state did not run
+- **Stage 0**<br>**First run:** 793 seconds · **Second run:** 918 seconds
+- **Stage 1**<br>**First run:** 11,061 seconds · **Second run:** 16,432 seconds
+- **Stage 2**<br>**First run:** 2,038 seconds<br>**Second run:** Stopped after 1,849 seconds. It began with 1,850 seconds of the budget left
+- **Stages 3 to 5**<br>**First run:** 790 seconds · **Second run:** Not started
+- **Compiler**<br>**First run:** Built · **Second run:** Not built
+- **Time waiting for a machine**<br>**First run:** 1,735 seconds · **Second run:** 4 seconds
+- **Run**<br>**First run:** [50671801586](https://github.com/cfigueiroa/guizo/actions/runs/50671801586) · **Second run:** [50706143396](https://github.com/cfigueiroa/guizo/actions/runs/50706143396)
+- **Raw data**<br>**First run:** [measurements/bootstrap-run-50671801586.json](../measurements/bootstrap-run-50671801586.json)<br>**Second run:** [measurements/bootstrap-run-50706143396.json](../measurements/bootstrap-run-50706143396.json)
 
 What it shows, and what it does not:
 
@@ -164,18 +164,18 @@ What it shows, and what it does not:
 
 The state of the second run was saved with stage 1 whole. [Run 50745791588](https://github.com/cfigueiroa/guizo/actions/runs/50745791588) went on from it on 2026-12-21: it kept that stage 1, built stage 0 again, and built stages 2 to 5 again from empty folders, on a third processor model. Its compiler has the size and the SHA-256 of the first, `f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0` (MEASURED). Then [run 50748933656](https://github.com/cfigueiroa/guizo/actions/runs/50748933656) restored the state of the first run, built none of stages 1 to 5, and wrote the list of checksums that the first run had not written.
 
-| Fact | First build | Second build |
-|---|---|---|
-| Runs | One, [50671801586](https://github.com/cfigueiroa/guizo/actions/runs/50671801586) | Two: [50706143396](https://github.com/cfigueiroa/guizo/actions/runs/50706143396) built stages 0 and 1, and [50745791588](https://github.com/cfigueiroa/guizo/actions/runs/50745791588) built stages 0, 2, 3, 4 and 5 |
-| Processor of stage 1 | Intel Xeon 6975P-C | Intel Xeon Platinum 8370C at 2.80 GHz |
-| Processor of stages 2 to 5 | Intel Xeon 6975P-C | AMD EPYC 9V74, 4 logical processors, 15.6 GiB of memory |
-| Stage 2 | 2,038 seconds | 2,238 seconds |
-| Stage 3 | 406 seconds | 480 seconds |
-| Stage 4 | 232 seconds | 254 seconds |
-| Stage 5 | 152 seconds | 160 seconds |
-| Compiler | 111,869,920 bytes | The same size and the same SHA-256 |
-| List of checksums | 3,147 files | The same 3,147 files, each with the same checksum |
-| Raw data | [measurements/bootstrap-run-50748933656.json](../measurements/bootstrap-run-50748933656.json), which holds the list | [measurements/bootstrap-run-50745791588.json](../measurements/bootstrap-run-50745791588.json) |
+<!-- A list, because a table of these cells is wider than the page. Each item starts with: Fact. -->
+
+- **Runs**<br>**First build:** One, [50671801586](https://github.com/cfigueiroa/guizo/actions/runs/50671801586)<br>**Second build:** Two: [50706143396](https://github.com/cfigueiroa/guizo/actions/runs/50706143396) built stages 0 and 1, and [50745791588](https://github.com/cfigueiroa/guizo/actions/runs/50745791588) built stages 0, 2, 3, 4 and 5
+- **Processor of stage 1**<br>**First build:** Intel Xeon 6975P-C<br>**Second build:** Intel Xeon Platinum 8370C at 2.80 GHz
+- **Processor of stages 2 to 5**<br>**First build:** Intel Xeon 6975P-C<br>**Second build:** AMD EPYC 9V74, 4 logical processors, 15.6 GiB of memory
+- **Stage 2**<br>**First build:** 2,038 seconds · **Second build:** 2,238 seconds
+- **Stage 3**<br>**First build:** 406 seconds · **Second build:** 480 seconds
+- **Stage 4**<br>**First build:** 232 seconds · **Second build:** 254 seconds
+- **Stage 5**<br>**First build:** 152 seconds · **Second build:** 160 seconds
+- **Compiler**<br>**First build:** 111,869,920 bytes<br>**Second build:** The same size and the same SHA-256
+- **List of checksums**<br>**First build:** 3,147 files<br>**Second build:** The same 3,147 files, each with the same checksum
+- **Raw data**<br>**First build:** [measurements/bootstrap-run-50748933656.json](../measurements/bootstrap-run-50748933656.json), which holds the list<br>**Second build:** [measurements/bootstrap-run-50745791588.json](../measurements/bootstrap-run-50745791588.json)
 
 What it shows, and what it does not:
 
@@ -255,26 +255,26 @@ On 2026-12-23 [run 51421872861](https://github.com/cfigueiroa/guizo/actions/runs
 
 On 2026-12-25 [run 51784090132](https://github.com/cfigueiroa/guizo/actions/runs/51784090132) built the programs of [rattle-bench](https://github.com/CS21B043/rattle-bench/tree/c7b12ae7dd47), which other people wrote to compare Rattle, with the compiler that Guizo publishes, and ran them beside those that they wrote in Rust and C ([raw data](../measurements/outside-tests-run-51784090132.json)). The compiler proved each program safe before it wrote it.
 
-| Fact | Value |
-|---|---|
-| Command | `guizo/ci/outside-tests.sh speed OUTPUT_FOLDER` |
-| Commit | `6d796550e793265b870f45adeb3b57d4729c5ac4`, joined with `main` for the test as `8417bcbc26f34bc8705baecd8cc2d577aad4e132` |
-| Machine | A hosted runner on shared hardware, AMD EPYC 9V74 80-Core Processor, 4 logical processors |
-| Compilers | Guizo `v0.1.0-alpha.3`, `rustc 1.100.1 (20ddd0171 2026-11-25)`, `gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0` |
-| Samples | 5 processes of each, in turns, with 5 repetitions in each. A process gives the time of its fastest one |
+<!-- A list, because a table of these cells is wider than the page. Each item starts with: Fact. -->
+
+- **Command**<br>**Value:** `guizo/ci/outside-tests.sh speed OUTPUT_FOLDER`
+- **Commit**<br>**Value:** `6d796550e793265b870f45adeb3b57d4729c5ac4`, joined with `main` for the test as `8417bcbc26f34bc8705baecd8cc2d577aad4e132`
+- **Machine**<br>**Value:** A hosted runner on shared hardware, AMD EPYC 9V74 80-Core Processor, 4 logical processors
+- **Compilers**<br>**Value:** Guizo `v0.1.0-alpha.3`, `rustc 1.100.1 (20ddd0171 2026-11-25)`, `gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0`
+- **Samples**<br>**Value:** 5 processes of each, in turns, with 5 repetitions in each. A process gives the time of its fastest one
 
 In milliseconds, the median of the processes, with the least and the most:
 
-| Program and size | How it is written | Cores | Guizo | Guizo, with arithmetic that wraps | Rust | Rust, with checks for overflow | C |
-|---|---|---|---|---|---|---|---|
-| Distances between strings, 50 | Plain | 1 | 244.07 (243.54 to 244.12) | 164.45 (164.39 to 164.66) | 166.93 (166.79 to 166.99) | 162.45 (162.42 to 162.78) | 98.31 (98.22 to 98.32) |
-| Distances between strings, 50 | Two rows | 1 | 153.87 (153.77 to 155.54) | 145.09 (144.99 to 147.09) | 137.94 (137.90 to 139.35) | 139.80 (139.73 to 141.15) | 94.55 (94.52 to 94.55) |
-| Distances between strings, 200 | For speed | 1 | 85.22 (85.13 to 85.31) | Not there | 73.48 (73.39 to 73.50) | Not there | 73.31 (73.28 to 73.79) |
-| Distances between strings, 200 | For speed | 4 | 37.26 (37.00 to 37.60) | Not there | 30.73 (30.66 to 31.09) | Not there | 30.53 (30.39 to 30.86) |
-| Product of matrices, 256 | Plain | 1 | 15.34 (15.04 to 15.87) | 10.21 (10.00 to 10.99) | 12.88 (12.36 to 15.09) | 16.34 (16.31 to 16.78) | 12.49 (11.28 to 12.96) |
-| Product of matrices, 256 | Plain, loops in a better order | 1 | 16.92 (16.89 to 17.28) | 1.58 (1.58 to 1.70) | 2.65 (2.65 to 2.66) | 13.44 (13.13 to 13.56) | 2.61 (2.45 to 2.61) |
-| Product of matrices, 1024 | For speed | 1 | 29.28 (28.89 to 30.29) | Not there | 27.25 (26.92 to 27.67) | Not there | 438.73 (438.39 to 439.60) |
-| Product of matrices, 1024 | For speed | 4 | 15.86 (14.93 to 16.01) | Not there | 14.77 (14.34 to 14.83) | Not there | 209.08 (208.88 to 209.09) |
+<!-- A list, because a table of these cells is wider than the page. Each item starts with: Program and size. -->
+
+- **Distances between strings, 50**<br>**How it is written:** Plain · **Cores:** 1 · **Guizo:** 244.07 (243.54 to 244.12) · **Guizo, with arithmetic that wraps:** 164.45 (164.39 to 164.66) · **Rust:** 166.93 (166.79 to 166.99) · **Rust, with checks for overflow:** 162.45 (162.42 to 162.78) · **C:** 98.31 (98.22 to 98.32)
+- **Distances between strings, 50**<br>**How it is written:** Two rows · **Cores:** 1 · **Guizo:** 153.87 (153.77 to 155.54) · **Guizo, with arithmetic that wraps:** 145.09 (144.99 to 147.09) · **Rust:** 137.94 (137.90 to 139.35) · **Rust, with checks for overflow:** 139.80 (139.73 to 141.15) · **C:** 94.55 (94.52 to 94.55)
+- **Distances between strings, 200**<br>**How it is written:** For speed · **Cores:** 1 · **Guizo:** 85.22 (85.13 to 85.31) · **Guizo, with arithmetic that wraps:** Not there · **Rust:** 73.48 (73.39 to 73.50) · **Rust, with checks for overflow:** Not there · **C:** 73.31 (73.28 to 73.79)
+- **Distances between strings, 200**<br>**How it is written:** For speed · **Cores:** 4 · **Guizo:** 37.26 (37.00 to 37.60) · **Guizo, with arithmetic that wraps:** Not there · **Rust:** 30.73 (30.66 to 31.09) · **Rust, with checks for overflow:** Not there · **C:** 30.53 (30.39 to 30.86)
+- **Product of matrices, 256**<br>**How it is written:** Plain · **Cores:** 1 · **Guizo:** 15.34 (15.04 to 15.87) · **Guizo, with arithmetic that wraps:** 10.21 (10.00 to 10.99) · **Rust:** 12.88 (12.36 to 15.09) · **Rust, with checks for overflow:** 16.34 (16.31 to 16.78) · **C:** 12.49 (11.28 to 12.96)
+- **Product of matrices, 256**<br>**How it is written:** Plain, loops in a better order · **Cores:** 1 · **Guizo:** 16.92 (16.89 to 17.28) · **Guizo, with arithmetic that wraps:** 1.58 (1.58 to 1.70) · **Rust:** 2.65 (2.65 to 2.66) · **Rust, with checks for overflow:** 13.44 (13.13 to 13.56) · **C:** 2.61 (2.45 to 2.61)
+- **Product of matrices, 1024**<br>**How it is written:** For speed · **Cores:** 1 · **Guizo:** 29.28 (28.89 to 30.29) · **Guizo, with arithmetic that wraps:** Not there · **Rust:** 27.25 (26.92 to 27.67) · **Rust, with checks for overflow:** Not there · **C:** 438.73 (438.39 to 439.60)
+- **Product of matrices, 1024**<br>**How it is written:** For speed · **Cores:** 4 · **Guizo:** 15.86 (14.93 to 16.01) · **Guizo, with arithmetic that wraps:** Not there · **Rust:** 14.77 (14.34 to 14.83) · **Rust, with checks for overflow:** Not there · **C:** 209.08 (208.88 to 209.09)
 
 What it shows, and what it does not:
 

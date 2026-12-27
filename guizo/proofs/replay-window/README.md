@@ -128,16 +128,16 @@ A statement that a wrong model also satisfies says little. So the folder [broken
 
 What the checker said of each, in [run 50741560487](https://github.com/cfigueiroa/guizo/actions/runs/50741560487), which built the checker from source (MEASURED, 2026-12-21, [raw record](../../measurements/antt-build-run-50741560487.json)). [run 50740726708](https://github.com/cfigueiroa/guizo/actions/runs/50740726708), with a checker restored from the cache, had said the same of every one: the same declarations refused, for the same kind of reason, at the same place ([raw record](../../measurements/antt-broken-run-50740726708.json)). "Holds" means that the theorem was admitted for the broken model. A name is the first declaration that was refused on the way to the theorem.
 
-| Broken version | The defect | A | B | C | D | Examples refused |
-|---|---|---|---|---|---|---|
-| `bit-never-set` | A counter at or below the top is accepted and its bit is not set. | `once` | Holds | `mark_seen` | Holds | `example_replay` |
-| `bits-do-not-move` | The bits stay in place when the top advances. | Holds | `stays` | `advance_seen` | Holds | `example_moved` |
-| `top-does-not-move` | The top stays in place when a counter above it is accepted. | `once` | `stays` | `advance_top` | Holds | `example_far`, `example_replay`, `example_left_behind` |
-| `never-too-old` | No counter is called too old. | Holds | Holds | `agrees_accepts` | `alike_accepts` | `example_far`, `example_left_behind` |
-| `tolerance-off-by-one` | A counter exactly `W` below the top is called too old. | Holds | Holds | `agrees_accepts` | Holds | `example_near`, `example_moved` |
-| `skipped-marked-seen` | The counters that the top skips are marked as accepted. | Holds | Holds | `advance_seen` | Holds | `example_near`, `example_moved` |
-| `refuses-everything` | No counter is accepted. | Holds | Holds | `agrees_accepts` | Holds | `example_near`, `example_moved` |
-| `above-top-not-always-accepted` | A counter above the top is accepted only while the bit of the top is clear. | Holds | Holds | `agrees_accepts` | Holds | `example_moved` |
+<!-- A list, because a table of these cells is wider than the page. Each item starts with: Broken version. -->
+
+- **`bit-never-set`**<br>**The defect:** A counter at or below the top is accepted and its bit is not set.<br>**A:** `once` · **B:** Holds · **C:** `mark_seen` · **D:** Holds · **Examples refused:** `example_replay`
+- **`bits-do-not-move`**<br>**The defect:** The bits stay in place when the top advances.<br>**A:** Holds · **B:** `stays` · **C:** `advance_seen` · **D:** Holds · **Examples refused:** `example_moved`
+- **`top-does-not-move`**<br>**The defect:** The top stays in place when a counter above it is accepted.<br>**A:** `once` · **B:** `stays` · **C:** `advance_top` · **D:** Holds<br>**Examples refused:** `example_far`, `example_replay`, `example_left_behind`
+- **`never-too-old`**<br>**The defect:** No counter is called too old. · **A:** Holds · **B:** Holds · **C:** `agrees_accepts` · **D:** `alike_accepts`<br>**Examples refused:** `example_far`, `example_left_behind`
+- **`tolerance-off-by-one`**<br>**The defect:** A counter exactly `W` below the top is called too old.<br>**A:** Holds · **B:** Holds · **C:** `agrees_accepts` · **D:** Holds · **Examples refused:** `example_near`, `example_moved`
+- **`skipped-marked-seen`**<br>**The defect:** The counters that the top skips are marked as accepted.<br>**A:** Holds · **B:** Holds · **C:** `advance_seen` · **D:** Holds · **Examples refused:** `example_near`, `example_moved`
+- **`refuses-everything`**<br>**The defect:** No counter is accepted. · **A:** Holds · **B:** Holds · **C:** `agrees_accepts` · **D:** Holds · **Examples refused:** `example_near`, `example_moved`
+- **`above-top-not-always-accepted`**<br>**The defect:** A counter above the top is accepted only while the bit of the top is clear.<br>**A:** Holds · **B:** Holds · **C:** `agrees_accepts` · **D:** Holds · **Examples refused:** `example_moved`
 
 How to read it:
 
@@ -170,12 +170,12 @@ No statement is false, and none has a hypothesis that nothing satisfies. `stays`
 
 Corrections:
 
-| Claim | Was | Now | Evidence |
-|---|---|---|---|
-| `Window`, in the table of the model | `top` is the largest counter accepted so far | Adds "and 0 when none was" | `fresh` has `top = 0` and no bit set, `src/Lib.antt:20-21` |
-| The too-old test of the example code of RFC 6479 | The code "refuses a sequence number only when" the sum is below the last sequence number | It "calls a sequence number too old only when" that holds | The code also refuses the sequence number 0 and a number whose bit is set, RFC 6479 section 3 |
-| What the example code clears | "The blocks that the top passed" | Each block after the block of the old top, up to and including the block of the new top | The loop of `ipsec_update_replay_window` starts at `index_cur + 1` and runs `diff` times, RFC 6479 section 3 |
-| C in one line, on four other pages | The window answers as "a receiver that keeps the list of all it accepted", or words to that effect | Adds that this receiver refuses a counter that is in the list or more than `W` below the largest in it | `ideal_accepts`, `src/Lib.antt:86-87` |
+<!-- A list, because a table of these cells is wider than the page. Each item starts with: Claim. -->
+
+- **`Window`, in the table of the model**<br>**Was:** `top` is the largest counter accepted so far<br>**Now:** Adds "and 0 when none was"<br>**Evidence:** `fresh` has `top = 0` and no bit set, `src/Lib.antt:20-21`
+- **The too-old test of the example code of RFC 6479**<br>**Was:** The code "refuses a sequence number only when" the sum is below the last sequence number<br>**Now:** It "calls a sequence number too old only when" that holds<br>**Evidence:** The code also refuses the sequence number 0 and a number whose bit is set, RFC 6479 section 3
+- **What the example code clears**<br>**Was:** "The blocks that the top passed"<br>**Now:** Each block after the block of the old top, up to and including the block of the new top<br>**Evidence:** The loop of `ipsec_update_replay_window` starts at `index_cur + 1` and runs `diff` times, RFC 6479 section 3
+- **C in one line, on four other pages**<br>**Was:** The window answers as "a receiver that keeps the list of all it accepted", or words to that effect<br>**Now:** Adds that this receiver refuses a counter that is in the list or more than `W` below the largest in it<br>**Evidence:** `ideal_accepts`, `src/Lib.antt:86-87`
 
 The claim that could not be checked is that no code implements the model in any language. Nothing in this tree does: only the false twin imports it.
 
