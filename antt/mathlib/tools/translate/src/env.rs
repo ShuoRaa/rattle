@@ -433,6 +433,13 @@ impl Env {
             eprintln!("{} isn't the projection that Lean's table says, so it is translated by its own value", env.names[c as usize]);
             env.decls[c as usize].as_mut().unwrap().proj = None;
         }
+        // Lean's table of structures may list too few fields or too many, or fields for a type that isn't a structure.
+        let count = |c: Name| match env.decls[c as usize].as_ref().map(|d| &d.kind) { Some(Kind::Ctor { fields, .. }) => Some(*fields), _ => None };
+        let wrong: Vec<Name> = env.decls.iter().flatten().filter(|d| matches!(&d.kind, Kind::Ind(i) if i.fields.as_ref().is_some_and(|f| i.ctors.len() != 1 || count(i.ctors[0]) != Some(f.len())))).map(|d| d.name).collect();
+        for c in wrong {
+            eprintln!("{} doesn't have the fields that Lean's table says, so they are named by its constructor", env.names[c as usize]);
+            if let Kind::Ind(i) = &mut env.decls[c as usize].as_mut().unwrap().kind { i.fields = None }
+        }
         env
     }
     /// Whether d's own value is a field of its last argument, as Lean writes a projection function, and the one that p says.
