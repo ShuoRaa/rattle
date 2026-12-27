@@ -1876,3 +1876,13 @@ paths = [
 ]
 kind = "modified"
 reason = "Pull request 291 of this repository, by YourWisemaker: the Bag example of the README of AnTT, and its two pictures, write the list the way antt fmt does."
+
+[[divergence]]
+paths = [
+  "README.md",
+  "rattle/examples/exprc/README.md",
+  "rattle/examples/ray_tracer/README.md",
+  "rattle/examples/zlib/README.md",
+]
+kind = "modified"
+reason = "Pull request 319 of this repository, by qiqing-77, who first proposed it upstream as pull request 121: the grammar of four READMEs is right."
