@@ -26,13 +26,14 @@ import re
 import shlex
 import subprocess
 import tempfile
-import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
+from . import lists
 from .upstream_tests import read_log, unread_ends
 
 SCHEMA = 1
+# With the files of the folder beside it, as lists.py reads them.
 REGISTRY = "guizo/registry/corrections.toml"
 # The corrections of before that registry.
 EARLIER = "guizo/site/faults.toml"
@@ -152,7 +153,7 @@ def parse(document: object) -> tuple[list[Correction], list[str]]:
 
 
 def load(root: Path) -> list[Correction]:
-    found, errors = parse(tomllib.loads((root / REGISTRY).read_text(encoding="utf-8")))
+    found, errors = parse(lists.read(root / REGISTRY))
     if errors:
         raise Unfit("; ".join(errors))
     return found
@@ -224,7 +225,7 @@ def within(root: Path, commit: str) -> list[str]:
 def open_ways(root: Path) -> list[str]:
     """The ways to a false statement that upstream's record lists as open, but for those that a correction shut whole."""
     listed = re.findall(r"^- ([A-Z]\d+), ", (root / RECORD).read_text(encoding="utf-8"), re.M)
-    taken, earlier = (tomllib.loads((root / it).read_text(encoding="utf-8")) for it in (REGISTRY, EARLIER))
+    taken, earlier = (lists.read(root / it) for it in (REGISTRY, EARLIER))
     told = [*(it["fault"] for it in taken["correction"]), *(it["source"] for it in earlier["fault"])]
     shut = {it[1] for line in told if (it := re.match(r"Fault ([A-Z]\d+) of upstream's record", line))}
     return [it for it in listed if it not in shut]

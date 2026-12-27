@@ -2,7 +2,7 @@
 //
 // From Open Rattle (https://github.com/openrattleorg/rattle), stack/files/src/range.rs, commit
 // a0582d826dd6f805ca2345c12ac156852eceab3c, under Apache-2.0.
-// Modified by the Guizo project: this note was added, and nothing else changed.
+// Modified by the Guizo project: this note was added, and pull request 370, by Sprayer115, changed it.
 
 //! Which bytes a `Range` field asks for (RFC 9110 section 14).
 //!
@@ -21,9 +21,9 @@
 //! a server do a lot of work for few bytes. An empty file has no bytes to
 //! send, so a satisfiable suffix of it is the whole (empty) file too.
 //! Numbers of any length are read without overflow or panic (section 14.1.2):
-//! one too big for 64 bits counts as the largest, which no file reaches, so a
-//! first byte that big is a 416, a last byte that big is the end and a suffix
-//! that big is the whole file, as the true numbers would be.
+//! after checking the order, a number too big for 64 bits counts as the
+//! largest, which no file reaches. A first byte that big is a 416, a last
+//! byte that big is the end and a suffix that big is the whole file.
 
 /// What to send.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -71,8 +71,14 @@ impl Spec {
             ("", suffix) => Some(Spec::Suffix(number(suffix)?)),
             (first, "") => Some(Spec::Int(number(first)?, None)),
             (first, last) => {
-                let (first, last) = (number(first)?, number(last)?);
-                (first <= last).then_some(Spec::Int(first, Some(last)))
+                // Compare significant digits before saturation can make
+                // distinct positions equal (RFC 9110 section 14.1.1).
+                let a = first.trim_start_matches('0');
+                let b = last.trim_start_matches('0');
+                if a.len() > b.len() || (a.len() == b.len() && a > b) {
+                    return None;
+                }
+                Some(Spec::Int(number(first)?, Some(number(last)?)))
             }
         }
     }

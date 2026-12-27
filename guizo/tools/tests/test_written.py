@@ -39,9 +39,19 @@ class Repository(unittest.TestCase):
         self.assertEqual(sorted(it.name for it in (ROOT / ".github").glob("*.svg")), sorted(Path(it).name for it in self.files if it.endswith(".svg")))
 
     def test_the_page_shows_each_picture_in_the_light_and_in_the_dark(self) -> None:
-        shown = re.findall(r'<source media="\(prefers-color-scheme: dark\)" srcset="([\w-]+)\.svg">\s*<img src="([\w-]+)\.svg"[^>]* alt="[^"]+"', self.page)
+        shown = re.findall(r'<source media="\(prefers-color-scheme: dark\)" srcset="([^"]+)\.svg">\s*<img src="([^"]+)\.svg"[^>]* alt="[^"]+"', self.page)
         self.assertEqual([dark for dark, _ in shown], [f"{light}-dark" for _, light in shown])
-        self.assertEqual(sorted(f".github/{name}.svg" for pair in shown for name in pair), sorted(it for it in self.files if it.endswith(".svg")))
+        beside = {f".github/{name}.svg" for pair in shown for name in pair if "/" not in name}
+        self.assertEqual(beside, {it for it in self.files if it.endswith(".svg")})
+        self.assertEqual(len(shown) * 2, len(written.banner.pictures()))
+
+    def test_a_picture_that_counts_the_corrections_comes_from_the_site(self) -> None:
+        """So a correction changes no picture of the tree."""
+        with mock.patch.object(written.banner, "corrected", lambda: 0):
+            none = written.banner.pictures()
+        changed = {name for name, drawn in written.banner.pictures().items() if drawn != none[name]}
+        self.assertEqual({it for it in re.findall(rf'"{build.ADDRESS}readme/([^"]+)"', self.page)}, changed)
+        self.assertFalse(changed & {Path(it).name for it in self.files})
 
     def test_the_page_has_the_words_of_the_other_pages(self) -> None:
         """Without the escapes of the site, and with nothing left to fill in."""

@@ -3,7 +3,8 @@
 #
 # Provenance policy of the fork. `guizo/tools/run.py provenance-check` enforces it, and
 # guizo/docs/DIVERGENCES.md explains it. Everything outside `owned` came from the upstream base
-# commit and may only change through a [[divergence]] entry below.
+# commit and may only change through a [[divergence]] entry below, or in policy/NUMBER.toml, with the
+# number of the pull request. Such a file may only hold entries, and not the settings here.
 
 schema = 1
 base_tag = "rattle-base-3237c149"
@@ -1964,12 +1965,3 @@ paths = [
 ]
 kind = "added"
 reason = "Pull request 340 of this repository, by JAOUADERRADI: a program says how rustc looks up a method on a tuple of 13 fields, where Rattle answers otherwise."
-
-[[divergence]]
-paths = [
-  "rattle/library/std/src/net/dns/message.rt",
-  "rattle/library/std/tests/system/dns/messages.rt",
-  "rattle/library/std/tests/system/dns/messages.txt",
-]
-kind = "modified"
-reason = "Correction 1626 of guizo/registry/corrections.toml: a name in a DNS answer whose label starts with a reserved prefix is refused, and is not read as a pointer."

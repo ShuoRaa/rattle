@@ -4,6 +4,8 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 
 ## Unreleased
 
+What came in after 2026-12-27 stands in [guizo/changes](guizo/changes), a file for each change, and moves here with the next version.
+
 ### Added
 
 - A program says how `rustc` looks up a method on a tuple of 13 fields, where Rattle answers otherwise. It has the mark `manual` until the two agree. By JAOUADERRADI, in [pull request 340](https://github.com/cfigueiroa/guizo/pull/340).
@@ -21,7 +23,7 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 
 ### Fixed
 
-- The library refuses a DNS answer with a name whose label starts with a reserved prefix. It took such a label for a pointer to another name. By ScorpioNov2, in [pull request 368](https://github.com/cfigueiroa/guizo/pull/368).
+- The library `files` ignores a byte range that runs backwards, however long its positions are. It answered one beyond 64 bits with a 416. By Sprayer115, in [pull request 370](https://github.com/cfigueiroa/guizo/pull/370).
 - Where a record and a module that is given arguments have one name, AnTT took one or the other by the order of the lines (fault E190 of the record of soundness). manelsen wrote the correction, in the repository of Open Rattle.
 - AnTT refuses a module that lies below a second project file. Such a file could mount another folder under a library's name, so a check of the folder and a command on the file read one text two ways (fault E288 of the record of soundness). By manelsen, in [pull request 332](https://github.com/cfigueiroa/guizo/pull/332).
 - The calendar of `ui-primitives` stays in December of the last year that a date can have, and in January of the first. The count of months overflowed there. By qsaiwolf, in [pull request 337](https://github.com/cfigueiroa/guizo/pull/337).

@@ -2,8 +2,8 @@
 
 <p align="center">
 <a href="https://guizo-lang.org/"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="banner-dark.svg">
-<img src="banner.svg" width="100%" alt="Guizo. It rattles before the bug bites. A woodcut of a coiled rattlesnake with its rattle up.">
+<source media="(prefers-color-scheme: dark)" srcset="https://guizo-lang.org/readme/banner-dark.svg">
+<img src="https://guizo-lang.org/readme/banner.svg" width="100%" alt="Guizo. It rattles before the bug bites. A woodcut of a coiled rattlesnake with its rattle up.">
 </picture></a>
 </p>
 
@@ -18,8 +18,8 @@
 
 <p align="center">
 <a href="https://guizo-lang.org/#statement"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="verdicts-dark.svg">
-<img src="verdicts.svg" width="100%" alt="The statement: 5 equals 4. Rattle, as published: accepted. Guizo: rejected.">
+<source media="(prefers-color-scheme: dark)" srcset="https://guizo-lang.org/readme/verdicts-dark.svg">
+<img src="https://guizo-lang.org/readme/verdicts.svg" width="100%" alt="The statement: 5 equals 4. Rattle, as published: accepted. Guizo: rejected.">
 </picture></a>
 </p>
 
@@ -143,8 +143,8 @@ Was it made with AI, who reviews, how do you check this without trusting us? [Qu
 
 <p align="center">
 <a href="https://guizo-lang.org/faults/"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="tail-dark.svg">
-<img src="tail.svg" width="100%" alt="The rattle, lying down, with one segment for every five faults corrected. Bring the next one.">
+<source media="(prefers-color-scheme: dark)" srcset="https://guizo-lang.org/readme/tail-dark.svg">
+<img src="https://guizo-lang.org/readme/tail.svg" width="100%" alt="The rattle, lying down, with one segment for every five faults corrected. Bring the next one.">
 </picture></a>
 </p>
 
