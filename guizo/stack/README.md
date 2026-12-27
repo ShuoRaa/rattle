@@ -47,16 +47,21 @@ The first lines of `src/lib.rs` of each library say what it promises and where i
 
 Open Rattle has 65 crates there. 32 of them do cryptography or use a crate that does, and this project has not decided about those. The other 33 were built and tested in [run 51824366384](https://github.com/cfigueiroa/guizo/actions/runs/51824366384), with Guizo v0.1.0-alpha.3. A crate comes in only if it builds, all of its tests pass, and the same holds for what it uses.
 
-None of the thirteen that came in has a cipher or random numbers of its own, and one has a cryptographic hash. `ws` has a SHA-1, in [`src/sha1.rs`](ws/src/sha1.rs), because RFC 6455 makes the first answer of a server with it. That answer shows that the server read the request, and protects nothing. SHA-1 is broken, so the module is private to the crate, and nothing outside it can call it. The random numbers that a client needs come from its caller. Encryption is the work of what carries the connection, and nothing here does it. `compress` has the checksums of its formats, CRC-32 and Adler-32, and `db` and `ui` have FNV-1a. In `db` it finds a damaged file, and not one that somebody changed on purpose. In `ui` it makes names. Some tests make their input with a generator that starts from a fixed number.
+None of the crates that came in has a cipher or random numbers of its own, and one has a cryptographic hash. `ws` has a SHA-1, in [`src/sha1.rs`](ws/src/sha1.rs), because RFC 6455 makes the first answer of a server with it. That answer shows that the server read the request, and protects nothing. SHA-1 is broken, so the module is private to the crate, and nothing outside it can call it. The random numbers that a client needs come from its caller. Encryption is the work of what carries the connection, and nothing here does it. `compress` has the checksums of its formats, CRC-32 and Adler-32, and `db` and `ui` have FNV-1a. In `db` it finds a damaged file, and not one that somebody changed on purpose. In `ui` it makes names. Some tests make their input with a generator that starts from a fixed number.
+
+The crates that waited for `std::process::Command`, or for the type of a function as `Any`, were tried again on 2026-12-26 in [run 52036479874](https://github.com/cfigueiroa/guizo/actions/runs/52036479874), with Guizo v0.1.0-alpha.6 (MEASURED). `rustc` passes all the tests of each. The numbers of `ui-state`, `jobs`, `server` and of those that use them are from there.
 
 | Crate | Why it is not here |
 |---|---|
 | `image` | All of its 42 tests pass. Its JPEG part says that it follows the code of libjpeg step by step, and names no licence of libjpeg. A person has to look at that first. |
-| `ui-state` | Its tests give functions as components, and need the type of a function to be `Any`. That came with `v0.1.0-alpha.6`, and nobody has tried the library again since. |
-| `ui-web`, `ui-desktop` | They use `ui-state`. |
-| `ui-terminal`, `bindgen`, `lsp` | They start other programs. `std::process::Command` came with `v0.1.0-alpha.6`, and nobody has tried them again since. |
-| `jobs`, `docs`, `server` | The libraries build. Some of their tests start a program, so none of their tests built before `v0.1.0-alpha.6`. Nobody has tried them again since. |
-| `log`, `metrics`, `middleware` | 2, 2 and 1 of their tests fail, because [nothing can catch a panic](missing/catch_unwind.rs). They use `server` too. |
+| `docs`, `bindgen` | All of their tests pass, 9 and 17, and nobody has brought them in yet: [issue 314](https://github.com/cfigueiroa/guizo/issues/314) and [issue 315](https://github.com/cfigueiroa/guizo/issues/315). |
+| `ui-state` | 226 of its tests pass and 1 fails. The name of a function has one id as `Any` in each function that uses it, and another in the next. So this library takes a component that was drawn from one place, and then from another, for a new one, and draws all of it again. |
+| `ui-web`, `ui-terminal` | All of their tests pass, 71 and 59. They use `ui-state`. |
+| `ui-desktop` | 1 of its 60 tests fails, because [nothing can catch a panic](missing/catch_unwind.rs). It uses `ui-state` too. |
+| `lsp` | It gives a `File` to a `Command` as its output, and the library takes none: [issue 316](https://github.com/cfigueiroa/guizo/issues/316). |
+| `jobs` | 2 of its 21 tests fail. One has a job that panics, and nothing can catch that. The other starts itself again with the words that the test program of `rustc` knows. |
+| `server` | 16 of its tests fail, and 137 pass. In those whose output says why, a function panics and nothing can catch it, or the test starts itself again as in `jobs`. |
+| `log`, `metrics`, `middleware` | 2, 2 and 1 of their tests fail, because nothing can catch a panic. They use `server` too. |
 | `files` | All of its 50 tests pass, and it uses `server`. |
 | `gpu` | [No `extern "system"`](missing/extern_system.rs). |
 | `foreign` | It is empty on Linux. |
@@ -82,4 +87,4 @@ Each program in [`missing/`](missing) is the smallest one that shows something t
 | Licence | Apache-2.0, with the origin's [LICENSE](LICENSE). Copyright 2026 Open Rattle contributors. |
 | What was changed | Each source starts with a note of where it came from. In one file, `toml/src/tests.rs`, a comment stands after three example addresses, because a check of this project asks for it. |
 
-[`take.py`](take.py) writes the files from a checkout of the origin, with their notes. With `--check` it compares every file, and the workflow [`stack`](../../.github/workflows/stack.yml) does that on each run. To take a newer commit, change `COMMIT` there, run it, and run the tests.
+[`take.py`](take.py) writes the files from a checkout of the origin, with their notes. With `--check` it compares every file, and the workflow [`stack`](../../.github/workflows/stack.yml) does that on each run. A pull request may change a library here before the origin does, or in another way. [`ahead.txt`](ahead.txt) names those files with the pull request, `take.py --ahead` writes that, and such a file is not compared. To take a newer commit, change `COMMIT` there, run it, and run the tests.
