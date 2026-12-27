@@ -1,7 +1,8 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: correction E278 of guizo/registry/corrections.toml.
 // Modified by the Guizo project: the keyword `package` and a block named `«package»` begin different operators (fault
-// E302 of upstream's record; the correction is by manelsen, in Open Rattle). Corrections E269 and E278 of
+// E302 of upstream's record; the correction is by manelsen, in Open Rattle). Correction E269 of
 // guizo/registry/corrections.toml.
 
 //! The operators in scope, and the resolution of an application sequence by them (spec §2.4).
