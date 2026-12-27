@@ -75,10 +75,10 @@ The crates that waited for `std::process::Command`, or for the type of a functio
 
 Each program in [`missing/`](missing) is the smallest one that shows something that `rustc` takes and Guizo doesn't. A test asks for the same answer each time, so the day that the compiler to download learns one, the test says so.
 
-| Program | What Guizo says | What Open Rattle did |
-|---|---|---|
-| [extern_system.rs](missing/extern_system.rs) | Not supported yet | [Commit 57315e14](https://github.com/openrattleorg/rattle/commit/57315e1454214fe63cdead4605e56b8447a6c03c) |
-| [catch_unwind.rs](missing/catch_unwind.rs) | It builds, and the panic ends the program | Nothing: a panic ends the program there too |
+<!-- A list, because a table of these cells is wider than a phone. Each item starts with: Program. -->
+
+- **[extern_system.rs](missing/extern_system.rs)**<br>**What Guizo says:** Not supported yet · **What Open Rattle did:** [Commit 57315e14](https://github.com/openrattleorg/rattle/commit/57315e1454214fe63cdead4605e56b8447a6c03c)
+- **[catch_unwind.rs](missing/catch_unwind.rs)**<br>**What Guizo says:** It builds, and the panic ends the program<br>**What Open Rattle did:** Nothing: a panic ends the program there too
 
 ## Following the origin
 

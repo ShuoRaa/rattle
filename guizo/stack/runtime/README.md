@@ -18,16 +18,16 @@ select! {
 
 ## What is in it
 
-| Module | What it has | Who wrote it |
-|---|---|---|
-| `executor` | `block_on`, `spawn`, `yield_now`, and handles that wait for a task or abort it | noler-projects |
-| `future` | `join`, `join_all`, `select` and `select_all` | willchristophersander, AlxcBTW |
-| `time` | `sleep`, `sleep_until` and `timeout` | noler-projects |
-| `reactor` | One `poll` for the next clock, every socket and a wake from another thread | noler-projects, Alec Fritsch |
-| `net` | `TcpListener` and `TcpStream` | noler-projects, AlxcBTW, Alec Fritsch |
-| `net/udp` | `UdpSocket`: `bind`, `connect`, `send`, `send_to`, `recv`, `recv_from` | This project |
-| `branches` | `select!`, for any number of futures of different kinds | This project |
-| `ready` | The queue of the executor and the count of the tasks of each place, taken out of `executor` | This project, after noler-projects |
+<!-- A list, because a table of these cells is wider than a phone. Each item starts with: Module. -->
+
+- **`executor`**<br>**What it has:** `block_on`, `spawn`, `yield_now`, and handles that wait for a task or abort it<br>**Who wrote it:** noler-projects
+- **`future`**<br>**What it has:** `join`, `join_all`, `select` and `select_all`<br>**Who wrote it:** willchristophersander, AlxcBTW
+- **`time`**<br>**What it has:** `sleep`, `sleep_until` and `timeout` · **Who wrote it:** noler-projects
+- **`reactor`**<br>**What it has:** One `poll` for the next clock, every socket and a wake from another thread<br>**Who wrote it:** noler-projects, Alec Fritsch
+- **`net`**<br>**What it has:** `TcpListener` and `TcpStream`<br>**Who wrote it:** noler-projects, AlxcBTW, Alec Fritsch
+- **`net/udp`**<br>**What it has:** `UdpSocket`: `bind`, `connect`, `send`, `send_to`, `recv`, `recv_from`<br>**Who wrote it:** This project
+- **`branches`**<br>**What it has:** `select!`, for any number of futures of different kinds<br>**Who wrote it:** This project
+- **`ready`**<br>**What it has:** The queue of the executor and the count of the tasks of each place, taken out of `executor`<br>**Who wrote it:** This project, after noler-projects
 
 The names are those of the commits of the origin. Each file that comes from there says so, and [changes.patch](changes.patch) has all that differs. [take.py](take.py) writes the files again from the origin and that patch.
 
@@ -48,13 +48,13 @@ One test fails with the compiler of this project. `a_panic_fails_only_its_task` 
 
 ## What the scheduler promises
 
-| Promise | What shows it |
-|---|---|
-| A task that is woken gets a turn. | Proved of the queue: `Turns::ask` keeps every turn that waits and puts the new one last, and `Turns::take` gives all of them in that order and leaves none. **Not proved:** that every waker ends in `ask`, and that the executor goes through all that `take` gave. |
-| A task that has ended or was aborted never runs again, even if an old waker of it is still around. | Proved of the counts: once `Places::end` has ended a task, `Places::is_live` says `false` for its turns, whatever tasks come and end after it. **Not proved:** that the executor asks `is_live` before each turn, and calls `end` for each task that ends. `cancel`, `release` and `run` in `executor` are where to read it. |
-| A wake that comes just before the executor goes to sleep isn't lost. | Proved of a model, [Wakes.antt](ready/specs/Wakes.antt): whatever the order in which wakers and executor act, if the executor sleeps, a turn waits and every waker is done, then a byte is in the pipe, so `poll` returns. **The model was written by hand, and nothing checks that the code does what it says.** It takes each act as one step that all threads see in the same order. |
-| Many wakes before a turn count as one, and one that comes during the turn gives another. | **Not proved**, and no test is about it alone. The flag `queued` of `executor` does it, and the model leaves it out. |
-| A task is polled only after something woke it. | **Not proved.** The test `only_the_woken_task_is_polled` counts the polls. |
+<!-- A list, because a table of these cells is wider than a phone. Each item starts with: Promise. -->
+
+- **A task that is woken gets a turn.**<br>Proved of the queue: `Turns::ask` keeps every turn that waits and puts the new one last, and `Turns::take` gives all of them in that order and leaves none. **Not proved:** that every waker ends in `ask`, and that the executor goes through all that `take` gave.
+- A task that has ended or was aborted never runs again, even if an old waker of it is still around.<br>Proved of the counts: once `Places::end` has ended a task, `Places::is_live` says `false` for its turns, whatever tasks come and end after it. **Not proved:** that the executor asks `is_live` before each turn, and calls `end` for each task that ends. `cancel`, `release` and `run` in `executor` are where to read it.
+- **A wake that comes just before the executor goes to sleep isn't lost.**<br>Proved of a model, [Wakes.antt](ready/specs/Wakes.antt): whatever the order in which wakers and executor act, if the executor sleeps, a turn waits and every waker is done, then a byte is in the pipe, so `poll` returns. **The model was written by hand, and nothing checks that the code does what it says.** It takes each act as one step that all threads see in the same order.
+- **Many wakes before a turn count as one, and one that comes during the turn gives another.**<br>**Not proved**, and no test is about it alone. The flag `queued` of `executor` does it, and the model leaves it out.
+- **A task is polled only after something woke it.**<br>**Not proved.** The test `only_the_woken_task_is_polled` counts the polls.
 
 What is not proved rests on the tests and on the reading of the code.
 

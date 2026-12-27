@@ -16,32 +16,32 @@ Phases are ordered by dependency. Each has an exit criterion that can be checked
 
 Each is a HYPOTHESIS until its ADR is accepted.
 
-| Candidate | Why |
-|---|---|
-| AnTT on Windows and on macOS | The tree checks out on Windows since 2026-12-23. Open Rattle builds and tests AnTT on both, and its changes can be taken as corrections are. For macOS its changes were taken on 2026-12-25, and the workflow `antt-arm64` asks for them by hand, when the forge has a machine to give ([TESTING.md](TESTING.md#antt-on-arm64)). Windows is open. |
-| Proofs of the library in continuous integration | Upstream's build rules say the library is to be proved in 8 GB (`rattle/bazel/proofs.bzl:57`), which a small machine has. Seven of its nine crates were proved on 2026-12-22, below a small program, in a step of 645 seconds on 4 logical processors ([SMALL_PROGRAM.md](SMALL_PROGRAM.md)). On 2026-12-23 the run that packed the compiler to download proved all nine, and a small program, in 657 seconds. What is missing is a workflow that does it when the library changes. |
-| A published compiler binary | Upstream publishes none, so every user pays the bootstrap. Accepted in [DECISIONS/0008](DECISIONS/0008-a-compiler-to-download.md), and done since 2026-12-23. |
-| The corrections of upstream's defects that the fork can test | Upstream merges none. [DECISIONS/0006](DECISIONS/0006-upstream-corrections.md), accepted, says which, in what order and with what proof. The four of its list, items 1440, 21, 376 and 193, are in, and so are others that its rules admit, eight and then thirty of them together by [DECISIONS/0007](DECISIONS/0007-corrections-in-a-lot.md): [DIVERGENCES.md](DIVERGENCES.md#current-divergences) has them all. The others wait for what that record asks of each. |
+<!-- A list, because a table of these cells is wider than a phone. Each item starts with: Candidate. -->
+
+- **AnTT on Windows and on macOS**<br>The tree checks out on Windows since 2026-12-23. Open Rattle builds and tests AnTT on both, and its changes can be taken as corrections are. For macOS its changes were taken on 2026-12-25, and the workflow `antt-arm64` asks for them by hand, when the forge has a machine to give ([TESTING.md](TESTING.md#antt-on-arm64)). Windows is open.
+- **Proofs of the library in continuous integration**<br>Upstream's build rules say the library is to be proved in 8 GB (`rattle/bazel/proofs.bzl:57`), which a small machine has. Seven of its nine crates were proved on 2026-12-22, below a small program, in a step of 645 seconds on 4 logical processors ([SMALL_PROGRAM.md](SMALL_PROGRAM.md)). On 2026-12-23 the run that packed the compiler to download proved all nine, and a small program, in 657 seconds. What is missing is a workflow that does it when the library changes.
+- **A published compiler binary**<br>Upstream publishes none, so every user pays the bootstrap. Accepted in [DECISIONS/0008](DECISIONS/0008-a-compiler-to-download.md), and done since 2026-12-23.
+- **The corrections of upstream's defects that the fork can test**<br>Upstream merges none. [DECISIONS/0006](DECISIONS/0006-upstream-corrections.md), accepted, says which, in what order and with what proof. The four of its list, items 1440, 21, 376 and 193, are in, and so are others that its rules admit, eight and then thirty of them together by [DECISIONS/0007](DECISIONS/0007-corrections-in-a-lot.md): [DIVERGENCES.md](DIVERGENCES.md#current-divergences) has them all. The others wait for what that record asks of each.
 
 ## What Aegis needs from the language
 
 From the inventory. Each line is a gap between what a privacy network needs and what the base can prove today.
 
-| Need | State in the base | Source |
-|---|---|---|
-| Constant time cryptography | Not provable. | [inventory/02-mir-logic-proofs.md](inventory/02-mir-logic-proofs.md) |
-| AES, SHA and carry-less arithmetic instructions | Not emitted by the compiler. Hand written assembly (`asm fn`) has no AES, SHA or ADX, and the search found no carry-less instruction in its logic, so only foreign code has them. | [inventory/03-backend-bootstrap-tcb.md](inventory/03-backend-bootstrap-tcb.md) |
-| Contracts about network input and output | A placeholder design. The network is not modelled. | [inventory/02-mir-logic-proofs.md](inventory/02-mir-logic-proofs.md), [inventory/06-x86-model.md](inventory/06-x86-model.md) |
-| Virtual network devices | Outside the proved model. | [inventory/03-backend-bootstrap-tcb.md](inventory/03-backend-bootstrap-tcb.md) |
-| Availability and bounds on time and memory | Not provable. A stack overflow is allowed at any call. | [inventory/03-backend-bootstrap-tcb.md](inventory/03-backend-bootstrap-tcb.md) |
-| Targets other than x86-64 Linux | None. | [inventory/03-backend-bootstrap-tcb.md](inventory/03-backend-bootstrap-tcb.md) |
-| A package registry | None. Projects consume a full checkout through Bazel. | [inventory/07-build-test-tooling.md](inventory/07-build-test-tooling.md) |
-| Cryptographic primitives | None in the library. Writing them in the language gives no constant time guarantee, and linking them as foreign code turns their contracts into axioms. | [inventory/04-library-runtime-os.md](inventory/04-library-runtime-os.md) |
-| Fast packet input and output | Sockets, blocking by default, and raw readiness calls exist. Batched calls are refused by the system call policy, `io_uring` is not among the calls it allows, and the library has no event loop. | [inventory/04-library-runtime-os.md](inventory/04-library-runtime-os.md) |
-| Functional contracts on sockets | A system call's contract says which call was made, for a caller that states which calls its program makes; any other caller learns only that such a call could give the result. Of a stream's reads and writes, only a bound on the count is stated. | [inventory/04-library-runtime-os.md](inventory/04-library-runtime-os.md) |
-| Dependencies | No package manager, build scripts or procedural macros. Each dependency is ported by hand. | [inventory/01-language-surface.md](inventory/01-language-surface.md) |
+<!-- A list, because a table of these cells is wider than a phone. Each item starts with: Need. -->
 
-Only topics 02, 03, 04, 05 and 06 of the inventory have been reviewed in full, so every line of this table that cites another topic still rests on one reader.
+- **Constant time cryptography**<br>**State in the base:** Not provable.<br>**Source:** [inventory/02-mir-logic-proofs.md](inventory/02-mir-logic-proofs.md)
+- **AES, SHA and carry-less arithmetic instructions**<br>**State in the base:** Not emitted by the compiler. Hand written assembly (`asm fn`) has no AES, SHA or ADX, and the search found no carry-less instruction in its logic, so only foreign code has them.<br>**Source:** [inventory/03-backend-bootstrap-tcb.md](inventory/03-backend-bootstrap-tcb.md)
+- **Contracts about network input and output**<br>**State in the base:** A placeholder design. The network is not modelled.<br>**Source:** [inventory/02-mir-logic-proofs.md](inventory/02-mir-logic-proofs.md), [inventory/06-x86-model.md](inventory/06-x86-model.md)
+- **Virtual network devices**<br>**State in the base:** Outside the proved model.<br>**Source:** [inventory/03-backend-bootstrap-tcb.md](inventory/03-backend-bootstrap-tcb.md)
+- **Availability and bounds on time and memory**<br>**State in the base:** Not provable. A stack overflow is allowed at any call.<br>**Source:** [inventory/03-backend-bootstrap-tcb.md](inventory/03-backend-bootstrap-tcb.md)
+- **Targets other than x86-64 Linux**<br>**State in the base:** None.<br>**Source:** [inventory/03-backend-bootstrap-tcb.md](inventory/03-backend-bootstrap-tcb.md)
+- **A package registry**<br>**State in the base:** None. Projects consume a full checkout through Bazel.<br>**Source:** [inventory/07-build-test-tooling.md](inventory/07-build-test-tooling.md)
+- **Cryptographic primitives**<br>**State in the base:** None in the library. Writing them in the language gives no constant time guarantee, and linking them as foreign code turns their contracts into axioms.<br>**Source:** [inventory/04-library-runtime-os.md](inventory/04-library-runtime-os.md)
+- **Fast packet input and output**<br>**State in the base:** Sockets, blocking by default, and raw readiness calls exist. Batched calls are refused by the system call policy, `io_uring` is not among the calls it allows, and the library has no event loop.<br>**Source:** [inventory/04-library-runtime-os.md](inventory/04-library-runtime-os.md)
+- **Functional contracts on sockets**<br>**State in the base:** A system call's contract says which call was made, for a caller that states which calls its program makes; any other caller learns only that such a call could give the result. Of a stream's reads and writes, only a bound on the count is stated.<br>**Source:** [inventory/04-library-runtime-os.md](inventory/04-library-runtime-os.md)
+- **Dependencies**<br>**State in the base:** No package manager, build scripts or procedural macros. Each dependency is ported by hand.<br>**Source:** [inventory/01-language-surface.md](inventory/01-language-surface.md)
+
+Only topics 02, 03, 04, 05 and 06 of the inventory have been reviewed in full, so every line of this list that cites another topic still rests on one reader.
 
 ## Standing work
 
