@@ -1100,7 +1100,7 @@ reason = "Corrections contract-patterns, long-tuple-default, deref-move, builtin
 [[divergence]]
 path = "rattle/tests/dialect/README.md"
 kind = "modified"
-reason = "Corrections long-tuple-default, array-pattern-drops, derive-order and reference-paths of guizo/registry/corrections.toml: what the page says of them. Correction constant-values of guizo/registry/corrections.toml: what the page says of it. Correction function-any of guizo/registry/corrections.toml: what holds of such an id. Correction older-editions of guizo/registry/corrections.toml: what the page says of it. Correction passed-over-impls of guizo/registry/corrections.toml: what the page says of it."
+reason = "Corrections long-tuple-default, array-pattern-drops, derive-order and reference-paths of guizo/registry/corrections.toml: what the page says of them. Correction constant-values of guizo/registry/corrections.toml: what the page says of it. Correction function-any of guizo/registry/corrections.toml: what holds of such an id. Correction older-editions of guizo/registry/corrections.toml: what the page says of it. Correction passed-over-impls of guizo/registry/corrections.toml: what the page says of it. Pull request 340 of this repository, by JAOUADERRADI: a program says how rustc looks up a method on a tuple of 13 fields, where Rattle answers otherwise."
 
 [[divergence]]
 path = "rattle/compiler/elaborate/proofs/Invariants.antt"
@@ -1932,3 +1932,12 @@ reason = "Pull request 333 of this repository, by arry043, who first proposed it
 path = "antt/crates/antt-core/tests/core/honest.rs"
 kind = "modified"
 reason = "Pull request 334 of this repository, by snowmanjy: antt-core refuses a size with a plus in front, as antt check does."
+
+[[divergence]]
+paths = [
+  "rattle/tests/dialect/tuple_lookup/BUILD.bazel",
+  "rattle/tests/dialect/tuple_lookup/expected.txt",
+  "rattle/tests/dialect/tuple_lookup/src/main.rt",
+]
+kind = "added"
+reason = "Pull request 340 of this repository, by JAOUADERRADI: a program says how rustc looks up a method on a tuple of 13 fields, where Rattle answers otherwise."
