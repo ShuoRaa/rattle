@@ -6,6 +6,7 @@ json:json:
 csv:csv:
 toml:toml:
 compress:compress:
+image:image:compress
 http:http:
 http2:http2:
 files:files:http,datetime,no_panic
