@@ -199,6 +199,9 @@ class Pages(unittest.TestCase):
         for link in sorted(links):
             with self.subTest(link):
                 path, _, anchor = link.removeprefix(HERE).partition("#")
+                if path.endswith(".svg"):
+                    self.assertTrue((self.output / path).is_file())
+                    continue
                 page = self.pages[f"{path}index.html"]
                 if anchor:
                     self.assertIn(anchor, page.values("id"))
