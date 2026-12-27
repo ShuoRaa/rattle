@@ -47,6 +47,8 @@ _KEYS = {"id", "fault", "author", "from", "patch_ids", "commit", "tests", "fails
 # What the site says of it.
 _WORDS = {"title", "part", "base", "here", "credit"}
 _OPTIONAL = {"changed", "asks", "anchor"}
+# The later corrections that changed the same lines, which go out with it.
+_UNDER = "under"
 # What is true, or is left out.
 _MARKS = {"home", "unsound"}
 # Who runs the tests of a correction.
@@ -75,6 +77,7 @@ class Correction:
     tests: tuple[str, ...]
     fails: tuple[str, ...]
     asks: str = CARGO
+    under: tuple[str, ...] = ()
 
     @property
     def words(self) -> dict[str, str]:
@@ -91,8 +94,8 @@ def parse(document: object) -> tuple[list[Correction], list[str]]:
     for position, item in enumerate(document.get("correction", []), start=1):
         where = f"correction {item.get('id', position)}" if isinstance(item, dict) else f"correction {position}"
         needs = _KEYS | _WORDS
-        if not isinstance(item, dict) or not needs <= set(item) <= needs | _OPTIONAL | _MARKS:
-            errors.append(f"{where}: needs the keys {', '.join(sorted(needs))}, and may have {', '.join(sorted(_OPTIONAL | _MARKS))}")
+        if not isinstance(item, dict) or not needs <= set(item) <= needs | _OPTIONAL | _MARKS | {_UNDER}:
+            errors.append(f"{where}: needs the keys {', '.join(sorted(needs))}, and may have {', '.join(sorted(_OPTIONAL | _MARKS | {_UNDER}))}")
             continue
         texts = [item[key] for key in ("id", "fault", "author", "commit", "tests", *sorted(_WORDS))] + [item.get(key, "-") for key in sorted(_OPTIONAL)]
         lists = [item[key] for key in ("from", "patch_ids", "fails")]
@@ -107,6 +110,10 @@ def parse(document: object) -> tuple[list[Correction], list[str]]:
             continue
         if not all(isinstance(it, list) and all(isinstance(one, str) and one for one in it) for it in lists) or not item["fails"]:
             errors.append(f"{where}: from, patch_ids and fails are lists of texts that are not empty, and fails has one")
+            continue
+        under = item.get(_UNDER, ["-"])
+        if not isinstance(under, list) or not under or not all(isinstance(it, str) for it in under) or len(set(under)) != len(under):
+            errors.append(f"{where}: under names later corrections, each of them once, or is left out")
             continue
         if not _ID.fullmatch(item["id"]) or item["id"] in {it.id for it in found}:
             errors.append(f"{where}: an id is a letter and a number, a number, or words with hyphens, and no two are alike")
@@ -135,7 +142,12 @@ def parse(document: object) -> tuple[list[Correction], list[str]]:
         found.append(Correction(
             item["id"], item["fault"], item["author"], tuple(item["from"]), tuple(item["patch_ids"]),
             item.get("changed", ""), item["commit"], tests, tuple(item["fails"]), asks,
+            tuple(item.get(_UNDER, ())),
         ))
+    asked = {it.id: it.asks for it in found}
+    for it in found:
+        errors += [f"correction {it.id}: under names {name}, which is no other correction that {it.asks} asks for"
+                   for name in it.under if name == it.id or asked.get(name) != it.asks]
     return found, errors
 
 
@@ -276,13 +288,25 @@ def _blob(root: Path, commit: str, path: str) -> bytes | None:
     return _git(root, "cat-file", "blob", f"{commit}:{path}") if listed else None
 
 
-def without(root: Path, correction: Correction) -> dict[str, bytes | None]:
-    """The files of the commit that is checked out, with this correction alone taken out. None: the file goes."""
+def without(root: Path, correction: Correction, later: tuple[Correction, ...] = ()) -> dict[str, bytes | None]:
+    """The files of the commit that is checked out, with this correction taken out. None: the file goes.
+
+    It goes alone, but for those of `later`, which changed the same lines after it. They go first, in their order.
+    """
+    undone: dict[str, bytes | None] = {}
+    for it in (*later, correction):
+        undone |= _taken_out(root, it, undone)
+    return undone
+
+
+def _taken_out(root: Path, correction: Correction, already: dict[str, bytes | None]) -> dict[str, bytes | None]:
+    """The files that change when a correction goes out of the sources, of which `already` has some otherwise."""
     undone: dict[str, bytes | None] = {}
     for path in files_of(root, correction.commit):
         if is_a_test(path):
             continue
-        before, after, now = (_blob(root, at, path) for at in (f"{correction.commit}~1", correction.commit, "HEAD"))
+        before, after = (_blob(root, at, path) for at in (f"{correction.commit}~1", correction.commit))
+        now = already[path] if path in already else _blob(root, "HEAD", path)
         if now == after or (before is None and now is not None):
             # A file that the correction brought goes, with what a later change made of it.
             undone[path] = before
@@ -357,11 +381,14 @@ def judge(correction: Correction, whole: dict, taken_out: dict) -> list[str]:
 
 
 def measure(
-    root: Path, corrections: list[Correction], out: Path, *, cargo: tuple[str, ...] = ("cargo",), limit: int = 1800
+    root: Path, corrections: list[Correction], out: Path, *, registry: list[Correction] | tuple[Correction, ...] = (),
+    cargo: tuple[str, ...] = ("cargo",), limit: int = 1800,
 ) -> list[dict]:
     """Runs the tests of each correction with it and without it, and keeps what they printed under `out`."""
     out.mkdir(parents=True, exist_ok=True)
     results: list[dict] = []
+    # A part may have a correction without the one that goes out with it.
+    known = {it.id: it for it in (*corrections, *registry)}
     with tempfile.TemporaryDirectory() as kept:
         copy = Path(kept)
         packed = copy / "sources.tar"
@@ -371,7 +398,7 @@ def measure(
         # First each run with every correction, so that the copy is built once for them all.
         whole = {it.id: _run(commands[it.id], copy / "antt", out / f"{it.id}.with.log", limit) for it in corrections}
         for it in corrections:
-            undone = without(root, it)
+            undone = without(root, it, tuple(known[name] for name in it.under))
             as_they_were = {path: (copy / path).read_bytes() if (copy / path).is_file() else None for path in undone}
             _write(copy, undone)
             taken_out = _run(commands[it.id], copy / "antt", out / f"{it.id}.without.log", limit)
@@ -383,6 +410,7 @@ def measure(
                 "taken_out_of": sorted(undone),
                 "with": whole[it.id],
                 "without": taken_out,
+                **({"with_it_went": list(it.under)} if it.under else {}),
                 "problems": judge(it, whole[it.id], taken_out),
             })
     return results

@@ -187,7 +187,8 @@ class HistoryTest(unittest.TestCase):
 
     def entry(self, name, commit, **changed):
         item = {**ENTRY, "id": name, "commit": commit, "tests": name, "fails": [f"{name}_holds"], **changed}
-        found, errors = corrections.parse({"schema": 1, "correction": [item]})
+        others = [{**ENTRY, "id": it} for it in changed.get("under", ())]
+        found, errors = corrections.parse({"schema": 1, "correction": [item, *others]})
         self.assertEqual(errors, [])
         return found[0]
 
@@ -200,10 +201,11 @@ class HistoryTest(unittest.TestCase):
         )
         return [self.entry("E1", first), self.entry("E2", second)]
 
-    def measure(self, entries, cargo=CARGO, limit=60):
+    def measure(self, entries, cargo=CARGO, limit=60, registry=()):
         script = self.folder / "cargo.py"
         script.write_text(cargo, encoding="utf-8")
-        return corrections.measure(self.root, entries, self.folder / "out", cargo=(sys.executable, str(script)), limit=limit)
+        return corrections.measure(
+            self.root, entries, self.folder / "out", registry=registry, cargo=(sys.executable, str(script)), limit=limit)
 
     def test_one_correction_is_taken_out_and_the_other_stays(self):
         first, second = self.two()
@@ -226,6 +228,25 @@ class HistoryTest(unittest.TestCase):
             corrections.without(self.root, self.entry("E1", first))
         with self.assertRaisesRegex(corrections.Unfit, f"E2: {OTHER} came or went"):
             corrections.without(self.root, self.entry("E2", brought))
+
+    def test_a_later_correction_of_the_same_lines_goes_out_first(self):
+        mended = lib(E1=3).replace("mended E1\n", "mended E1 and E2\n")
+        _, first, second = self.history({LIB: lib()}, {LIB: lib(E1=3)}, {LIB: mended, OTHER: "new\n"})
+        one, two = self.entry("E1", first, under=["E2"]), self.entry("E2", second)
+        self.assertEqual(corrections.without(self.root, one, (two,)), {LIB: lib().encode(), OTHER: None})
+        # A part of the registry that has only the first still finds the second.
+        result, = self.measure([one], registry=[one, two])
+        self.assertEqual((result["with_it_went"], result["taken_out_of"]), (["E2"], sorted([LIB, OTHER])))
+        self.assertNotIn("with_it_went", self.measure([two])[0])
+
+    def test_the_corrections_that_go_out_too_are_others_of_the_registry(self):
+        for under, words in (
+            (["E1"], "names E1, which is no other"), (["E9"], "names E9, which is no other"),
+            ([], "each of them once"), (["E2", "E2"], "each of them once"), ("E2", "each of them once"),
+        ):
+            entries = [{**ENTRY, "under": under}, {**ENTRY, "id": "E2"}]
+            with self.subTest(under=under):
+                self.assertIn(words, "\n".join(corrections.parse({"schema": 1, "correction": entries})[1]))
 
     def test_a_correction_that_was_undone_is_noticed(self):
         _, made, _ = self.history({LIB: lib()}, {LIB: lib(E1=3)}, {LIB: lib()})
