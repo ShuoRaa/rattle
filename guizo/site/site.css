@@ -402,7 +402,7 @@ button.place:hover { background: var(--wash); }
 .messages[data-raw] > .raw { display: block; }
 .messages > button { margin-top: 0.5rem; font: 600 0.88rem/1.4 Archivo, sans-serif; }
 
-main:empty + .foot { padding-top: 2.2rem; }
+.edge + .foot { padding-top: 2.2rem; }
 .foot { padding: 0 var(--side) 3rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem var(--gap); font-size: 0.93rem; color: var(--quiet); }
 
 /* The rattle shakes: a short time, and quickly, as the animal does it. It turns about its root, which is the origin of the group. */
