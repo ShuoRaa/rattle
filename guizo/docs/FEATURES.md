@@ -2,7 +2,7 @@
 
 # What works today
 
-This page has 136 things that you may look for in a language. 106 work, 11 work in part, and 19 are not there yet.
+This page has 137 things that you may look for in a language. 106 work, 12 work in part, and 19 are not there yet.
 
 | State | What it takes |
 |---|---|
@@ -146,8 +146,9 @@ Most of this is not our work. Of the 106 that work, 83 came with Rattle, which A
 | A library for a program in Rust | works | [`//tests/ffi/rust/host:host_test`](../../rattle/tests/ffi/rust/host/main.rs) | [Rattle](https://github.com/anthropics/rattle) | |
 | `#[repr(transparent)]` | works | [`//tests/ffi/transparent:transparent_test`](../../rattle/tests/ffi/transparent/src/main.rt) | [Rattle](https://github.com/anthropics/rattle) | |
 | Functions in assembly, proved against a contract | works | [`//tests/programs/assembly:assembly_test`](../../rattle/tests/programs/assembly/src/main.rt) | [Rattle](https://github.com/anthropics/rattle) | The processor needs AVX2. |
+| `repr(C)` on an enum without fields, and `extern "system"` | partly | [corrections.toml](../../guizo/registry/corrections.toml) | Guizo | They came in after v0.1.0-alpha.6, by zimkk, so the compiler to download refuses both. An enum with fields has no `repr(C)`. |
 | A proof of the machine code of a program that calls C | not yet | [what says so](../../rattle/docs/REFERENCE.md) | | What the C promises is taken as an axiom, and the verdict names it. |
-| `#[link]`, `extern "system"` and statics in `extern` blocks | not yet | [what says so](../../rattle/docs/REFERENCE.md) | | |
+| `#[link]` and statics in `extern` blocks | not yet | [what says so](../../rattle/docs/REFERENCE.md) | | |
 
 ## Proofs
 

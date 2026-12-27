@@ -953,10 +953,14 @@ reason = "Correction lossy-casts of guizo/registry/corrections.toml: its tests."
 [[divergence]]
 paths = [
   "rattle/compiler/backend/README.md",
-  "rattle/docs/GUIDE.md",
 ]
 kind = "modified"
 reason = "Correction lossy-casts of guizo/registry/corrections.toml: what the page says of it."
+
+[[divergence]]
+path = "rattle/docs/GUIDE.md"
+kind = "modified"
+reason = "Correction lossy-casts of guizo/registry/corrections.toml: what the page says of it. Correction c-enums of guizo/registry/corrections.toml: `repr(C)` on an enum without fields, and the ABI `system` of an `extern`, are taken."
 
 [[divergence]]
 path = "rattle/compiler/syntax/src/literal.rt"
@@ -1116,7 +1120,7 @@ reason = "Corrections derive-order and renamed-derive of guizo/registry/correcti
 [[divergence]]
 path = "rattle/compiler/resolve/src/error.rt"
 kind = "modified"
-reason = "Corrections derive-order, renamed-derive and test-names of guizo/registry/corrections.toml: a derive sees only the derives before it; a derive is refused whose name is imported for another trait; and an import is refused that gives a name which the test harness trusts."
+reason = "Corrections derive-order, renamed-derive and test-names of guizo/registry/corrections.toml: a derive sees only the derives before it; a derive is refused whose name is imported for another trait; and an import is refused that gives a name which the test harness trusts. Correction c-enums of guizo/registry/corrections.toml: `repr(C)` on an enum without fields, and the ABI `system` of an `extern`, are taken."
 
 [[divergence]]
 path = "rattle/compiler/typeck/src/checker/finish.rt"
@@ -1131,7 +1135,7 @@ reason = "Corrections named-impl-lifetimes and own-nth of guizo/registry/correct
 [[divergence]]
 path = "rattle/docs/REFERENCE.md"
 kind = "modified"
-reason = "Corrections own-nth and lossy-casts of guizo/registry/corrections.toml: what the page says of them."
+reason = "Corrections own-nth and lossy-casts of guizo/registry/corrections.toml: what the page says of them. Correction c-enums of guizo/registry/corrections.toml: `repr(C)` on an enum without fields, and the ABI `system` of an `extern`, are taken."
 
 [[divergence]]
 path = "rattle/compiler/elaborate/src/walk/patterns/constants.rt"
@@ -1319,7 +1323,7 @@ reason = "The load commands of the running executable on macOS, where the build 
 [[divergence]]
 path = "antt/crates/antt-core/src/lib.rs"
 kind = "modified"
-reason = "The proved kernel runs on macOS too. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/97e51207375a86ad5e0453062e8964858ff672b0, without its part for Windows."
+reason = "The proved kernel runs on macOS too. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/97e51207375a86ad5e0453062e8964858ff672b0, without its part for Windows. Pull request 334 of this repository, by snowmanjy: antt-core refuses a size with a plus in front, as antt check does."
 
 [[divergence]]
 path = "antt/kernels/proved/store/src/raw.rs"
@@ -1559,7 +1563,6 @@ reason = "Correction inline-words of guizo/registry/corrections.toml: a malforme
 
 [[divergence]]
 paths = [
-  "rattle/compiler/backend/abi/ffi/README.md",
   "rattle/compiler/backend/build/specializing/src/lib.rt",
   "rattle/compiler/backend/build/specializing/src/linked.rt",
   "rattle/compiler/backend/codegen/src/program.rt",
@@ -1575,6 +1578,11 @@ paths = [
 ]
 kind = "modified"
 reason = "Correction process-command of guizo/registry/corrections.toml: a program can start another one, in a build without a theorem."
+
+[[divergence]]
+path = "rattle/compiler/backend/abi/ffi/README.md"
+kind = "modified"
+reason = "Correction process-command of guizo/registry/corrections.toml: a program can start another one, in a build without a theorem. Correction c-enums of guizo/registry/corrections.toml: `repr(C)` on an enum without fields, and the ABI `system` of an `extern`, are taken."
 
 [[divergence]]
 paths = [
@@ -1871,6 +1879,34 @@ reason = "Pull request 289 of this repository, by ranjith053: the summary of the
 
 [[divergence]]
 paths = [
+  "rattle/compiler/resolve/src/collect/foreign.rt",
+  "rattle/compiler/resolve/src/headers/extern_function.rt",
+  "rattle/compiler/resolve/src/headers/type_definition/repr.rt",
+  "rattle/tests/errors/dialect/alignments.rs",
+  "rattle/tests/errors/dialect/alignments.stderr",
+  "rattle/tests/errors/foreign/blocks.rt",
+  "rattle/tests/errors/foreign/blocks.stderr",
+  "rattle/tests/errors/foreign/definitions.rt",
+  "rattle/tests/errors/foreign/definitions.stderr",
+]
+kind = "modified"
+reason = "Correction c-enums of guizo/registry/corrections.toml: `repr(C)` on an enum without fields, and the ABI `system` of an `extern`, are taken."
+
+[[divergence]]
+paths = [
+  "rattle/tests/errors/foreign/enums.rt",
+  "rattle/tests/errors/foreign/enums.stderr",
+  "rattle/tests/errors/foreign/wide_enum.rt",
+  "rattle/tests/errors/foreign/wide_enum.stderr",
+  "rattle/tests/ffi/enums/BUILD.bazel",
+  "rattle/tests/ffi/enums/enums.c",
+  "rattle/tests/ffi/enums/src/main.rt",
+]
+kind = "added"
+reason = "Correction c-enums of guizo/registry/corrections.toml: `repr(C)` on an enum without fields, and the ABI `system` of an `extern`, are taken."
+
+[[divergence]]
+paths = [
   "antt/docs/images/example-dark.svg",
   "antt/docs/images/example-light.svg",
 ]
@@ -1886,3 +1922,13 @@ paths = [
 ]
 kind = "modified"
 reason = "Pull request 319 of this repository, by qiqing-77, who first proposed it upstream as pull request 121: the grammar of four READMEs is right."
+
+[[divergence]]
+path = "x86-model/x86-run/confine.c"
+kind = "modified"
+reason = "Pull request 333 of this repository, by arry043, who first proposed it upstream as pull request 180: x86-run takes an address of length zero as no address."
+
+[[divergence]]
+path = "antt/crates/antt-core/tests/core/honest.rs"
+kind = "modified"
+reason = "Pull request 334 of this repository, by snowmanjy: antt-core refuses a size with a plus in front, as antt check does."
