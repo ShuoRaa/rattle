@@ -65,10 +65,72 @@ pub fn resident() -> Option<u64> {
 }
 
 /// The same, by what `status` says.
-fn resident_of(mut status: impl Read) -> Option<u64> {
+fn resident_of(status: impl Read) -> Option<u64> {
+    // Read to the end of the `VmRSS:` line, however long the lines before it are: a process in
+    // several hundred supplementary groups has a `Groups:` line that pushes `VmRSS:` past any
+    // fixed first read, and a figure missed there would silently lift the limit.
+    kib_in(status, b"VmRSS:")?.checked_mul(1024)
+}
+
+/// The number after the first `key` that begins a line of what `reader` says, read a fixed
+/// buffer at a time so that no line, however long, is held whole. It allocates nothing and
+/// takes no lock, as [`resident`] must not.
+fn kib_in(mut reader: impl Read, key: &[u8]) -> Option<u64> {
+    // Where the scan stands: matching `key` at the start of a line, passing over the rest of a
+    // line that is not it, between `key` and its number, or in the number itself.
+    #[derive(Clone, Copy, PartialEq)]
+    enum At {
+        Key,
+        RestOfLine,
+        BeforeNumber,
+        Number,
+    }
+    let mut at = if key.is_empty() {
+        At::BeforeNumber
+    } else {
+        At::Key
+    };
+    let mut matched = 0;
+    let mut number: Option<u64> = None;
     let mut text = [0u8; 4096];
-    let n = status.read(&mut text).ok()?;
-    kib_after(&text[..n], b"VmRSS:")?.checked_mul(1024)
+    loop {
+        let n = match reader.read(&mut text) {
+            Ok(n) => n,
+            Err(it) if it.kind() == std::io::ErrorKind::Interrupted => continue,
+            Err(_) => return None,
+        };
+        if n == 0 {
+            return if at == At::Number { number } else { None };
+        }
+        for &byte in &text[..n] {
+            match at {
+                At::Key if byte == key[matched] => {
+                    matched += 1;
+                    if matched == key.len() {
+                        at = At::BeforeNumber;
+                    }
+                }
+                At::Key | At::RestOfLine if byte == b'\n' => {
+                    at = At::Key;
+                    matched = 0;
+                }
+                At::Key => at = At::RestOfLine,
+                At::RestOfLine => {}
+                At::BeforeNumber | At::Number if byte.is_ascii_digit() => {
+                    at = At::Number;
+                    number = Some(
+                        number
+                            .unwrap_or(0)
+                            .checked_mul(10)?
+                            .checked_add(u64::from(byte - b'0'))?,
+                    );
+                }
+                At::BeforeNumber if matches!(byte, b' ' | b'\t' | b'\r') => {}
+                At::BeforeNumber => return None,
+                At::Number => return number,
+            }
+        }
+    }
 }
 
 /// How many bytes this process may still take: up to `limit`, and so that a tenth of all that it can have stays free. Under a limit on its address space (`ulimit -v`), a quarter of what
