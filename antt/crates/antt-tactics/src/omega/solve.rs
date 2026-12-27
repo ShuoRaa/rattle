@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: correction 1756 of guizo/registry/corrections.toml.
 
 //! One attempt at one statement: what is at hand is read within the counts, sorted into groups and decided, with splits on demand.
 //! A split is dropped if the proof of a case does not rest on it (Gaschnig's backjumping).

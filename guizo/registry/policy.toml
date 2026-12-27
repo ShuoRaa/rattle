@@ -261,7 +261,7 @@ reason = "Correction 1458 of guizo/registry/corrections.toml: what a clock cut s
 [[divergence]]
 path = "antt/crates/antt/tests/omega.rs"
 kind = "modified"
-reason = "Correction 1458 of guizo/registry/corrections.toml: its test was added."
+reason = "Correction 1458 of guizo/registry/corrections.toml: its test was added. Correction 1756 of guizo/registry/corrections.toml: its test."
 
 [[divergence]]
 path = "antt/crates/antt-cli/src/lib.rs"
