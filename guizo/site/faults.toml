@@ -295,6 +295,13 @@ files = [
 ]
 
 [[tests]]
+text = "The `Bag` example in the README of AnTT, and its two pictures, write the list the way `antt fmt` does. By YourWisemaker, in [pull request 291](https://github.com/cfigueiroa/guizo/pull/291)."
+files = [
+  "antt/docs/images/example-dark.svg",
+  "antt/docs/images/example-light.svg",
+]
+
+[[tests]]
 text = "The grammar of four READMEs is right. By qiqing-77, in [pull request 319](https://github.com/cfigueiroa/guizo/pull/319)."
 files = [
   "README.md",
