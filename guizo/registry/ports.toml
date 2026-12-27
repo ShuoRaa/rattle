@@ -232,7 +232,24 @@ cryptographic = false
 ported = "2026-12-25"
 compared = "2026-12-25"
 evidence = ["guizo/stack/README.md"]
-used_by = ["guizo/stack/ws"]
+used_by = ["guizo/stack/ws", "guizo/stack/image"]
+
+[[port]]
+name = "image"
+origin = "open-rattle"
+commit = "f144776868b4908d77edc4db565615448bd2c98c"
+licence = "Apache-2.0"
+licence_file = "guizo/stack/LICENSE"
+paths = ["guizo/stack/image"]
+changes = "The folder src was taken, without jpeg.rs and the folder jpeg: they follow the code of libjpeg and name no licence of it. Each source starts with a note of where it came from. Two files are edited by guizo/stack/take.py, which writes the notes and compares every file: a JPEG is refused. Its page and its scripts were not taken."
+level = "PORTED"
+property = "Nothing is proved. Its own tests pass, built with the compiler of this project and built with rustc."
+classification = "EXPERIMENTAL"
+cryptographic = false
+ported = "2026-12-27"
+compared = "2026-12-27"
+evidence = ["guizo/stack/README.md"]
+used_by = []
 
 [[port]]
 name = "http"

@@ -20,7 +20,7 @@ from types import ModuleType
 
 from . import (advisories, before_push, bootstrap_record, checkout, citations, compiler_corrections, corrections, everyday, features, figures,
                follow, identity, lists, mutation_gate, original_tests, outside_tests, ports, programs_record, provenance, recheck_record,
-               records, registry, same_answers, same_digests, same_facts, same_limits, same_lines, sbom, scan, toolchain, upstream_tests, watch,
+               records, registry, same_answers, same_digests, same_facts, same_limits, same_lines, sbom, scan, tables, toolchain, upstream_tests, watch,
                windows_paths)
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[3]
@@ -273,13 +273,20 @@ def cmd_newest(args: argparse.Namespace) -> int:
 
 def cmd_docs_check(args: argparse.Namespace) -> int:
     findings: list[str] = []
+    wide: list[str] = []
     names = [name for name in _owned_files(args) if name.endswith(".md")]
+    # A page of Rattle that the fork corrected keeps its form, so that it still compares with the page it came from.
+    changed = [item for item in _policy_document(args.root / args.policy).get("divergence", []) if item.get("kind") == "modified"]
+    of_rattle = {path for item in changed for path in provenance.paths_of(item)}
     for name in names:
         text = (args.root / name).read_text(encoding="utf-8", errors="replace")
         findings += scan.broken_links(name, text, lambda target: (args.root / target).exists())
+        if name not in of_rattle:
+            wide += tables.too_wide(name, text)
     code = _fail("docs links", findings)
     if code == 0:
         print(f"  {len(names)} Markdown file(s) checked")
+    code |= _fail("docs tables", wide)
     code |= _fail("docs numbers", figures.problems(args.root, figures.load(args.root)))
     behind = sorted(_written().behind(args.root))
     return code | _fail("docs pages", [f"{name} fell behind: python3 guizo/tools/run.py refresh writes it again" for name in behind])
@@ -740,8 +747,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_argument("--base", help="the commit to start after; by default the base commit of the policy")
     sub.set_defaults(run=cmd_identity_check)
 
-    sub = commands.add_parser("docs-check", help="check the relative links of the project's Markdown files, and the numbers "
-                                                 "that pages repeat")
+    sub = commands.add_parser("docs-check", help="check the relative links of the project's Markdown files, the width "
+                                                 "of their tables, and the numbers that pages repeat")
     with_policy(sub)
     sub.set_defaults(run=cmd_docs_check)
 

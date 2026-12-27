@@ -1,6 +1,6 @@
 # Libraries for programs
 
-These libraries are tested, not proved. They read and write common formats, read and write HTTP, keep a small database and ask it with typed queries, and make web pages. All of them come from [Open Rattle](https://github.com/openrattleorg/rattle), another fork of Rattle, and its contributors wrote them.
+These libraries are tested, not proved. They read and write common formats, one of pictures among them, read and write HTTP, keep a small database and ask it with typed queries, and make web pages. All of them come from [Open Rattle](https://github.com/openrattleorg/rattle), another fork of Rattle, and its contributors wrote them.
 
 They are ordinary Rust, in the part of the language that the compiler of Guizo takes, and use only the standard library. A program that uses one is built and not proved: nothing here has a contract, and `guizo prove` takes one crate. Where a comment in a source says that something is proved, it speaks of the origin, and nobody checked that here. For JSON with a proof, see [coilson](../programs/coilson/README.md).
 
@@ -10,25 +10,26 @@ They are EXPERIMENTAL. No person of this project has audited them, and `http`, `
 
 Each crate was built from one source with two compilers, the published one of this project and `rustc`, and its tests ran with both.
 
-| Library | What it does | Tests that pass with Guizo | With `rustc` | Who wrote it |
-|---|---|---|---|---|
-| [`json`](json/src/lib.rs) | JSON values, read and written. JSON Pointer, JSON Patch, and a part of JSON Schema | 110 | 110 | noler-projects, PrivacyOnion, AlxcBTW, ABOY-lm, Simon.Driescher, Cassian433 |
-| [`csv`](csv/src/lib.rs) | CSV, read in pieces of any size and written | 36 | 36 | PrivacyOnion |
-| [`toml`](toml/src/lib.rs) | A reader of TOML 1.0, for settings | 30 | 30 | PrivacyOnion |
-| [`datetime`](datetime/src/lib.rs) | Dates, times, time zones and durations, and the date formats of the web | 28 | 28 | PrivacyOnion, THEMAN, AlxcBTW, ABOY-lm, noler-projects |
-| [`compress`](compress/src/lib.rs) | DEFLATE, gzip and zlib, both ways, with a limit on the output | 57 | 57 | Farouk Umar, PrivacyOnion, noler-projects, David Niessen, AlxcBTW |
-| [`http`](http/src/lib.rs) | HTTP/1.1: reads requests, writes responses, and finds the function for a path. It opens no socket | 66 | 66 | AlxcBTW, noler-projects, Alec Fritsch, PrivacyOnion, David Niessen, ZeroTrustZein, ajvikram |
-| [`http2`](http2/src/lib.rs) | HTTP/2: header compression, frames, streams, and the server's side of a connection. It opens no socket | 36 | 36 | noler-projects, virp-mta, AlxcBTW |
-| [`files`](files/src/lib.rs) | Serves a folder: the kind of each file, `ETag`, requests that ask for a file only if it changed, and parts of a file. A path or a link never leads out of the folder. It opens no socket | 50 | 50 | noler-projects, AlxcBTW, ABOY-lm, Alec Fritsch, PrivacyOnion, David Niessen |
-| [`ws`](ws/src/lib.rs) | WebSocket (RFC 6455): the opening, frames, messages and compression, for both sides of a connection. It opens no socket | 156 | 156 | PrivacyOnion, Farouk Umar, AlxcBTW, noler-projects, Alec Fritsch |
-| [`db`](db/src/lib.rs) | A small SQL database in one file | 82 | 82 | ABOY-lm, tony-aikit, PrivacyOnion, noler-projects |
-| [`no-panic`](no-panic/src/lib.rs) | Finds the places in a source file that can panic | 15 | 15 | AlxcBTW |
-| [`orm`](orm/src/lib.rs) | Describes a table of `db` as a struct, and reads and writes its rows with typed queries. A column of another table or a value of another type does not compile. No value enters the text of the SQL | 27 | 30 | Csaba Apagyi |
-| [`ui`](ui/src/lib.rs) | Web pages as a tree of elements: HTML, the difference between two trees, styles | 85 | 96 | noler-projects, PrivacyOnion, THEMAN, AlxcBTW, David Niessen, virp-mta, ABOY-lm, Novatory, ethaenall |
-| [`ui-primitives`](ui-primitives/src/lib.rs) | The parts of a page, such as menus, dialogs and tables, with the keyboard and for screen readers | 141 | 141 | noler-projects, THEMAN, ABOY-lm, Fabian, David Niessen |
-| [`ui-charts`](ui-charts/src/lib.rs) | Line, bar and pie charts as SVG, with a table for screen readers | 14 | 14 | noler-projects |
+<!-- A list, because a table of these cells is wider than the page. Each item starts with: Library. -->
 
-These are the results of [run 52138419014](https://github.com/cfigueiroa/guizo/actions/runs/52138419014) on 2026-12-27, with Guizo v0.1.0-alpha.6 and `rustc` 1.99.0-nightly of 2026-08-14 (MEASURED). No test failed with either. The names are those of the commits that touched the `src` folder of each library, as the history of the origin has them, without its bots.
+- **[`json`](json/src/lib.rs)**<br>**What it does:** JSON values, read and written. JSON Pointer, JSON Patch, and a part of JSON Schema<br>**Tests that pass with Guizo:** 110 · **With `rustc`:** 110<br>**Who wrote it:** noler-projects, PrivacyOnion, AlxcBTW, ABOY-lm, Simon.Driescher, Cassian433
+- **[`csv`](csv/src/lib.rs)**<br>**What it does:** CSV, read in pieces of any size and written<br>**Tests that pass with Guizo:** 36 · **With `rustc`:** 36 · **Who wrote it:** PrivacyOnion
+- **[`toml`](toml/src/lib.rs)**<br>**What it does:** A reader of TOML 1.0, for settings<br>**Tests that pass with Guizo:** 30 · **With `rustc`:** 30 · **Who wrote it:** PrivacyOnion
+- **[`datetime`](datetime/src/lib.rs)**<br>**What it does:** Dates, times, time zones and durations, and the date formats of the web<br>**Tests that pass with Guizo:** 28 · **With `rustc`:** 28<br>**Who wrote it:** PrivacyOnion, THEMAN, AlxcBTW, ABOY-lm, noler-projects
+- **[`compress`](compress/src/lib.rs)**<br>**What it does:** DEFLATE, gzip and zlib, both ways, with a limit on the output<br>**Tests that pass with Guizo:** 57 · **With `rustc`:** 57<br>**Who wrote it:** Farouk Umar, PrivacyOnion, noler-projects, David Niessen, AlxcBTW
+- **[`image`](image/src/lib.rs)**<br>**What it does:** Pictures in PNG, read and written, and made smaller in linear light. Turns the colours of an ICC profile into sRGB. A JPEG is refused as `Unsupported`<br>**Tests that pass with Guizo:** 31 · **With `rustc`:** 31<br>**Who wrote it:** David Niessen, Farouk Umar, Qsai Wolf, noler-projects
+- **[`http`](http/src/lib.rs)**<br>**What it does:** HTTP/1.1: reads requests, writes responses, and finds the function for a path. It opens no socket<br>**Tests that pass with Guizo:** 66 · **With `rustc`:** 66<br>**Who wrote it:** AlxcBTW, noler-projects, Alec Fritsch, PrivacyOnion, David Niessen, ZeroTrustZein, ajvikram
+- **[`http2`](http2/src/lib.rs)**<br>**What it does:** HTTP/2: header compression, frames, streams, and the server's side of a connection. It opens no socket<br>**Tests that pass with Guizo:** 36 · **With `rustc`:** 36<br>**Who wrote it:** noler-projects, virp-mta, AlxcBTW
+- **[`files`](files/src/lib.rs)**<br>**What it does:** Serves a folder: the kind of each file, `ETag`, requests that ask for a file only if it changed, and parts of a file. A path or a link never leads out of the folder. It opens no socket<br>**Tests that pass with Guizo:** 50 · **With `rustc`:** 50<br>**Who wrote it:** noler-projects, AlxcBTW, ABOY-lm, Alec Fritsch, PrivacyOnion, David Niessen
+- **[`ws`](ws/src/lib.rs)**<br>**What it does:** WebSocket (RFC 6455): the opening, frames, messages and compression, for both sides of a connection. It opens no socket<br>**Tests that pass with Guizo:** 156 · **With `rustc`:** 156<br>**Who wrote it:** PrivacyOnion, Farouk Umar, AlxcBTW, noler-projects, Alec Fritsch
+- **[`db`](db/src/lib.rs)**<br>**What it does:** A small SQL database in one file<br>**Tests that pass with Guizo:** 82 · **With `rustc`:** 82<br>**Who wrote it:** ABOY-lm, tony-aikit, PrivacyOnion, noler-projects
+- **[`no-panic`](no-panic/src/lib.rs)**<br>**What it does:** Finds the places in a source file that can panic<br>**Tests that pass with Guizo:** 15 · **With `rustc`:** 15 · **Who wrote it:** AlxcBTW
+- **[`orm`](orm/src/lib.rs)**<br>**What it does:** Describes a table of `db` as a struct, and reads and writes its rows with typed queries. A column of another table or a value of another type does not compile. No value enters the text of the SQL<br>**Tests that pass with Guizo:** 27 · **With `rustc`:** 30 · **Who wrote it:** Csaba Apagyi
+- **[`ui`](ui/src/lib.rs)**<br>**What it does:** Web pages as a tree of elements: HTML, the difference between two trees, styles<br>**Tests that pass with Guizo:** 85 · **With `rustc`:** 96<br>**Who wrote it:** noler-projects, PrivacyOnion, THEMAN, AlxcBTW, David Niessen, virp-mta, ABOY-lm, Novatory, ethaenall
+- **[`ui-primitives`](ui-primitives/src/lib.rs)**<br>**What it does:** The parts of a page, such as menus, dialogs and tables, with the keyboard and for screen readers<br>**Tests that pass with Guizo:** 141 · **With `rustc`:** 141<br>**Who wrote it:** noler-projects, THEMAN, ABOY-lm, Fabian, David Niessen
+- **[`ui-charts`](ui-charts/src/lib.rs)**<br>**What it does:** Line, bar and pie charts as SVG, with a table for screen readers<br>**Tests that pass with Guizo:** 14 · **With `rustc`:** 14 · **Who wrote it:** noler-projects
+
+These are the results of [run 52146551638](https://github.com/cfigueiroa/guizo/actions/runs/52146551638) on 2026-12-27, with Guizo v0.1.0-alpha.6 and `rustc` 1.99.0-nightly of 2026-08-14 (MEASURED). No test failed with either. The names are those of the commits that touched the `src` folder of each library, as the history of the origin has them, without its bots.
 
 The 11 tests of `ui` that only `rustc` runs carry a condition of the origin, `#[cfg(panic = "unwind")]`, which leaves them out of a build with Rattle. Seven start another program, which the library of Guizo could not do before `v0.1.0-alpha.6`. Three make a link to a folder, and one tests a helper of the others. The 3 of `orm` have the same condition, which this project added: two catch a panic, and one starts the test program again with words that only that of `rustc` knows. No other test ends in another way, or exists in one build only.
 
@@ -47,7 +48,7 @@ The first lines of `src/lib.rs` of each library say what it promises and where i
 
 ## What was taken and what was not
 
-Open Rattle had 65 crates there when the first of these were taken. 32 of them do cryptography or use a crate that does, and this project has not decided about those. The other 33 were built and tested in [run 51824366384](https://github.com/cfigueiroa/guizo/actions/runs/51824366384), with Guizo v0.1.0-alpha.3. A crate comes in only if it builds, all of its tests pass, and the same holds for what it uses. `orm` is newer than those. It also speaks to PostgreSQL in the origin, through the crate `postgres`, which signs in with cryptography. That part was left out, so here it works with `db` alone.
+Open Rattle had 65 crates there when the first of these were taken. 32 of them do cryptography or use a crate that does, and this project has not decided about those. The other 33 were built and tested in [run 51824366384](https://github.com/cfigueiroa/guizo/actions/runs/51824366384), with Guizo v0.1.0-alpha.3. A crate comes in only if it builds, all of its tests pass, and the same holds for what it uses. `orm` is newer than those. It also speaks to PostgreSQL in the origin, through the crate `postgres`, which signs in with cryptography. That part was left out, so here it works with `db` alone. `image` came later than those too, and without its part for JPEG: see the table.
 
 None of the crates that came in has a cipher or random numbers of its own, and one has a cryptographic hash. `ws` has a SHA-1, in [`src/sha1.rs`](ws/src/sha1.rs), because RFC 6455 makes the first answer of a server with it. That answer shows that the server read the request, and protects nothing. SHA-1 is broken, so the module is private to the crate, and nothing outside it can call it. The random numbers that a client needs come from its caller. Encryption is the work of what carries the connection, and nothing here does it. `compress` has the checksums of its formats, CRC-32 and Adler-32, and `db` and `ui` have FNV-1a. In `db` it finds a damaged file, and not one that somebody changed on purpose. In `ui` it makes names. Some tests make their input with a generator that starts from a fixed number.
 
@@ -55,7 +56,7 @@ The crates that waited for `std::process::Command`, or for the type of a functio
 
 | Crate | Why it is not here |
 |---|---|
-| `image` | All of its 42 tests pass. Its JPEG part says that it follows the code of libjpeg step by step, and names no licence of libjpeg. A person has to look at that first. |
+| JPEG, in `image` | All of its tests pass. It says that it follows the code of libjpeg step by step, and names no licence of libjpeg. A person has to look at that first. |
 | `docs`, `bindgen` | All of their tests pass, 9 and 17, and nobody has brought them in yet: [issue 314](https://github.com/cfigueiroa/guizo/issues/314) and [issue 315](https://github.com/cfigueiroa/guizo/issues/315). |
 | `ui-state` | 226 of its tests pass and 1 fails. The name of a function has one id as `Any` in each function that uses it, and another in the next. So this library takes a component that was drawn from one place, and then from another, for a new one, and draws all of it again. |
 | `ui-web`, `ui-terminal` | All of their tests pass, 71 and 59. They use `ui-state`. |
@@ -81,11 +82,11 @@ Each program in [`missing/`](missing) is the smallest one that shows something t
 
 ## Following the origin
 
-| | |
-|---|---|
-| Origin | [openrattleorg/rattle](https://github.com/openrattleorg/rattle), folder `stack` |
-| Commit | `a0582d826dd6f805ca2345c12ac156852eceab3c`, and `36cabc6416eb132fd070071e7f00646da05bde2b` for `orm` |
-| Licence | Apache-2.0, with the origin's [LICENSE](LICENSE). Copyright 2026 Open Rattle contributors. |
-| What was changed | Each source starts with a note of where it came from. In `toml/src/tests.rs`, a comment stands after three example addresses, because a check of this project asks for it. `files` uses `server` in the origin, which is not here: `files/src/serve.rs` names the kind of function that a route calls, and `files/src/tests.rs` has a small server for the tests. `orm` came without its files for PostgreSQL, and three of its tests are left to `rustc`. Its proof of the text of the SQL was not taken: `orm/src/sql.rt` is here because a test compares it with the code. |
+<!-- A list, because a table of these cells is wider than the page. -->
+
+- **Origin**<br>[openrattleorg/rattle](https://github.com/openrattleorg/rattle), folder `stack`
+- **Commit**<br>`a0582d826dd6f805ca2345c12ac156852eceab3c`, and `36cabc6416eb132fd070071e7f00646da05bde2b` for `orm`, and `f144776868b4908d77edc4db565615448bd2c98c` for `image`
+- **Licence**<br>Apache-2.0, with the origin's [LICENSE](LICENSE). Copyright 2026 Open Rattle contributors.
+- **What was changed**<br>Each source starts with a note of where it came from. In `toml/src/tests.rs`, a comment stands after three example addresses, because a check of this project asks for it. `files` uses `server` in the origin, which is not here: `files/src/serve.rs` names the kind of function that a route calls, and `files/src/tests.rs` has a small server for the tests. `orm` came without its files for PostgreSQL, and three of its tests are left to `rustc`. Its proof of the text of the SQL was not taken: `orm/src/sql.rt` is here because a test compares it with the code. `image` came without its files for JPEG, and one of its tests asks that such a file is refused.
 
 [`take.py`](take.py) writes the files from a checkout of the origin, with their notes. With `--check` it compares every file, and the workflow [`stack`](../../.github/workflows/stack.yml) does that on each run. A pull request may change a library here before the origin does, or in another way. [`ahead.txt`](ahead.txt) names those files with the pull request, `take.py --ahead` writes that, and such a file is not compared. To take a newer commit, change `COMMIT` there, or the commit of one library in `LATER`, run it, and run the tests.

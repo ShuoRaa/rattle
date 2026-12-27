@@ -75,7 +75,7 @@ Confidence as the readers gave it, after the corrections: 385 high, 109 medium, 
 
 ## Defects to look for in the fork
 
-What each item claims is the reader's summary of it. None of these was reproduced here: whether the fork's tree has the defect is UNKNOWN until someone looks. The other `check-here` items (`robustness`, `frontend-conformance` and `library-or-runtime`) are in [the table of items](03-upstream-tracker-items.md).
+What each item claims is the reader's summary of it. None of these was reproduced here: whether the fork's tree has the defect is UNKNOWN until someone looks. The other `check-here` items (`robustness`, `frontend-conformance` and `library-or-runtime`) are in [the list of items](03-upstream-tracker-items.md).
 
 ### `soundness`: something false is accepted, or an obligation is skipped
 
@@ -157,42 +157,42 @@ The 158 items of parts 1 to 8 were read by a Claude Sonnet model and again by gp
 
 ## What the third reading changed
 
-| Item | The reader filed | Now | Why |
-|---|---|---|---|
-| [50](https://github.com/anthropics/rattle/pull/50) | same kind and action; reason rewritten | `ecosystem`, `context` | The 1776 lines are the whole of the four files that a Windows checkout cannot hold; see the section on pull requests 50 and 54. |
-| [54](https://github.com/anthropics/rattle/pull/54) | same kind and action; reason rewritten | `capability`, `context` | The 1776 lines are the whole of the four files that a Windows checkout cannot hold; see the section on pull requests 50 and 54. |
-| [62](https://github.com/anthropics/rattle/issues/62) | kind `tooling` | kind `build-or-portability` | The two readers split between tooling and build-or-portability; rule 6 takes the kind that comes first. |
-| [72](https://github.com/anthropics/rattle/issues/72) | action `context` | action `candidate` | Contested item. The first reader could not open the link and filed the item as too vague to act on. The session opened the link on 2026-12-21 and read the description of the index; the table of results is drawn by a script and was not read. |
-| [76](https://github.com/anthropics/rattle/issues/76) | kind `ecosystem`, component `none` | kind `performance`, component `bootstrap-or-build` | The first reader gave ecosystem, the second performance. The time of the bootstrap is a technical claim (rule 2) and performance comes first (rule 6); it repeats what upstream documents, so the action is context. |
-| [113](https://github.com/anthropics/rattle/issues/113) | kind `question-or-design`, action `context` | kind `performance`, action `candidate` | The first reader gave question-or-design. The body carries measurements, and performance comes first in the order of kinds (rule 6). |
-| [195](https://github.com/anthropics/rattle/issues/195) | same kind and action; reason and confidence rewritten | `soundness`, `check-here` | The claim restates the project's own record and shows no new case. |
-| [199](https://github.com/anthropics/rattle/pull/199) | kind `tooling`, action `candidate`, component `repository` | kind `no-request`, action `none`, component `none` | The first reader gave tooling from a comment. Nothing in the item says what the change does. |
-| [221](https://github.com/anthropics/rattle/issues/221) | same kind and action; reason rewritten | `soundness`, `check-here` | The reason now gives the counts from the project's own record that the body cites. |
-| [225](https://github.com/anthropics/rattle/issues/225) | same kind and action; evidence rewritten | `ecosystem`, `context` | The evidence was a placeholder character of the empty body; it now comes from the comment that the reason describes. |
-| [235](https://github.com/anthropics/rattle/pull/235) | kind `memory-or-concurrency` | kind `miscompilation` | The first reader gave memory-or-concurrency from the title. Item 88, which reports the defect, is read as miscompilation, and a fix takes the kind of what it fixes. |
-| [280](https://github.com/anthropics/rattle/issues/280) | same kind and action; evidence rewritten | `project-policy`, `context` | The body only says 'as in the title'; the evidence comes from the title. |
-| [352](https://github.com/anthropics/rattle/issues/352) | kind `miscompilation`, action `check-here`, component `rattle-compiler` | kind `no-request`, action `none`, component `none` | The first reader gave miscompilation, taking the joke as a report. |
-| [357](https://github.com/anthropics/rattle/issues/357) | kind `soundness`, action `check-here`, component `antt-checker` | kind `no-request`, action `none`, component `none` | The first reader gave soundness, taking the joke as a report. |
-| [397](https://github.com/anthropics/rattle/issues/397) | kind `memory-or-concurrency`, action `check-here`, component `rattle-compiler` | kind `no-request`, action `none`, component `none` | The first reader gave memory-or-concurrency, taking the joke as a report. |
-| [506](https://github.com/anthropics/rattle/issues/506) | kind `soundness`, action `check-here`, component `rattle-compiler` | kind `no-request`, action `none`, component `none` | The first reader gave soundness, taking the parody as a report. |
-| [1375](https://github.com/anthropics/rattle/issues/1375) | same kind and action; reason and confidence rewritten | `security-boundary`, `check-here` | Kept as security-boundary because the body repeats a claim that can be checked (rule 2); item 149 is the report itself. |
-| [1474](https://github.com/anthropics/rattle/issues/1474) | kind `capability`, action `context`, component `rattle-library` | kind `no-request`, action `none`, component `none` | The first reader gave capability. |
-| [1488](https://github.com/anthropics/rattle/pull/1488) | kind `project-policy`, action `context`, component `repository` | kind `no-request`, action `none`, component `none` | The first reader gave project-policy. Changes that delete the whole tree with no technical content are read as no-request, as items 126 and 137. |
-| [1497](https://github.com/anthropics/rattle/issues/1497) | kind `capability`, action `context` | kind `no-request`, action `none` | The first reader gave capability. |
-| [1505](https://github.com/anthropics/rattle/issues/1505) | same kind and action; reason and confidence rewritten | `soundness`, `check-here` | A question about a contract that promises less than the name of the function suggests; soundness comes first in the order of kinds. |
-| [1510](https://github.com/anthropics/rattle/issues/1510) | kind `miscompilation`, action `check-here`, component `rattle-compiler` | kind `no-request`, action `none`, component `none` | The first reader gave miscompilation, taking the joke as a report. |
+<!-- A list, because a table of these cells is wider than the page. Each item starts with: Item. -->
+
+- **[50](https://github.com/anthropics/rattle/pull/50)**<br>**The reader filed:** same kind and action; reason rewritten<br>**Now:** `ecosystem`, `context`<br>**Why:** The 1776 lines are the whole of the four files that a Windows checkout cannot hold; see the section on pull requests 50 and 54.
+- **[54](https://github.com/anthropics/rattle/pull/54)**<br>**The reader filed:** same kind and action; reason rewritten<br>**Now:** `capability`, `context`<br>**Why:** The 1776 lines are the whole of the four files that a Windows checkout cannot hold; see the section on pull requests 50 and 54.
+- **[62](https://github.com/anthropics/rattle/issues/62)**<br>**The reader filed:** kind `tooling` · **Now:** kind `build-or-portability`<br>**Why:** The two readers split between tooling and build-or-portability; rule 6 takes the kind that comes first.
+- **[72](https://github.com/anthropics/rattle/issues/72)**<br>**The reader filed:** action `context` · **Now:** action `candidate`<br>**Why:** Contested item. The first reader could not open the link and filed the item as too vague to act on. The session opened the link on 2026-12-21 and read the description of the index; the table of results is drawn by a script and was not read.
+- **[76](https://github.com/anthropics/rattle/issues/76)**<br>**The reader filed:** kind `ecosystem`, component `none`<br>**Now:** kind `performance`, component `bootstrap-or-build`<br>**Why:** The first reader gave ecosystem, the second performance. The time of the bootstrap is a technical claim (rule 2) and performance comes first (rule 6); it repeats what upstream documents, so the action is context.
+- **[113](https://github.com/anthropics/rattle/issues/113)**<br>**The reader filed:** kind `question-or-design`, action `context`<br>**Now:** kind `performance`, action `candidate`<br>**Why:** The first reader gave question-or-design. The body carries measurements, and performance comes first in the order of kinds (rule 6).
+- **[195](https://github.com/anthropics/rattle/issues/195)**<br>**The reader filed:** same kind and action; reason and confidence rewritten<br>**Now:** `soundness`, `check-here`<br>**Why:** The claim restates the project's own record and shows no new case.
+- **[199](https://github.com/anthropics/rattle/pull/199)**<br>**The reader filed:** kind `tooling`, action `candidate`, component `repository`<br>**Now:** kind `no-request`, action `none`, component `none`<br>**Why:** The first reader gave tooling from a comment. Nothing in the item says what the change does.
+- **[221](https://github.com/anthropics/rattle/issues/221)**<br>**The reader filed:** same kind and action; reason rewritten<br>**Now:** `soundness`, `check-here`<br>**Why:** The reason now gives the counts from the project's own record that the body cites.
+- **[225](https://github.com/anthropics/rattle/issues/225)**<br>**The reader filed:** same kind and action; evidence rewritten<br>**Now:** `ecosystem`, `context`<br>**Why:** The evidence was a placeholder character of the empty body; it now comes from the comment that the reason describes.
+- **[235](https://github.com/anthropics/rattle/pull/235)**<br>**The reader filed:** kind `memory-or-concurrency` · **Now:** kind `miscompilation`<br>**Why:** The first reader gave memory-or-concurrency from the title. Item 88, which reports the defect, is read as miscompilation, and a fix takes the kind of what it fixes.
+- **[280](https://github.com/anthropics/rattle/issues/280)**<br>**The reader filed:** same kind and action; evidence rewritten<br>**Now:** `project-policy`, `context`<br>**Why:** The body only says 'as in the title'; the evidence comes from the title.
+- **[352](https://github.com/anthropics/rattle/issues/352)**<br>**The reader filed:** kind `miscompilation`, action `check-here`, component `rattle-compiler`<br>**Now:** kind `no-request`, action `none`, component `none`<br>**Why:** The first reader gave miscompilation, taking the joke as a report.
+- **[357](https://github.com/anthropics/rattle/issues/357)**<br>**The reader filed:** kind `soundness`, action `check-here`, component `antt-checker`<br>**Now:** kind `no-request`, action `none`, component `none`<br>**Why:** The first reader gave soundness, taking the joke as a report.
+- **[397](https://github.com/anthropics/rattle/issues/397)**<br>**The reader filed:** kind `memory-or-concurrency`, action `check-here`, component `rattle-compiler`<br>**Now:** kind `no-request`, action `none`, component `none`<br>**Why:** The first reader gave memory-or-concurrency, taking the joke as a report.
+- **[506](https://github.com/anthropics/rattle/issues/506)**<br>**The reader filed:** kind `soundness`, action `check-here`, component `rattle-compiler`<br>**Now:** kind `no-request`, action `none`, component `none`<br>**Why:** The first reader gave soundness, taking the parody as a report.
+- **[1375](https://github.com/anthropics/rattle/issues/1375)**<br>**The reader filed:** same kind and action; reason and confidence rewritten<br>**Now:** `security-boundary`, `check-here`<br>**Why:** Kept as security-boundary because the body repeats a claim that can be checked (rule 2); item 149 is the report itself.
+- **[1474](https://github.com/anthropics/rattle/issues/1474)**<br>**The reader filed:** kind `capability`, action `context`, component `rattle-library`<br>**Now:** kind `no-request`, action `none`, component `none`<br>**Why:** The first reader gave capability.
+- **[1488](https://github.com/anthropics/rattle/pull/1488)**<br>**The reader filed:** kind `project-policy`, action `context`, component `repository`<br>**Now:** kind `no-request`, action `none`, component `none`<br>**Why:** The first reader gave project-policy. Changes that delete the whole tree with no technical content are read as no-request, as items 126 and 137.
+- **[1497](https://github.com/anthropics/rattle/issues/1497)**<br>**The reader filed:** kind `capability`, action `context`<br>**Now:** kind `no-request`, action `none`<br>**Why:** The first reader gave capability.
+- **[1505](https://github.com/anthropics/rattle/issues/1505)**<br>**The reader filed:** same kind and action; reason and confidence rewritten<br>**Now:** `soundness`, `check-here`<br>**Why:** A question about a contract that promises less than the name of the function suggests; soundness comes first in the order of kinds.
+- **[1510](https://github.com/anthropics/rattle/issues/1510)**<br>**The reader filed:** kind `miscompilation`, action `check-here`, component `rattle-compiler`<br>**Now:** kind `no-request`, action `none`, component `none`<br>**Why:** The first reader gave miscompilation, taking the joke as a report.
 
 ## Upstream pull requests 50 and 54
 
 - Pull request 50 adds 411 lines and removes 1,776 in 11 files; pull request 54 adds 779 and removes 1,776 in 17 files. Besides example code of their own, both remove the same four files, and neither body mentions it. VERIFIED on the forge's API, 2026-12-21.
 - The four files hold exactly 1,776 lines in this fork's tree at commit `64f9a69c4`. MEASURED.
 
-| Path | Lines in this fork | Why Windows cannot hold it |
-|---|---|---|
-| `antt/crates/antt-refiner/src/con.rs` | 1,486 | CON is a reserved device name |
-| `antt/mathlib/third_party/mathlib/src/Names/Con.antt` | 97 | CON is a reserved device name |
-| `antt/port/cubical/overrides/Cubical.Hits.Pushout.Properties/pushout_iso*.antt` | 1 | `*` is not allowed in a file name; the file is a symbolic link |
-| `antt/third_party/cubical/overrides/Cubical.Hits.Pushout.Properties/pushout_iso*.antt` | 192 | `*` is not allowed in a file name |
+<!-- A list, because a table of these cells is wider than the page. Each item starts with: Path. -->
+
+- **`antt/crates/antt-refiner/src/con.rs`**<br>**Lines in this fork:** 1,486 · **Why Windows cannot hold it:** CON is a reserved device name
+- **`antt/mathlib/third_party/mathlib/src/Names/Con.antt`**<br>**Lines in this fork:** 97 · **Why Windows cannot hold it:** CON is a reserved device name
+- **`antt/port/cubical/overrides/Cubical.Hits.Pushout.Properties/pushout_iso*.antt`**<br>**Lines in this fork:** 1<br>**Why Windows cannot hold it:** `*` is not allowed in a file name; the file is a symbolic link
+- **`antt/third_party/cubical/overrides/Cubical.Hits.Pushout.Properties/pushout_iso*.antt`**<br>**Lines in this fork:** 192<br>**Why Windows cannot hold it:** `*` is not allowed in a file name
 
 - These are the four paths of the tree that a Windows file system cannot hold. A checkout on Windows leaves them out of the working tree, and a commit made from the whole tree there records them as deleted. This fork's own checkouts on Windows meet the same four paths. VERIFIED.
 - HYPOTHESIS: both changes were committed from a Windows checkout, and the removal is an accident of the file system. It explains a removal that matches the four files to the line and that neither body mentions; nothing in the items says what the authors meant. The read files both changes by what they add.
