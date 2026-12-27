@@ -4,7 +4,7 @@ These libraries are tested, not proved. They read and write common formats, read
 
 They are ordinary Rust, in the part of the language that the compiler of Guizo takes, and use only the standard library. A program that uses one is built and not proved: nothing here has a contract, and `guizo prove` takes one crate. Where a comment in a source says that something is proved, it speaks of the origin, and nobody checked that here. For JSON with a proof, see [coilson](../programs/coilson/README.md).
 
-They are EXPERIMENTAL. No person of this project has audited them, and `http`, `http2` and `ws` read what strangers send.
+They are EXPERIMENTAL. No person of this project has audited them, and `http`, `http2`, `files` and `ws` read what strangers send.
 
 ## What is here
 
@@ -17,16 +17,17 @@ Each crate was built from one source with two compilers, the published one of th
 | [`toml`](toml/src/lib.rs) | A reader of TOML 1.0, for settings | 30 | 30 | PrivacyOnion |
 | [`datetime`](datetime/src/lib.rs) | Dates, times, time zones and durations, and the date formats of the web | 28 | 28 | PrivacyOnion, THEMAN, AlxcBTW, ABOY-lm, noler-projects |
 | [`compress`](compress/src/lib.rs) | DEFLATE, gzip and zlib, both ways, with a limit on the output | 57 | 57 | Farouk Umar, PrivacyOnion, noler-projects, David Niessen, AlxcBTW |
-| [`http`](http/src/lib.rs) | HTTP/1.1: reads requests, writes responses, and finds the function for a path. It opens no socket | 65 | 65 | AlxcBTW, noler-projects, Alec Fritsch, PrivacyOnion, David Niessen, ZeroTrustZein, ajvikram |
+| [`http`](http/src/lib.rs) | HTTP/1.1: reads requests, writes responses, and finds the function for a path. It opens no socket | 66 | 66 | AlxcBTW, noler-projects, Alec Fritsch, PrivacyOnion, David Niessen, ZeroTrustZein, ajvikram |
 | [`http2`](http2/src/lib.rs) | HTTP/2: header compression, frames, streams, and the server's side of a connection. It opens no socket | 36 | 36 | noler-projects, virp-mta, AlxcBTW |
+| [`files`](files/src/lib.rs) | Serves a folder: the kind of each file, `ETag`, requests that ask for a file only if it changed, and parts of a file. A path or a link never leads out of the folder. It opens no socket | 50 | 50 | noler-projects, AlxcBTW, ABOY-lm, Alec Fritsch, PrivacyOnion, David Niessen |
 | [`ws`](ws/src/lib.rs) | WebSocket (RFC 6455): the opening, frames, messages and compression, for both sides of a connection. It opens no socket | 156 | 156 | PrivacyOnion, Farouk Umar, AlxcBTW, noler-projects, Alec Fritsch |
 | [`db`](db/src/lib.rs) | A small SQL database in one file | 82 | 82 | ABOY-lm, tony-aikit, PrivacyOnion, noler-projects |
 | [`no-panic`](no-panic/src/lib.rs) | Finds the places in a source file that can panic | 15 | 15 | AlxcBTW |
 | [`ui`](ui/src/lib.rs) | Web pages as a tree of elements: HTML, the difference between two trees, styles | 85 | 96 | noler-projects, PrivacyOnion, THEMAN, AlxcBTW, David Niessen, virp-mta, ABOY-lm, Novatory, ethaenall |
-| [`ui-primitives`](ui-primitives/src/lib.rs) | The parts of a page, such as menus, dialogs and tables, with the keyboard and for screen readers | 140 | 140 | noler-projects, THEMAN, ABOY-lm, Fabian, David Niessen |
+| [`ui-primitives`](ui-primitives/src/lib.rs) | The parts of a page, such as menus, dialogs and tables, with the keyboard and for screen readers | 141 | 141 | noler-projects, THEMAN, ABOY-lm, Fabian, David Niessen |
 | [`ui-charts`](ui-charts/src/lib.rs) | Line, bar and pie charts as SVG, with a table for screen readers | 14 | 14 | noler-projects |
 
-These are the results of [run 51841229286](https://github.com/cfigueiroa/guizo/actions/runs/51841229286) on 2026-12-25, with Guizo v0.1.0-alpha.4 and `rustc` 1.99.0-nightly of 2026-08-14 (MEASURED). No test failed with either. The names are those of the commits that touched the `src` folder of each library, as the history of the origin has them, without its bots.
+These are the results of [run 52115448923](https://github.com/cfigueiroa/guizo/actions/runs/52115448923) on 2026-12-27, with Guizo v0.1.0-alpha.6 and `rustc` 1.99.0-nightly of 2026-08-14 (MEASURED). No test failed with either. The names are those of the commits that touched the `src` folder of each library, as the history of the origin has them, without its bots.
 
 The 11 tests of `ui` that only `rustc` runs carry a condition of the origin, `#[cfg(panic = "unwind")]`, which leaves them out of a build with Rattle. Seven start another program, which the library of Guizo could not do before `v0.1.0-alpha.6`. Three make a link to a folder, and one tests a helper of the others. No other test ends in another way, or exists in one build only.
 
@@ -62,7 +63,6 @@ The crates that waited for `std::process::Command`, or for the type of a functio
 | `jobs` | 2 of its 21 tests fail. One has a job that panics, and nothing can catch that. The other starts itself again with the words that the test program of `rustc` knows. |
 | `server` | 16 of its tests fail, and 137 pass. In those whose output says why, a function panics and nothing can catch it, or the test starts itself again as in `jobs`. |
 | `log`, `metrics`, `middleware` | 2, 2 and 1 of their tests fail, because nothing can catch a panic. They use `server` too. |
-| `files` | All of its 50 tests pass, and it uses `server`. |
 | `gpu` | [No `extern "system"`](missing/extern_system.rs) in v0.1.0-alpha.6. The sources of the compiler have it since, by zimkk, and the next one to download will. |
 | `foreign` | It is empty on Linux. |
 | `cbindgen`, `deploy`, `gpu-core` | They pass. They are for exporting to C, for cloud hosts and for `gpu`, and nothing here needs them yet. |
@@ -85,6 +85,6 @@ Each program in [`missing/`](missing) is the smallest one that shows something t
 | Origin | [openrattleorg/rattle](https://github.com/openrattleorg/rattle), folder `stack` |
 | Commit | `a0582d826dd6f805ca2345c12ac156852eceab3c` |
 | Licence | Apache-2.0, with the origin's [LICENSE](LICENSE). Copyright 2026 Open Rattle contributors. |
-| What was changed | Each source starts with a note of where it came from. In one file, `toml/src/tests.rs`, a comment stands after three example addresses, because a check of this project asks for it. |
+| What was changed | Each source starts with a note of where it came from. In `toml/src/tests.rs`, a comment stands after three example addresses, because a check of this project asks for it. `files` uses `server` in the origin, which is not here: `files/src/serve.rs` names the kind of function that a route calls, and `files/src/tests.rs` has a small server for the tests. |
 
 [`take.py`](take.py) writes the files from a checkout of the origin, with their notes. With `--check` it compares every file, and the workflow [`stack`](../../.github/workflows/stack.yml) does that on each run. A pull request may change a library here before the origin does, or in another way. [`ahead.txt`](ahead.txt) names those files with the pull request, `take.py --ahead` writes that, and such a file is not compared. To take a newer commit, change `COMMIT` there, run it, and run the tests.
