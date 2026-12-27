@@ -249,7 +249,6 @@ author = "cfigueiroa"
 from = []
 patch_ids = []
 commit = "c501d317e04ea285dccadae4da1d0cee92736c12"
-under = ["E278"]
 tests = "-p antt-elab --test operators_behind_a_shared_name"
 fails = [
   "an_operator_that_a_member_covers_is_refused",
