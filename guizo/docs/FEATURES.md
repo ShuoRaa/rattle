@@ -22,7 +22,7 @@ Most of this is not our work. Of the 107 that work, 83 came with Rattle, which A
 | [antt-suite](https://github.com/cfigueiroa/guizo/actions/runs/51919171606) | The tests of AnTT, the checker. [Record](../measurements/antt-suite-run-51919171606.json) |
 | [programs](https://github.com/cfigueiroa/guizo/actions/runs/51729082800) | The programs of `guizo/programs`, proved and compared with others. [Record](../measurements/programs-run-51729082800.json) |
 | [toolchain](https://github.com/cfigueiroa/guizo/actions/runs/51988350178) | The compiler, installed and used as its page says. [Record](../measurements/toolchain-run-51988350178.json) |
-| [stack](https://github.com/cfigueiroa/guizo/actions/runs/52161540750) | The libraries of `guizo/stack`, tested and not proved. [Record](../measurements/stack-run-52161540750.json) |
+| [stack](https://github.com/cfigueiroa/guizo/actions/runs/52168286299) | The libraries of `guizo/stack`, tested and not proved. [Record](../measurements/stack-run-52168286299.json) |
 | [async](https://github.com/cfigueiroa/guizo/actions/runs/51833456690) | The runtime of `guizo/stack/runtime`. [Record](../measurements/async-run-51833456690.json) |
 | [cargo](https://github.com/cfigueiroa/guizo/actions/runs/51834811494) | The command of `guizo/cargo`. [Record](../measurements/cargo-run-51834811494.json) |
 
