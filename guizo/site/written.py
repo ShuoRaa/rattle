@@ -7,7 +7,7 @@
 
 - `.github/README.md`, the page of the repository, from pages/repository.txt. Its commands, its promise and its error
   are those that the site shows, and its numbers are those of guizo/registry/figures.toml.
-- the pictures of that page, from banner.py.
+- the pictures of that page that count nothing, from banner.py. The others it takes from the site.
 - the numbers in the pages of guizo/docs that figures.toml names.
 - guizo/docs/FEATURES.md, which says what works and what does not, from guizo/registry/features.toml.
 
@@ -68,7 +68,7 @@ def files(root: Path) -> dict[str, str]:
     found = figures.refreshed(root, figures.load(root))
     areas, rows, taken, addresses = listed(root)
     found |= {PAGE: page(root), features.PAGE: features.page(areas, rows, features.runs(root), taken, addresses)}
-    return found | {f".github/{name}": drawn for name, drawn in banner.pictures().items()}
+    return found | {f".github/{name}": drawn for name, drawn in banner.pictures().items() if not name.startswith(banner.COUNTING)}
 
 
 def behind(root: Path) -> dict[str, str]:

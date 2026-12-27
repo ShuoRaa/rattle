@@ -25,7 +25,7 @@ A page says what the repository says, and [build.py](build.py) stops when two so
 
 So a new correction is on the site as soon as the registry and a record of its tests have it, and the rattle grows by a segment with every fifth. A new record of a run changes what the site says of it. Nobody writes a number twice.
 
-The page of the repository, [.github/README.md](../../.github/README.md), speaks as the site does, and from the same sources. The site is built at every merge, but the forge shows that page as the tree has it. So it is written into the tree, from [pages/repository.txt](pages/repository.txt), with its pictures, the list of [FEATURES.md](../docs/FEATURES.md) from [features.toml](../registry/features.toml), and the numbers of the other pages of `guizo/docs`:
+The page of the repository, [.github/README.md](../../.github/README.md), speaks as the site does, and from the same sources. The site is built at every merge, but the forge shows that page as the tree has it. So it is written into the tree, from [pages/repository.txt](pages/repository.txt), with its two links that are cut as blocks, the list of [FEATURES.md](../docs/FEATURES.md) from [features.toml](../registry/features.toml), and the numbers of the other pages of `guizo/docs`. The pictures that count the corrections are not in the tree: the page takes them from the site, so a correction changes no picture here:
 
 ```bash
 python3 guizo/tools/run.py refresh
