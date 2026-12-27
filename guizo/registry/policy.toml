@@ -1964,3 +1964,12 @@ paths = [
 ]
 kind = "added"
 reason = "Pull request 340 of this repository, by JAOUADERRADI: a program says how rustc looks up a method on a tuple of 13 fields, where Rattle answers otherwise."
+
+[[divergence]]
+paths = [
+  "rattle/library/std/src/net/dns/message.rt",
+  "rattle/library/std/tests/system/dns/messages.rt",
+  "rattle/library/std/tests/system/dns/messages.txt",
+]
+kind = "modified"
+reason = "Correction 1626 of guizo/registry/corrections.toml: a name in a DNS answer whose label starts with a reserved prefix is refused, and is not read as a pointer."

@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: correction 1626 of guizo/registry/corrections.toml.
 
 //! Writing a question and reading its answer. No bytes can make the reading panic or go on forever.
 
