@@ -169,11 +169,11 @@ class Rows(Folder):
         self.assertIn("it must have the texts", self.problems(LOOP, areas=[{"id": "words"}])[0])
         self.assertEqual(features.validate([], RAN, [], self.root)[2], ["the list is not a TOML table"])
 
-    def test_the_table_of_the_page_of_the_repository(self) -> None:
+    def test_the_list_of_the_page_of_the_repository(self) -> None:
         areas, rows, _ = features.validate({"schema": 1, "area": AREAS, "feature": [LOOP, JUMP, MOON]}, RAN, [PORT], self.root)
-        self.assertEqual(features.summary(areas, rows).splitlines()[2:], [
-            "| [**Words and `signs`**](../guizo/docs/FEATURES.md#words-and-signs) | Loops | Jumps | 1 of 2 |",
-            "| [**Reach**](../guizo/docs/FEATURES.md#reach) | Nothing yet | The moon | 0 of 1 |",
+        self.assertEqual(features.summary(areas, rows).splitlines(), [
+            "- [**Words and `signs`**](../guizo/docs/FEATURES.md#words-and-signs): 1 of 2 rows<br>**Works:** Loops<br>**Not there:** Jumps",
+            "- [**Reach**](../guizo/docs/FEATURES.md#reach): 0 of 1 rows<br>**Works:** Nothing yet<br>**Not there:** The moon",
         ])
 
     def test_the_page(self) -> None:

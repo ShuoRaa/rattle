@@ -89,20 +89,18 @@ It takes a browser, and nothing to install: [the five steps](../guizo/everyday/R
 
 A row counts as working only when a test in this repository uses it and passed in a public run. Most of it came with Rattle. [The whole list](../guizo/docs/FEATURES.md) has 138 rows, and says for each what shows it and who wrote it.
 
-| | Works today | Not there | Rows that work |
-|---|---|---|---|
-| [**The language**](../guizo/docs/FEATURES.md#the-language) | `match`, `?`, `const fn`, macros, raw pointers, files in `.rs` | Procedural macros, `union`, inline `asm!` | 15 of 19 |
-| [**Types and traits**](../guizo/docs/FEATURES.md#types-and-traits) | Generics, trait objects, `impl Trait`, destructors, and values that must be used up | A check, while it builds, of types that grow without end | 10 of 11 |
-| [**Async**](../guizo/docs/FEATURES.md#async) | `async fn`, `.await`, a runtime with timers and sockets, `select!` | `async` closures that lend what they hold | 6 of 7 |
-| [**Collections, text and numbers**](../guizo/docs/FEATURES.md#collections-text-and-numbers) | `Vec`, maps, sets, strings, formatting, SIMD | Contracts for most of it | 16 of 18 |
-| [**Files, time and threads**](../guizo/docs/FEATURES.md#files-time-and-threads) | Files, pipes, clocks, signals, threads, locks, channels | Starting another program | 14 of 16 |
-| [**Networking**](../guizo/docs/FEATURES.md#networking) | Addresses, TCP, UDP, and HTTP without its sockets | TLS, QUIC | 4 of 10 |
-| [**C and Rust**](../guizo/docs/FEATURES.md#c-and-rust) | Calls in both directions | A proof of the program that mixes them | 6 of 9 |
-| [**Proofs**](../guizo/docs/FEATURES.md#proofs) | What a function returns, what a program reads and writes, and that it ends | A proof for every safe program, and time | 6 of 8 |
-| [**The command `guizo`**](../guizo/docs/FEATURES.md#the-command-guizo) | `new`, `check`, `prove`, `run` and `test` | Crates from crates.io | 7 of 8 |
-| [**Tools**](../guizo/docs/FEATURES.md#tools) | Errors that point at the line, a formatter, an interpreter | Line numbers in a debugger | 8 of 10 |
-| [**Libraries for programs**](../guizo/docs/FEATURES.md#libraries-for-programs) | JSON, CSV, TOML, dates, gzip, a small database, regular expressions, SHA-256 | A web server, an interface on a screen | 13 of 17 |
-| [**Systems**](../guizo/docs/FEATURES.md#systems) | Linux on x86-64 with AVX2. The checker alone also on ARM64: on Linux, and in part on macOS | Windows, and programs for ARM64 and macOS | 1 of 5 |
+- [**The language**](../guizo/docs/FEATURES.md#the-language): 15 of 19 rows<br>**Works:** `match`, `?`, `const fn`, macros, raw pointers, files in `.rs`<br>**Not there:** Procedural macros, `union`, inline `asm!`
+- [**Types and traits**](../guizo/docs/FEATURES.md#types-and-traits): 10 of 11 rows<br>**Works:** Generics, trait objects, `impl Trait`, destructors, and values that must be used up<br>**Not there:** A check, while it builds, of types that grow without end
+- [**Async**](../guizo/docs/FEATURES.md#async): 6 of 7 rows<br>**Works:** `async fn`, `.await`, a runtime with timers and sockets, `select!`<br>**Not there:** `async` closures that lend what they hold
+- [**Collections, text and numbers**](../guizo/docs/FEATURES.md#collections-text-and-numbers): 16 of 18 rows<br>**Works:** `Vec`, maps, sets, strings, formatting, SIMD<br>**Not there:** Contracts for most of it
+- [**Files, time and threads**](../guizo/docs/FEATURES.md#files-time-and-threads): 14 of 16 rows<br>**Works:** Files, pipes, clocks, signals, threads, locks, channels<br>**Not there:** Starting another program
+- [**Networking**](../guizo/docs/FEATURES.md#networking): 4 of 10 rows<br>**Works:** Addresses, TCP, UDP, and HTTP without its sockets<br>**Not there:** TLS, QUIC
+- [**C and Rust**](../guizo/docs/FEATURES.md#c-and-rust): 6 of 9 rows<br>**Works:** Calls in both directions<br>**Not there:** A proof of the program that mixes them
+- [**Proofs**](../guizo/docs/FEATURES.md#proofs): 6 of 8 rows<br>**Works:** What a function returns, what a program reads and writes, and that it ends<br>**Not there:** A proof for every safe program, and time
+- [**The command `guizo`**](../guizo/docs/FEATURES.md#the-command-guizo): 7 of 8 rows<br>**Works:** `new`, `check`, `prove`, `run` and `test`<br>**Not there:** Crates from crates.io
+- [**Tools**](../guizo/docs/FEATURES.md#tools): 8 of 10 rows<br>**Works:** Errors that point at the line, a formatter, an interpreter<br>**Not there:** Line numbers in a debugger
+- [**Libraries for programs**](../guizo/docs/FEATURES.md#libraries-for-programs): 13 of 17 rows<br>**Works:** JSON, CSV, TOML, dates, gzip, a small database, regular expressions, SHA-256<br>**Not there:** A web server, an interface on a screen
+- [**Systems**](../guizo/docs/FEATURES.md#systems): 1 of 5 rows<br>**Works:** Linux on x86-64 with AVX2. The checker alone also on ARM64: on Linux, and in part on macOS<br>**Not there:** Windows, and programs for ARM64 and macOS
 
 ## Why not plain Rattle?
 
