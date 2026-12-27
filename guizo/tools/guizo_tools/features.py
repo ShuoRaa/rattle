@@ -276,13 +276,15 @@ def anchor(heading: str) -> str:
 
 
 def summary(areas: list[Area], rows: list[Feature]) -> str:
-    """The table of the page of the repository, with a row for each area. Its links start at .github/."""
-    lines = ["| | Works today | Not there | Rows that work |", "|---|---|---|---|"]
+    """The list of the page of the repository, with an item for each area. Its links start at .github/.
+
+    A list and not a table: on a phone the forge cuts a table of four columns, and the counts were off the screen."""
+    lines = []
     for area in areas:
         size = sum(it.area == area.id for it in rows)
         name = f"[**{area.name}**](../{PAGE}#{anchor(area.name)})"
-        lines.append(f"| {name} | {area.there or 'Nothing yet'} | {area.missing or 'Nothing on the list'} | "
-                     f"{count(rows, 'works', area.id)} of {size} |")
+        lines.append(f"- {name}: {count(rows, 'works', area.id)} of {size} rows<br>**Works:** {area.there or 'Nothing yet'}"
+                     f"<br>**Not there:** {area.missing or 'Nothing on the list'}")
     return "\n".join(lines)
 
 
