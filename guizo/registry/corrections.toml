@@ -17,6 +17,10 @@
 # `registry-check` holds the files of each commit against guizo/registry/policy.toml, where the reason of
 # a file names its corrections.
 #
+# An entry of after 2026-12-27 stands in a file of its own, corrections/NUMBER.toml, with the number of its
+# pull request, so that two of them do not meet at the end of this one. guizo/tools/guizo_tools/lists.py
+# reads both.
+#
 # The site takes its faults from here. It reads the day of a correction from its commit, and what the
 # tests did from the last record in guizo/measurements that has that commit. So a new correction needs
 # its entry here and a record of its tests, and is on the site with the next build.

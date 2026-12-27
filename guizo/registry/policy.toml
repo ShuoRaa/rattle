@@ -3,7 +3,8 @@
 #
 # Provenance policy of the fork. `guizo/tools/run.py provenance-check` enforces it, and
 # guizo/docs/DIVERGENCES.md explains it. Everything outside `owned` came from the upstream base
-# commit and may only change through a [[divergence]] entry below.
+# commit and may only change through a [[divergence]] entry below, or in policy/NUMBER.toml, with the
+# number of the pull request. Such a file may only hold entries, and not the settings here.
 
 schema = 1
 base_tag = "rattle-base-3237c149"

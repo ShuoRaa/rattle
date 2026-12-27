@@ -20,6 +20,7 @@ on:
       - "guizo/ci/compiler-correction.sh"
       - "guizo/ci/bootstrap-resumable.sh"
       - "guizo/registry/corrections.toml"
+      - "guizo/registry/corrections/**"
       - ".github/workflows/compiler-correction.yml"
   workflow_dispatch:
     inputs:

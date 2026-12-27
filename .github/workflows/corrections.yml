@@ -15,6 +15,7 @@ on:
     paths:
       - "antt/**"
       - "guizo/registry/corrections.toml"
+      - "guizo/registry/corrections/**"
       - "guizo/tools/guizo_tools/corrections.py"
       - "guizo/tools/guizo_tools/upstream_tests.py"
       - ".github/workflows/corrections.yml"
@@ -22,6 +23,7 @@ on:
     paths:
       - "antt/**"
       - "guizo/registry/corrections.toml"
+      - "guizo/registry/corrections/**"
       - "guizo/tools/guizo_tools/corrections.py"
       - "guizo/tools/guizo_tools/upstream_tests.py"
       - ".github/workflows/corrections.yml"

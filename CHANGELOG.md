@@ -4,6 +4,8 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 
 ## Unreleased
 
+What came in after 2026-12-27 stands in [guizo/changes](guizo/changes), a file for each change, and moves here with the next version.
+
 ### Added
 
 - A program says how `rustc` looks up a method on a tuple of 13 fields, where Rattle answers otherwise. It has the mark `manual` until the two agree. By JAOUADERRADI, in [pull request 340](https://github.com/cfigueiroa/guizo/pull/340).
