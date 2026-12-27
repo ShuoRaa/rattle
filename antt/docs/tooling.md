@@ -1,3 +1,4 @@
+<!-- Modified by the Guizo project: pull request 380, by bayrameker. -->
 # Editor tooling and formatter
 
 *What is built, then the design, two requirements on it, and a formatter with the two decisions it needs (ragged, not column-aligned; the OCaml separator convention).*

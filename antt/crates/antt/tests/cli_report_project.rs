@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: pull request 380, by bayrameker.
 
 //! `antt report DIR`: a project's check as one JSON document (docs/tooling.md, "A project's check as JSON"). It is held here to what
 //! is EXPECTED of each project, to what `antt check DIR` says of the same project in words, and module by module to `antt report FILE`. The projects take
