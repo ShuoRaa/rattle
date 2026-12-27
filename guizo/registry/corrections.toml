@@ -1415,6 +1415,7 @@ credit = "The correction and its tests are by manelsen, who brought them here."
 author = "manelsen"
 from = ["https://github.com/openrattleorg/rattle/commit/9e8d8637eb2c8e2fcf0aa1907b6e825f4aa7d46c", "https://github.com/openrattleorg/rattle/commit/387be3645494cd744c6a0009c926ebbd53d9ef20"]
 patch_ids = ["a830e0a257c6c99e15a505c088ebfdf9c4ddde83", "b2fb4027ced0c5d563e3c4511bc21dd88df76fb4"]
+changed = "The two commits are one here. They ask a function `look_at`, which Open Rattle has from a correction that is not here, so the commit after it adds that function."
 commit = "e3fe4e17aebe0d527865aad7c3d75c00adc9a615"
 asks = "cargo"
 tests = "-p antt --test cli_project_of_the_working_directory --test cli_source_alias"
