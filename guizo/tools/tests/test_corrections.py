@@ -248,6 +248,19 @@ class HistoryTest(unittest.TestCase):
             with self.subTest(under=under):
                 self.assertIn(words, "\n".join(corrections.parse({"schema": 1, "correction": entries})[1]))
 
+    def test_a_test_goes_by_the_name_that_its_package_gives_it(self):
+        manifest = '[package]\nname = "one"\n\n[[test]]\nname = "one_all"\npath = "tests/all.rs"\n'
+        for name, text in {"Cargo.toml": manifest, "tests/all.rs": "", "tests/more.rs": "", "tests/big/main.rs": ""}.items():
+            path = self.root / "antt/crates/one" / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8", newline="\n")
+        subprocess.run(["git", "-C", str(self.root), "add", "antt"], check=True)
+        entries = [dict(ENTRY, id=f"E{at}", tests=f"-p one --test {name} a_test") for at, name in enumerate(("one_all", "more", "big", "all"))]
+        taken, errors = corrections.parse({"schema": 1, "correction": [*entries, dict(ENTRY, id="E9", tests="-p one --lib a_test")]})
+        self.assertEqual(errors, [])
+        self.assertEqual(corrections.lost_targets(self.root, taken), [
+            "correction E3: one has no test all; its Cargo.toml may give it another name"])
+
     def test_a_correction_that_was_undone_is_noticed(self):
         _, made, _ = self.history({LIB: lib()}, {LIB: lib(E1=3)}, {LIB: lib()})
         with self.assertRaisesRegex(corrections.Unfit, "E1: taking it out changes nothing"):

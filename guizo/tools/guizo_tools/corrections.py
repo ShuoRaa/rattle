@@ -26,6 +26,7 @@ import re
 import shlex
 import subprocess
 import tempfile
+import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -256,6 +257,29 @@ def is_a_test(path: str) -> bool:
     """Whether a file only holds tests, or what tests read: it stays when its correction is taken out."""
     parts = path.split("/")
     return "tests" in parts[:-1] or parts[-1] == "tests.rs"
+
+
+def lost_targets(root: Path, taken: list[Correction]) -> list[str]:
+    """The tests that a correction asks cargo for, by the name of a target that its package does not have."""
+    targets: dict[str, set[str]] = {}
+    for name in _git(root, "ls-files", "antt/*Cargo.toml").decode("utf-8").splitlines():
+        folder = (root / name).parent
+        said = tomllib.loads((root / name).read_text(encoding="utf-8"))
+        if "package" not in said:
+            continue
+        written = said.get("test", [])
+        named = {it.get("path", f"tests/{it['name']}.rs") for it in written}
+        found = [*folder.glob("tests/*.rs"), *folder.glob("tests/*/main.rs")] if said["package"].get("autotests", True) else []
+        targets[said["package"]["name"]] = {it["name"] for it in written} | {
+            it.parent.name if it.name == "main.rs" and it.parent.name != "tests" else it.stem
+            for it in found if it.relative_to(folder).as_posix() not in named}
+    lost = []
+    for it in asked_of(taken, CARGO):
+        asked = dict(zip(it.tests, it.tests[1:]))
+        package, target = asked.get("-p"), asked.get("--test")
+        if target and target not in targets.get(package, set()):
+            lost.append(f"correction {it.id}: {package} has no test {target}; its Cargo.toml may give it another name")
+    return lost
 
 
 def check(root: Path, corrections: list[Correction], reasons: dict[str, str], base: str) -> list[str]:
