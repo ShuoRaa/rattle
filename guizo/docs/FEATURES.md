@@ -2,7 +2,7 @@
 
 # What works today
 
-This page has 138 things that you may look for in a language. 106 work, 13 work in part, and 19 are not there yet.
+This page has 139 things that you may look for in a language. 106 work, 14 work in part, and 19 are not there yet.
 
 | State | What it takes |
 |---|---|
@@ -22,7 +22,7 @@ Most of this is not our work. Of the 106 that work, 83 came with Rattle, which A
 | [antt-suite](https://github.com/cfigueiroa/guizo/actions/runs/51919171606) | The tests of AnTT, the checker. [Record](../measurements/antt-suite-run-51919171606.json) |
 | [programs](https://github.com/cfigueiroa/guizo/actions/runs/51729082800) | The programs of `guizo/programs`, proved and compared with others. [Record](../measurements/programs-run-51729082800.json) |
 | [toolchain](https://github.com/cfigueiroa/guizo/actions/runs/51988350178) | The compiler, installed and used as its page says. [Record](../measurements/toolchain-run-51988350178.json) |
-| [stack](https://github.com/cfigueiroa/guizo/actions/runs/52115448923) | The libraries of `guizo/stack`, tested and not proved. [Record](../measurements/stack-run-52115448923.json) |
+| [stack](https://github.com/cfigueiroa/guizo/actions/runs/52138419014) | The libraries of `guizo/stack`, tested and not proved. [Record](../measurements/stack-run-52138419014.json) |
 | [async](https://github.com/cfigueiroa/guizo/actions/runs/51833456690) | The runtime of `guizo/stack/runtime`. [Record](../measurements/async-run-51833456690.json) |
 | [cargo](https://github.com/cfigueiroa/guizo/actions/runs/51834811494) | The command of `guizo/cargo`. [Record](../measurements/cargo-run-51834811494.json) |
 
@@ -187,6 +187,7 @@ Most of this is not our work. Of the 106 that work, 83 came with Rattle, which A
 - **gzip, zlib and DEFLATE, both ways**: works<br>**Shown by:** [`compress::tests::every_input_comes_back_from_inflate`](../../guizo/stack/compress/src/lib.rs)<br>**From:** [open-rattle](https://github.com/openrattleorg/rattle)<br>Tested, not proved.
 - **JSON Pointer and JSON Patch**: works<br>**Shown by:** [`json::patch::tests::a1_adding_an_object_member`](../../guizo/stack/json/src/lib.rs)<br>**From:** [open-rattle](https://github.com/openrattleorg/rattle)<br>Tested, not proved.
 - **A small SQL database in one file**: works<br>**Shown by:** [`db::stress_tests::index_is_rebuilt_after_commit_and_reopen`](../../guizo/stack/db/src/lib.rs)<br>**From:** [open-rattle](https://github.com/openrattleorg/rattle)<br>Tested, not proved.
+- **Typed queries, with a table as a struct**: partly<br>**Shown by:** [`orm::tests::suite::the_embedded_database_passes_the_suite`](../../guizo/stack/orm/src/lib.rs)<br>**From:** [open-rattle](https://github.com/openrattleorg/rattle)<br>It works with the database in one file, and not with PostgreSQL. Tested, not proved.
 - **An interface on a screen or in a browser**: partly<br>**Shown by:** [`ui::tests::rendered_html_parses_back_to_the_same_tree`](../../guizo/stack/ui/src/lib.rs)<br>**From:** [open-rattle](https://github.com/openrattleorg/rattle)<br>It makes the HTML of a page. Nothing of it runs in the browser or draws on a screen. Tested, not proved.
 - **Encryption**: not yet<br>**Shown by:** [issue 21](https://github.com/cfigueiroa/guizo/issues/21)
 - **A web server or a web framework**: not yet<br>**Shown by:** Nothing of it is in the tree

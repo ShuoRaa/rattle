@@ -1406,6 +1406,17 @@ note = "Tested, not proved."
 
 [[feature]]
 area = "programs"
+name = "Typed queries, with a table as a struct"
+state = "partly"
+origin = "orm"
+run = "stack"
+test = "orm::tests::suite::the_embedded_database_passes_the_suite"
+file = "guizo/stack/orm/src/lib.rs"
+shows = "describe a table as a struct, and read and write its rows with typed"
+note = "It works with the database in one file, and not with PostgreSQL. Tested, not proved."
+
+[[feature]]
+area = "programs"
 name = "A client for PostgreSQL or Redis"
 state = "not yet"
 absent = ["guizo/stack/postgres", "guizo/stack/redis"]
