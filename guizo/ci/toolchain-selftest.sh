@@ -265,6 +265,8 @@ ask nothing 2 '`guizo check` writes no program' check -o "$work/program" "$split
 ask nothing 2 'takes the folder to make' new
 ask nothing 0 "Try: guizo run --proved $work/own/change" new "$work/own/change"
 if diff -r "$kit/new" "$work/own/change"; then ok "a new program is the one of the toolchain"; else bad "a new program is not the one of the toolchain"; fi
+ask nothing 2 'a crate of the library is called std: give the folder another name' new "$work/own/std"
+if [ -e "$work/own/std" ]; then bad "\`guizo new\` made a folder that it refused"; else ok "a name that is refused leaves no folder"; fi
 echo mine > "$work/own/change/src/main.rt"
 ask nothing 2 'there is something at' new "$work/own/change"
 if [ "$(cat "$work/own/change/src/main.rt")" = mine ]; then ok "a program that is there stays"; else bad "\`guizo new\` wrote over a program"; fi
