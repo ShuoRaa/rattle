@@ -14,6 +14,9 @@ pub type Mark = [u8; 32];
 /// The names that the translator makes itself. A dump that declares one that the base has is refused.
 fn is_made(s: &str) -> bool { s.starts_with("TrBase.") || s.ends_with(".nat") || s.ends_with(".nat_eq") }
 
+/// The definitions that base/TrOv.lean overrides. A wrong proof is refused, but another value changes what a statement says.
+const OVERRIDDEN: [&str; 4] = ["UInt8.size", "UInt16.size", "UInt32.size", "UInt64.size"];
+
 /// Lean's names in base/NAMES.tsv, each once.
 fn in_base(base: &str) -> Vec<String> {
     let mut names: Vec<String> = read(&format!("{base}/NAMES.tsv")).lines().skip(1).filter_map(|l| l.split('\t').next()).map(String::from).collect();
@@ -39,7 +42,8 @@ fn faults(names: &[String], table: &str, mut mark: impl FnMut(&str) -> Option<Ma
 /// Stops unless each known name that the dump declares is the known constant. This comes before the overrides and the twins.
 pub fn check(env: &Env, base: &str) {
     let mut marks = Marks { env, done: Map::default() };
-    let bad = faults(&in_base(base), &read(&format!("{base}/MARKS.tsv")), |s| marks.of(s));
+    let known: Vec<String> = in_base(base).into_iter().chain(OVERRIDDEN.map(String::from)).collect();
+    let bad = faults(&known, &read(&format!("{base}/MARKS.tsv")), |s| marks.of(s));
     if bad.is_empty() { return }
     eprintln!("These constants would get the meaning of Lean's or Mathlib's of the same name, so nothing is translated:");
     for b in &bad { eprintln!("  {b}") }

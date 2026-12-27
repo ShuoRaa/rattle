@@ -22,8 +22,9 @@ failed=0
 expect() {
   local want=$1 text=$2 file=$3 out=$work/$3.log w=$work/$3 got=refused; shift 3
   rm -rf "$w"; mkdir -p "$w/out"
-  (cd "$here" && "$lean" -o "$work/lean/$file.olean" "$file.lean") > "$out" 2>&1
-  "$work/lean/dump" "$w/lean.dump" -i "$file" $(printf -- '-r %s ' "$@") >> "$out" 2>&1
+  if ! (cd "$here" && "$lean" -o "$work/lean/$file.olean" "$file.lean") > "$out" 2>&1 || ! "$work/lean/dump" "$w/lean.dump" -i "$file" $(printf -- '-r %s ' "$@") >> "$out" 2>&1; then
+    echo "WRONG: $file doesn't compile in Lean:"; tail -n 15 "$out"; failed=1; return 0
+  fi
   if TR_OV=$work/overrides.dump "$work/target/release/tr" run "$w/lean.dump" "$w/out" "$work/base" "$@" >> "$out" 2>&1 \
     && python3 "$tools/check.py" "$w" "$ANTT" "$@" >> "$out" 2>&1; then got=passed; fi
   if [ $got = "$want" ] && grep -qF -- "$text" "$out"; then echo "ok: $file $* $got"; else echo "WRONG: $file $* $got; it should be $want, with: $text ($out)"; failed=1; fi
@@ -32,8 +33,14 @@ expect refused 'VAdd: not the constant that the translator was written for' OwnN
 expect refused 'not proved: claim@u' AtProp claim
 expect passed 'PASSED' AtProp honest in_prop
 expect passed 'PASSED' OwnRecOn use
+expect refused 'not proved: claim' OwnProj claim
+expect passed 'PASSED' OwnProj holds fields
+expect refused 'not proved: claim' OwnSize claim
+expect passed 'PASSED' OwnSize holds
+expect passed 'PASSED' OwnSize lean_sizes
 expect refused 'not proved: by_cheat' Cheat by_cheat
 expect refused 'not proved: by_sorry' Cheat by_sorry
 expect passed 'fun_ext'"'"'@v' Honest flip_size g_zero ev_two str bits bv "em'" same_self "trans'" "fun_ext'" ex_elim pprod cast_self uses axioms eps_exists
+python3 "$here/test_meaning.py" "$work/target/release/tr" "$work/base" || failed=1
 [ $failed = 0 ] && echo "all as they should be"
 exit $failed

@@ -256,7 +256,9 @@ impl Env {
                 let (Some(x), Some(_)) = (f.names[d.name as usize].strip_prefix("TrOv."), d.range) else { continue };
                 let x = x.replace(['«', '»'], "");
                 let public = self.ids.get(&x).copied().filter(|&c| known[c as usize]);
-                for c in public.into_iter().chain(private.get(&*x).into_iter().flatten().copied()) { if !over.iter().any(|o: &(usize, Name, Name)| o.2 == c) { over.push((k, d.name, c)) } }
+                // Lean makes private copies of its own lemmas, with no range. Anything else that is private and has this name is the project's.
+                let copy = |c: &Name| self.decls[*c as usize].as_ref().is_none_or(|d| matches!(d.kind, Kind::Thm(_)) && d.range.is_none());
+                for c in public.into_iter().chain(private.get(&*x).into_iter().flatten().copied().filter(copy)) { if !over.iter().any(|o: &(usize, Name, Name)| o.2 == c) { over.push((k, d.name, c)) } }
             }
         }
         let gone: Map<Name, Name> = over.iter().rev().map(|&(k, o, c)| (maps[k][o as usize], c)).collect();
@@ -426,7 +428,24 @@ impl Env {
             let m = env.decls[c as usize].as_ref().unwrap().module;
             env.modules[m as usize].decls.push(c);
         }
+        let wrong: Vec<Name> = env.decls.iter().flatten().filter(|d| d.proj.as_ref().is_some_and(|p| !env.is_projection(d, p))).map(|d| d.name).collect();
+        for c in wrong {
+            eprintln!("{} isn't the projection that Lean's table says, so it is translated by its own value", env.names[c as usize]);
+            env.decls[c as usize].as_mut().unwrap().proj = None;
+        }
         env
+    }
+    /// Whether d's own value is a field of its last argument, as Lean writes a projection function, and the one that p says.
+    /// The table that p comes from takes any constant and any field, and a use of d is translated as that field.
+    fn is_projection(&self, d: &Decl, p: &ProjFn) -> bool {
+        let (Kind::Def(v, _) | Kind::Thm(v) | Kind::Opaque(v)) = &d.kind else { return false };
+        let Some(Kind::Ctor { ind, params, .. }) = self.decls[p.ctor as usize].as_ref().map(|c| &c.kind) else { return false };
+        let s = self.segment(*v);
+        let (mut i, mut binders) = (s[0][0] as usize, 0);
+        while split(s[i]).0 == LAM { i = s[i][1] as usize; binders += 1 }
+        let (tag, x) = split(s[i]);
+        *params == p.params && binders == p.params + 1
+            && tag == PROJ && s[i][1] == *ind && s[i + 1][0] as usize == p.index && split(s[x as usize]) == (VAR, 0)
     }
     #[inline] fn segment(&self, e: Raw) -> &[Cell] {
         let s = if (e as usize) < self.cells.len() { &self.cells[e as usize..] } else { &self.more[e as usize - self.cells.len()..] };
