@@ -57,11 +57,11 @@ One hole is left. When `run_with_limit` itself gets a signal, it ends, and the c
 
 A proof in this language says nothing about what a function in C does. The program calls three, so its verdict is conditional, and it names them:
 
-| Axiom | What it takes for true | Why it holds |
-|---|---|---|
-| `run_with_limit::child::kill` | It returns and touches no memory of the program | By its manual page it only sends a signal. It gets two numbers and no address |
-| `run_with_limit::child::waitpid` | It doesn't panic, and writes one number where it is told to. It may wait forever | Its manual page says so. The program tells it not to wait, and nothing proved needs that |
-| `run_with_limit::child::start_program` | It returns, reads the words that it gets, writes one number and leaves all other memory alone | It is the 40 lines of [start.c](../run_with_limit/src/start.c), over `posix_spawnp` |
+<!-- A list, because a table of these cells is wider than the page. Each item starts with: Axiom. -->
+
+- **`run_with_limit::child::kill`**<br>**What it takes for true:** It returns and touches no memory of the program<br>**Why it holds:** By its manual page it only sends a signal. It gets two numbers and no address
+- **`run_with_limit::child::waitpid`**<br>**What it takes for true:** It doesn't panic, and writes one number where it is told to. It may wait forever<br>**Why it holds:** Its manual page says so. The program tells it not to wait, and nothing proved needs that
+- **`run_with_limit::child::start_program`**<br>**What it takes for true:** It returns, reads the words that it gets, writes one number and leaves all other memory alone<br>**Why it holds:** It is the 40 lines of [start.c](../run_with_limit/src/start.c), over `posix_spawnp`
 
 None of them says what an answer means. That `kill` sends the signal, that `waitpid` says the truth and that `start_program` starts that command is not in any proof. The contract of `kill` asks for a number below -1, which binds the program and assumes nothing.
 

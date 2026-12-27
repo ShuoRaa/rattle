@@ -10,24 +10,24 @@ They are EXPERIMENTAL. No person of this project has audited them, and `http`, `
 
 Each crate was built from one source with two compilers, the published one of this project and `rustc`, and its tests ran with both.
 
-| Library | What it does | Tests that pass with Guizo | With `rustc` | Who wrote it |
-|---|---|---|---|---|
-| [`json`](json/src/lib.rs) | JSON values, read and written. JSON Pointer, JSON Patch, and a part of JSON Schema | 110 | 110 | noler-projects, PrivacyOnion, AlxcBTW, ABOY-lm, Simon.Driescher, Cassian433 |
-| [`csv`](csv/src/lib.rs) | CSV, read in pieces of any size and written | 36 | 36 | PrivacyOnion |
-| [`toml`](toml/src/lib.rs) | A reader of TOML 1.0, for settings | 30 | 30 | PrivacyOnion |
-| [`datetime`](datetime/src/lib.rs) | Dates, times, time zones and durations, and the date formats of the web | 28 | 28 | PrivacyOnion, THEMAN, AlxcBTW, ABOY-lm, noler-projects |
-| [`compress`](compress/src/lib.rs) | DEFLATE, gzip and zlib, both ways, with a limit on the output | 57 | 57 | Farouk Umar, PrivacyOnion, noler-projects, David Niessen, AlxcBTW |
-| [`image`](image/src/lib.rs) | Pictures in PNG, read and written, and made smaller in linear light. Turns the colours of an ICC profile into sRGB. A JPEG is refused as `Unsupported` | 31 | 31 | David Niessen, Farouk Umar, Qsai Wolf, noler-projects |
-| [`http`](http/src/lib.rs) | HTTP/1.1: reads requests, writes responses, and finds the function for a path. It opens no socket | 66 | 66 | AlxcBTW, noler-projects, Alec Fritsch, PrivacyOnion, David Niessen, ZeroTrustZein, ajvikram |
-| [`http2`](http2/src/lib.rs) | HTTP/2: header compression, frames, streams, and the server's side of a connection. It opens no socket | 36 | 36 | noler-projects, virp-mta, AlxcBTW |
-| [`files`](files/src/lib.rs) | Serves a folder: the kind of each file, `ETag`, requests that ask for a file only if it changed, and parts of a file. A path or a link never leads out of the folder. It opens no socket | 50 | 50 | noler-projects, AlxcBTW, ABOY-lm, Alec Fritsch, PrivacyOnion, David Niessen |
-| [`ws`](ws/src/lib.rs) | WebSocket (RFC 6455): the opening, frames, messages and compression, for both sides of a connection. It opens no socket | 156 | 156 | PrivacyOnion, Farouk Umar, AlxcBTW, noler-projects, Alec Fritsch |
-| [`db`](db/src/lib.rs) | A small SQL database in one file | 82 | 82 | ABOY-lm, tony-aikit, PrivacyOnion, noler-projects |
-| [`no-panic`](no-panic/src/lib.rs) | Finds the places in a source file that can panic | 15 | 15 | AlxcBTW |
-| [`orm`](orm/src/lib.rs) | Describes a table of `db` as a struct, and reads and writes its rows with typed queries. A column of another table or a value of another type does not compile. No value enters the text of the SQL | 27 | 30 | Csaba Apagyi |
-| [`ui`](ui/src/lib.rs) | Web pages as a tree of elements: HTML, the difference between two trees, styles | 85 | 96 | noler-projects, PrivacyOnion, THEMAN, AlxcBTW, David Niessen, virp-mta, ABOY-lm, Novatory, ethaenall |
-| [`ui-primitives`](ui-primitives/src/lib.rs) | The parts of a page, such as menus, dialogs and tables, with the keyboard and for screen readers | 141 | 141 | noler-projects, THEMAN, ABOY-lm, Fabian, David Niessen |
-| [`ui-charts`](ui-charts/src/lib.rs) | Line, bar and pie charts as SVG, with a table for screen readers | 14 | 14 | noler-projects |
+<!-- A list, because a table of these cells is wider than the page. Each item starts with: Library. -->
+
+- **[`json`](json/src/lib.rs)**<br>**What it does:** JSON values, read and written. JSON Pointer, JSON Patch, and a part of JSON Schema<br>**Tests that pass with Guizo:** 110 · **With `rustc`:** 110<br>**Who wrote it:** noler-projects, PrivacyOnion, AlxcBTW, ABOY-lm, Simon.Driescher, Cassian433
+- **[`csv`](csv/src/lib.rs)**<br>**What it does:** CSV, read in pieces of any size and written<br>**Tests that pass with Guizo:** 36 · **With `rustc`:** 36 · **Who wrote it:** PrivacyOnion
+- **[`toml`](toml/src/lib.rs)**<br>**What it does:** A reader of TOML 1.0, for settings<br>**Tests that pass with Guizo:** 30 · **With `rustc`:** 30 · **Who wrote it:** PrivacyOnion
+- **[`datetime`](datetime/src/lib.rs)**<br>**What it does:** Dates, times, time zones and durations, and the date formats of the web<br>**Tests that pass with Guizo:** 28 · **With `rustc`:** 28<br>**Who wrote it:** PrivacyOnion, THEMAN, AlxcBTW, ABOY-lm, noler-projects
+- **[`compress`](compress/src/lib.rs)**<br>**What it does:** DEFLATE, gzip and zlib, both ways, with a limit on the output<br>**Tests that pass with Guizo:** 57 · **With `rustc`:** 57<br>**Who wrote it:** Farouk Umar, PrivacyOnion, noler-projects, David Niessen, AlxcBTW
+- **[`image`](image/src/lib.rs)**<br>**What it does:** Pictures in PNG, read and written, and made smaller in linear light. Turns the colours of an ICC profile into sRGB. A JPEG is refused as `Unsupported`<br>**Tests that pass with Guizo:** 31 · **With `rustc`:** 31<br>**Who wrote it:** David Niessen, Farouk Umar, Qsai Wolf, noler-projects
+- **[`http`](http/src/lib.rs)**<br>**What it does:** HTTP/1.1: reads requests, writes responses, and finds the function for a path. It opens no socket<br>**Tests that pass with Guizo:** 66 · **With `rustc`:** 66<br>**Who wrote it:** AlxcBTW, noler-projects, Alec Fritsch, PrivacyOnion, David Niessen, ZeroTrustZein, ajvikram
+- **[`http2`](http2/src/lib.rs)**<br>**What it does:** HTTP/2: header compression, frames, streams, and the server's side of a connection. It opens no socket<br>**Tests that pass with Guizo:** 36 · **With `rustc`:** 36<br>**Who wrote it:** noler-projects, virp-mta, AlxcBTW
+- **[`files`](files/src/lib.rs)**<br>**What it does:** Serves a folder: the kind of each file, `ETag`, requests that ask for a file only if it changed, and parts of a file. A path or a link never leads out of the folder. It opens no socket<br>**Tests that pass with Guizo:** 50 · **With `rustc`:** 50<br>**Who wrote it:** noler-projects, AlxcBTW, ABOY-lm, Alec Fritsch, PrivacyOnion, David Niessen
+- **[`ws`](ws/src/lib.rs)**<br>**What it does:** WebSocket (RFC 6455): the opening, frames, messages and compression, for both sides of a connection. It opens no socket<br>**Tests that pass with Guizo:** 156 · **With `rustc`:** 156<br>**Who wrote it:** PrivacyOnion, Farouk Umar, AlxcBTW, noler-projects, Alec Fritsch
+- **[`db`](db/src/lib.rs)**<br>**What it does:** A small SQL database in one file<br>**Tests that pass with Guizo:** 82 · **With `rustc`:** 82<br>**Who wrote it:** ABOY-lm, tony-aikit, PrivacyOnion, noler-projects
+- **[`no-panic`](no-panic/src/lib.rs)**<br>**What it does:** Finds the places in a source file that can panic<br>**Tests that pass with Guizo:** 15 · **With `rustc`:** 15 · **Who wrote it:** AlxcBTW
+- **[`orm`](orm/src/lib.rs)**<br>**What it does:** Describes a table of `db` as a struct, and reads and writes its rows with typed queries. A column of another table or a value of another type does not compile. No value enters the text of the SQL<br>**Tests that pass with Guizo:** 27 · **With `rustc`:** 30 · **Who wrote it:** Csaba Apagyi
+- **[`ui`](ui/src/lib.rs)**<br>**What it does:** Web pages as a tree of elements: HTML, the difference between two trees, styles<br>**Tests that pass with Guizo:** 85 · **With `rustc`:** 96<br>**Who wrote it:** noler-projects, PrivacyOnion, THEMAN, AlxcBTW, David Niessen, virp-mta, ABOY-lm, Novatory, ethaenall
+- **[`ui-primitives`](ui-primitives/src/lib.rs)**<br>**What it does:** The parts of a page, such as menus, dialogs and tables, with the keyboard and for screen readers<br>**Tests that pass with Guizo:** 141 · **With `rustc`:** 141<br>**Who wrote it:** noler-projects, THEMAN, ABOY-lm, Fabian, David Niessen
+- **[`ui-charts`](ui-charts/src/lib.rs)**<br>**What it does:** Line, bar and pie charts as SVG, with a table for screen readers<br>**Tests that pass with Guizo:** 14 · **With `rustc`:** 14 · **Who wrote it:** noler-projects
 
 These are the results of [run 52146551638](https://github.com/cfigueiroa/guizo/actions/runs/52146551638) on 2026-12-27, with Guizo v0.1.0-alpha.6 and `rustc` 1.99.0-nightly of 2026-08-14 (MEASURED). No test failed with either. The names are those of the commits that touched the `src` folder of each library, as the history of the origin has them, without its bots.
 
@@ -82,11 +82,11 @@ Each program in [`missing/`](missing) is the smallest one that shows something t
 
 ## Following the origin
 
-| | |
-|---|---|
-| Origin | [openrattleorg/rattle](https://github.com/openrattleorg/rattle), folder `stack` |
-| Commit | `a0582d826dd6f805ca2345c12ac156852eceab3c`, and `36cabc6416eb132fd070071e7f00646da05bde2b` for `orm`, and `f144776868b4908d77edc4db565615448bd2c98c` for `image` |
-| Licence | Apache-2.0, with the origin's [LICENSE](LICENSE). Copyright 2026 Open Rattle contributors. |
-| What was changed | Each source starts with a note of where it came from. In `toml/src/tests.rs`, a comment stands after three example addresses, because a check of this project asks for it. `files` uses `server` in the origin, which is not here: `files/src/serve.rs` names the kind of function that a route calls, and `files/src/tests.rs` has a small server for the tests. `orm` came without its files for PostgreSQL, and three of its tests are left to `rustc`. Its proof of the text of the SQL was not taken: `orm/src/sql.rt` is here because a test compares it with the code. `image` came without its files for JPEG, and one of its tests asks that such a file is refused. |
+<!-- A list, because a table of these cells is wider than the page. -->
+
+- **Origin**<br>[openrattleorg/rattle](https://github.com/openrattleorg/rattle), folder `stack`
+- **Commit**<br>`a0582d826dd6f805ca2345c12ac156852eceab3c`, and `36cabc6416eb132fd070071e7f00646da05bde2b` for `orm`, and `f144776868b4908d77edc4db565615448bd2c98c` for `image`
+- **Licence**<br>Apache-2.0, with the origin's [LICENSE](LICENSE). Copyright 2026 Open Rattle contributors.
+- **What was changed**<br>Each source starts with a note of where it came from. In `toml/src/tests.rs`, a comment stands after three example addresses, because a check of this project asks for it. `files` uses `server` in the origin, which is not here: `files/src/serve.rs` names the kind of function that a route calls, and `files/src/tests.rs` has a small server for the tests. `orm` came without its files for PostgreSQL, and three of its tests are left to `rustc`. Its proof of the text of the SQL was not taken: `orm/src/sql.rt` is here because a test compares it with the code. `image` came without its files for JPEG, and one of its tests asks that such a file is refused.
 
 [`take.py`](take.py) writes the files from a checkout of the origin, with their notes. With `--check` it compares every file, and the workflow [`stack`](../../.github/workflows/stack.yml) does that on each run. A pull request may change a library here before the origin does, or in another way. [`ahead.txt`](ahead.txt) names those files with the pull request, `take.py --ahead` writes that, and such a file is not compared. To take a newer commit, change `COMMIT` there, or the commit of one library in `LATER`, run it, and run the tests.
