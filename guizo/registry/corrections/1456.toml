@@ -3,7 +3,7 @@
 
 [[correction]]
 id = "1456"
-fault = "Item 1456 of Rattle's tracker."
+fault = "Upstream issue 1456."
 title = "A char literal that is not one char"
 anchor = "one-char"
 part = "The checker, where it reads a stored part of a program"

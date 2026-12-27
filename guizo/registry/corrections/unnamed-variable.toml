@@ -3,7 +3,7 @@
 
 [[correction]]
 id = "unnamed-variable"
-fault = "Item 1826 of the tracker of Open Rattle."
+fault = "The commit that corrected it in Open Rattle (openrattleorg/rattle bbf144448b40f0b1ae1019e1bec09ff76bceb2ed), for item 1826 of its tracker."
 title = "A call in a type beside a field without a name"
 anchor = "unnamed-variable"
 part = "The checker"

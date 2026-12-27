@@ -3,7 +3,7 @@
 
 [[correction]]
 id = "1756"
-fault = "Item 1756 of Rattle's tracker."
+fault = "Upstream issue 1756."
 title = "A numeral divided by 0 in `omega`"
 anchor = "divided-by-zero"
 part = "The tactic `omega`"

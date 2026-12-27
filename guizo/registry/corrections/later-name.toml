@@ -3,7 +3,7 @@
 
 [[correction]]
 id = "later-name"
-fault = "A gap in the base's own rule for the parts of an operator (antt/docs/surface-syntax.md)."
+fault = "The commit that corrected it in Open Rattle (openrattleorg/rattle 163750fa4c5051b9c76251313221484b2f9803f1). It is a gap in the base's own rule for the parts of an operator, in antt/docs/surface-syntax.md."
 title = "An operator's part that a later line names"
 anchor = "later-name"
 part = "The checker"

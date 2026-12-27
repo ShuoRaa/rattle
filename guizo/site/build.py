@@ -75,6 +75,9 @@ def written_down(fault: str) -> tuple[str, str]:
     # A list that another fork keeps, by the commit that it was read at.
     if it := re.match(r"((?:Fault \w+ of|In) the \w+ of [\w' ]+) \(([\w-]+/[\w-]+) ([0-9a-f]{40}):([\w./-]+):(\d+)\)", fault):
         return it[1].replace("In the", "On the", 1), f"https://github.com/{it[2]}/blob/{it[3]}/{it[4]}?plain=1#L{it[5]}"
+    # A fault that only the commit of another fork tells of.
+    if it := re.match(r"(The commit that corrected it in [\w' ]+) \(([\w-]+/[\w-]+) ([0-9a-f]{40})\)", fault):
+        return it[1], f"https://github.com/{it[2]}/commit/{it[3]}"
     raise Unfit(f"a correction does not begin to say where its fault is written down in a form that the site knows: {fault}")
 
 

@@ -540,6 +540,7 @@ class Sources(unittest.TestCase):
             "In the base's own list of what differs from Rust: a/b.md, line 7 there.": ("On the base's own list of what differs from Rust", f"{base}/a/b.md?plain=1#L7"),
             f"Fault E9 of the record of A Fork (a-fork/rattle {'c' * 40}:a/b.md:8), which x.": ("Fault E9 of the record of A Fork", f"https://github.com/a-fork/rattle/blob/{'c' * 40}/a/b.md?plain=1#L8"),
             f"In the list of A Fork (a-fork/rattle {'c' * 40}:a.md:8) of x.": ("On the list of A Fork", f"https://github.com/a-fork/rattle/blob/{'c' * 40}/a.md?plain=1#L8"),
+            f"The commit that corrected it in A Fork (a-fork/rattle {'c' * 40}).": ("The commit that corrected it in A Fork", f"https://github.com/a-fork/rattle/commit/{'c' * 40}"),
         }.items():
             with self.subTest(fault=fault):
                 self.assertEqual(build.written_down(fault), link)
