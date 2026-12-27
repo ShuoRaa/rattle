@@ -11,8 +11,9 @@ Each comes for the light page and for the dark one:
 - `try.svg` and `install.svg`: two links, cut as blocks.
 
 The animal comes from woodcut.py, with one segment on its rattle for every five faults that are corrected. So
-the pictures are printed again when a correction comes in: `python3 guizo/tools/run.py refresh` does it, and
-writes the page too, which says the number in words.
+the first three change when a correction comes in. The page takes them from the site, which prints all of them with
+each build, and no change has to bring them. The two links say nothing that changes, and stand beside the page, where
+`python3 guizo/tools/run.py refresh` writes them.
 
 A picture that a page shows with `<img>` loads no font and takes no colour from the page. So the words are
 outlines, from letters.json, and the colours are set here. In the dark the page shows the block and not the
@@ -204,6 +205,10 @@ def button(label: str, colours: Colours) -> str:
     size, room, high = 40, 34, 76
     wide = round(width(label, size) + 2 * room)
     return picture(wide, high, label, [leaf(0, 0, wide, high, colours.ink, label, 4), words(label, room, 52, size, colours.paper)])
+
+
+# The pictures that count the corrections. The page of the repository takes them from the site.
+COUNTING = ("banner", "verdicts", "tail")
 
 
 def corrected() -> int:
