@@ -416,13 +416,15 @@ class Build(unittest.TestCase):
 @contextmanager
 def alone():
     """A stand-in for what the site reads outside guizo/: the history, the ways that upstream's record leaves open, the
-    changelog and SECURITY.md. The tests that the mutation gate runs need it, because the gate copies guizo/ alone."""
+    sizes of the trusted parts, the changelog and SECURITY.md. The tests that the mutation gate runs need it, because the
+    gate copies guizo/ alone."""
     def days(root: Path) -> dict[str, str]:
         return {it["id"]: "2026-12-23" for it in build.load(root / corrections.REGISTRY)["correction"]}
 
     history = mock.patch.multiple(corrections, days=days, within=lambda root, commit: ["one"], open_ways=lambda root: ["R1"])
     contact = mock.patch.object(build, "security_contact", lambda day_built: "")
-    with history, contact, mock.patch.multiple(changes, page=lambda: "", contents=lambda: ""):
+    sizes = mock.patch.object(build, "base_rows", lambda: "")
+    with history, contact, sizes, mock.patch.multiple(changes, page=lambda: "", contents=lambda: ""):
         yield
 
 
