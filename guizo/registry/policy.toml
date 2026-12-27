@@ -953,10 +953,14 @@ reason = "Correction lossy-casts of guizo/registry/corrections.toml: its tests."
 [[divergence]]
 paths = [
   "rattle/compiler/backend/README.md",
-  "rattle/docs/GUIDE.md",
 ]
 kind = "modified"
 reason = "Correction lossy-casts of guizo/registry/corrections.toml: what the page says of it."
+
+[[divergence]]
+path = "rattle/docs/GUIDE.md"
+kind = "modified"
+reason = "Correction lossy-casts of guizo/registry/corrections.toml: what the page says of it. Correction c-enums of guizo/registry/corrections.toml: `repr(C)` on an enum without fields, and the ABI `system` of an `extern`, are taken."
 
 [[divergence]]
 path = "rattle/compiler/syntax/src/literal.rt"
@@ -1116,7 +1120,7 @@ reason = "Corrections derive-order and renamed-derive of guizo/registry/correcti
 [[divergence]]
 path = "rattle/compiler/resolve/src/error.rt"
 kind = "modified"
-reason = "Corrections derive-order, renamed-derive and test-names of guizo/registry/corrections.toml: a derive sees only the derives before it; a derive is refused whose name is imported for another trait; and an import is refused that gives a name which the test harness trusts."
+reason = "Corrections derive-order, renamed-derive and test-names of guizo/registry/corrections.toml: a derive sees only the derives before it; a derive is refused whose name is imported for another trait; and an import is refused that gives a name which the test harness trusts. Correction c-enums of guizo/registry/corrections.toml: `repr(C)` on an enum without fields, and the ABI `system` of an `extern`, are taken."
 
 [[divergence]]
 path = "rattle/compiler/typeck/src/checker/finish.rt"
@@ -1131,7 +1135,7 @@ reason = "Corrections named-impl-lifetimes and own-nth of guizo/registry/correct
 [[divergence]]
 path = "rattle/docs/REFERENCE.md"
 kind = "modified"
-reason = "Corrections own-nth and lossy-casts of guizo/registry/corrections.toml: what the page says of them."
+reason = "Corrections own-nth and lossy-casts of guizo/registry/corrections.toml: what the page says of them. Correction c-enums of guizo/registry/corrections.toml: `repr(C)` on an enum without fields, and the ABI `system` of an `extern`, are taken."
 
 [[divergence]]
 path = "rattle/compiler/elaborate/src/walk/patterns/constants.rt"
@@ -1555,7 +1559,6 @@ reason = "Correction inline-words of guizo/registry/corrections.toml: a malforme
 
 [[divergence]]
 paths = [
-  "rattle/compiler/backend/abi/ffi/README.md",
   "rattle/compiler/backend/build/specializing/src/lib.rt",
   "rattle/compiler/backend/build/specializing/src/linked.rt",
   "rattle/compiler/backend/codegen/src/program.rt",
@@ -1571,6 +1574,11 @@ paths = [
 ]
 kind = "modified"
 reason = "Correction process-command of guizo/registry/corrections.toml: a program can start another one, in a build without a theorem."
+
+[[divergence]]
+path = "rattle/compiler/backend/abi/ffi/README.md"
+kind = "modified"
+reason = "Correction process-command of guizo/registry/corrections.toml: a program can start another one, in a build without a theorem. Correction c-enums of guizo/registry/corrections.toml: `repr(C)` on an enum without fields, and the ABI `system` of an `extern`, are taken."
 
 [[divergence]]
 paths = [
@@ -1864,3 +1872,31 @@ reason = "Pull request 289 of this repository, by ranjith053: the summary of the
 path = "antt/bench/cross/test_summarize.py"
 kind = "added"
 reason = "Pull request 289 of this repository, by ranjith053: the summary of the cross benchmarks says when there is no baseline, where it gave the raw time as the adjusted one."
+
+[[divergence]]
+paths = [
+  "rattle/compiler/resolve/src/collect/foreign.rt",
+  "rattle/compiler/resolve/src/headers/extern_function.rt",
+  "rattle/compiler/resolve/src/headers/type_definition/repr.rt",
+  "rattle/tests/errors/dialect/alignments.rs",
+  "rattle/tests/errors/dialect/alignments.stderr",
+  "rattle/tests/errors/foreign/blocks.rt",
+  "rattle/tests/errors/foreign/blocks.stderr",
+  "rattle/tests/errors/foreign/definitions.rt",
+  "rattle/tests/errors/foreign/definitions.stderr",
+]
+kind = "modified"
+reason = "Correction c-enums of guizo/registry/corrections.toml: `repr(C)` on an enum without fields, and the ABI `system` of an `extern`, are taken."
+
+[[divergence]]
+paths = [
+  "rattle/tests/errors/foreign/enums.rt",
+  "rattle/tests/errors/foreign/enums.stderr",
+  "rattle/tests/errors/foreign/wide_enum.rt",
+  "rattle/tests/errors/foreign/wide_enum.stderr",
+  "rattle/tests/ffi/enums/BUILD.bazel",
+  "rattle/tests/ffi/enums/enums.c",
+  "rattle/tests/ffi/enums/src/main.rt",
+]
+kind = "added"
+reason = "Correction c-enums of guizo/registry/corrections.toml: `repr(C)` on an enum without fields, and the ABI `system` of an `extern`, are taken."

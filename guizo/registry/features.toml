@@ -254,7 +254,7 @@ area = "language"
 name = "`union`, `static mut` and `repr(packed)`"
 state = "not yet"
 file = "rattle/docs/REFERENCE.md"
-shows = "There is no `static mut`, `union`, `repr(packed)`, `repr(C)` or 128-bit `repr` on an enum, `asm!`, `core::arch` or `include_bytes!`"
+shows = "There is no `static mut`, `union`, `repr(packed)`, 128-bit `repr` on an enum or `repr(C)` on one with fields, `asm!`, `core::arch` or `include_bytes!`"
 
 [[feature]]
 area = "language"
@@ -959,10 +959,19 @@ note = "What the C promises is taken as an axiom, and the verdict names it."
 
 [[feature]]
 area = "foreign"
-name = '`#[link]`, `extern "system"` and statics in `extern` blocks'
+name = '`repr(C)` on an enum without fields, and `extern "system"`'
+state = "partly"
+origin = "guizo"
+file = "guizo/registry/corrections.toml"
+shows = 'id = "c-enums"'
+note = "They came in after v0.1.0-alpha.6, by zimkk, so the compiler to download refuses both. An enum with fields has no `repr(C)`."
+
+[[feature]]
+area = "foreign"
+name = '`#[link]` and statics in `extern` blocks'
 state = "not yet"
 file = "rattle/docs/REFERENCE.md"
-shows = '`#[link]`, `extern "system"` and statics in `extern` blocks are refused too'
+shows = '`#[link]` and statics in `extern` blocks are refused too'
 
 # Proofs
 

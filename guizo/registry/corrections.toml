@@ -1402,3 +1402,19 @@ commit = "8818876a94fc3c425031c0eeb5ae9c3ca3d35b42"
 asks = "bazel"
 tests = "//compiler/syntax/tests:syntax_tests_run"
 fails = ["//compiler/syntax/tests:syntax_tests_run FAILED  syntax_tests::literals::tabs_and_line_breaks_must_be_escaped: panicked"]
+
+[[correction]]
+id = "c-enums"
+fault = "In the base's own list of what differs from Rust: rattle/docs/REFERENCE.md, line 520 there."
+title = "The enums of C, and another name for its calls"
+part = "The compiler"
+base = "`#[repr(C)]` on an enum and `extern \"system\"` were refused as not supported yet. Bindings to C use both, so each such enum had to be changed to `repr(i32)` by hand."
+here = "On an enum without fields, `repr(C)` is `repr(i32)`, the size of C's `int`, and `extern \"system\"` is `extern \"C\"`, as in Rust on x86-64 Linux. `repr(C)` on an enum with fields is still refused."
+credit = "The correction and its tests are by zimkk, who brought them here."
+author = "zimkk"
+from = []
+patch_ids = []
+commit = "c3cf49fd099794885a8548730c7a065b6f450ea6"
+asks = "bazel"
+tests = "//tests/ffi/enums:enums_test //tests/errors:foreign/enums_test //tests/errors:foreign/wide_enum_test //tests/errors:foreign/blocks_test //tests/errors:foreign/definitions_test //tests/errors:dialect/alignments_test"
+fails = ["//tests/ffi/enums:enums_test error: not supported yet: ", "//tests/errors:foreign/enums_test +error: not supported yet: a `repr` other than", "//tests/errors:foreign/wide_enum_test +error: not supported yet: a `repr` other than", "//tests/errors:foreign/blocks_test +error: not supported yet: ABIs other than \"C\", \"Rattle\" and \"Rust\"", "//tests/errors:foreign/definitions_test +error: not supported yet: an `extern fn` whose ABI isn't \"C\"", "//tests/errors:dialect/alignments_test +error: not supported yet: a `repr` other than"]

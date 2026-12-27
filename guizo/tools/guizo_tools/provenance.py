@@ -137,6 +137,8 @@ def notice_of(path: str, text: Callable[[str], str], existed_at_base: Callable[[
         return text(f"antt/crates/antt-elab/src/matter/{kind}.rs")
     stem, end = posixpath.splitext(path)
     program = stem + ".rt"
+    if not existed_at_base(program) and existed_at_base(stem + ".rs"):
+        program = stem + ".rs"
     if path.endswith("/expected.txt"):
         program = posixpath.join(posixpath.dirname(path), "src/main.rt")
     check = posixpath.join(posixpath.dirname(path), "check.sh")
