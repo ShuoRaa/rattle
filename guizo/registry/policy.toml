@@ -1534,13 +1534,17 @@ reason = "Pull request 208 of this repository, by JehadurRE, who first proposed 
 
 [[divergence]]
 paths = [
-  "antt/README.md",
   "rattle/bootstrap.sh",
   "rattle/bootstrap/for-musl.sh",
   "rattle/bootstrap/steps.sh",
 ]
 kind = "modified"
 reason = "Pull request 205 of this repository, by 4lxn, who first proposed it upstream as pull request 252: the checker comes out with the same bytes from any folder, and a script builds it alone."
+
+[[divergence]]
+path = "antt/README.md"
+kind = "modified"
+reason = "Pull request 205 of this repository, by 4lxn, who first proposed it upstream as pull request 252: the checker comes out with the same bytes from any folder, and a script builds it alone. Pull request 291 of this repository, by YourWisemaker: the Bag example of the README of AnTT, and its two pictures, write the list the way antt fmt does."
 
 [[divergence]]
 path = "rattle/bootstrap/antt.sh"
@@ -1900,3 +1904,26 @@ paths = [
 ]
 kind = "added"
 reason = "Correction c-enums of guizo/registry/corrections.toml: `repr(C)` on an enum without fields, and the ABI `system` of an `extern`, are taken."
+
+[[divergence]]
+paths = [
+  "antt/docs/images/example-dark.svg",
+  "antt/docs/images/example-light.svg",
+]
+kind = "modified"
+reason = "Pull request 291 of this repository, by YourWisemaker: the Bag example of the README of AnTT, and its two pictures, write the list the way antt fmt does."
+
+[[divergence]]
+paths = [
+  "README.md",
+  "rattle/examples/exprc/README.md",
+  "rattle/examples/ray_tracer/README.md",
+  "rattle/examples/zlib/README.md",
+]
+kind = "modified"
+reason = "Pull request 319 of this repository, by qiqing-77, who first proposed it upstream as pull request 121: the grammar of four READMEs is right."
+
+[[divergence]]
+path = "x86-model/x86-run/confine.c"
+kind = "modified"
+reason = "Pull request 333 of this repository, by arry043, who first proposed it upstream as pull request 180: x86-run takes an address of length zero as no address."

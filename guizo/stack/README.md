@@ -87,4 +87,4 @@ Each program in [`missing/`](missing) is the smallest one that shows something t
 | Licence | Apache-2.0, with the origin's [LICENSE](LICENSE). Copyright 2026 Open Rattle contributors. |
 | What was changed | Each source starts with a note of where it came from. In one file, `toml/src/tests.rs`, a comment stands after three example addresses, because a check of this project asks for it. |
 
-[`take.py`](take.py) writes the files from a checkout of the origin, with their notes. With `--check` it compares every file, and the workflow [`stack`](../../.github/workflows/stack.yml) does that on each run. To take a newer commit, change `COMMIT` there, run it, and run the tests.
+[`take.py`](take.py) writes the files from a checkout of the origin, with their notes. With `--check` it compares every file, and the workflow [`stack`](../../.github/workflows/stack.yml) does that on each run. A pull request may change a library here before the origin does, or in another way. [`ahead.txt`](ahead.txt) names those files with the pull request, `take.py --ahead` writes that, and such a file is not compared. To take a newer commit, change `COMMIT` there, run it, and run the tests.
