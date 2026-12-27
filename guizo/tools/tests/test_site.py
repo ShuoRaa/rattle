@@ -165,6 +165,18 @@ class Pages(unittest.TestCase):
                 ids = page.values("id")
                 self.assertEqual(sorted(it for it in set(ids) if ids.count(it) > 1), [])
 
+    def test_copy_buttons_name_their_text(self) -> None:
+        for name, page in self.pages.items():
+            with self.subTest(page=name):
+                for target in page.values("data-copy", "button"):
+                    self.assertIn(target, page.values("id"))
+        install = self.pages["install/index.html"]
+        commands = [attrs for tag, attrs in install.elements
+                    if tag == "pre" and "code" in attrs.get("class", "").split()
+                    and "said" not in attrs.get("class", "").split()]
+        self.assertTrue(commands)
+        self.assertCountEqual([attrs.get("id") for attrs in commands], install.values("data-copy", "button"))
+
     def test_every_link_leads_somewhere(self) -> None:
         for name, page in self.pages.items():
             with self.subTest(page=name):
