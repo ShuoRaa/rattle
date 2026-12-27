@@ -321,3 +321,12 @@ text = "`antt-core` refuses a size with a plus in front, as `antt check` does. B
 files = [
   "antt/crates/antt-core/tests/core/honest.rs",
 ]
+
+[[tests]]
+text = "A program says how `rustc` looks up a method on a tuple of 13 fields, where Rattle answers otherwise. It has the mark `manual` until the two agree. By JAOUADERRADI, in [pull request 340](https://github.com/cfigueiroa/guizo/pull/340)."
+files = [
+  "rattle/tests/dialect/README.md",
+  "rattle/tests/dialect/tuple_lookup/BUILD.bazel",
+  "rattle/tests/dialect/tuple_lookup/expected.txt",
+  "rattle/tests/dialect/tuple_lookup/src/main.rt",
+]
