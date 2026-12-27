@@ -2,7 +2,7 @@
 //
 // From Open Rattle (https://github.com/openrattleorg/rattle), stack/json/src/lib.rs, commit
 // a0582d826dd6f805ca2345c12ac156852eceab3c, under Apache-2.0.
-// Modified by the Guizo project: this note was added, and pull request 346, by uo-old-player, changed it.
+// Modified by the Guizo project: this note was added, and pull request 389, by uo-old-player, changed it.
 
 //! `json`: JSON values, read and written, for the Rattle back end.
 //! See issue #69 (B3).

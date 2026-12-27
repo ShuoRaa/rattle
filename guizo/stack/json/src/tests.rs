@@ -2,7 +2,7 @@
 //
 // From Open Rattle (https://github.com/openrattleorg/rattle), stack/json/src/tests.rs, commit
 // a0582d826dd6f805ca2345c12ac156852eceab3c, under Apache-2.0.
-// Modified by the Guizo project: this note was added, and pull request 346, by uo-old-player, changed it.
+// Modified by the Guizo project: this note was added, and pull request 389, by uo-old-player, changed it.
 
 //! The properties the crate doc claims, checked here until they are
 //! contracts: round trips over generated values, and the RFC 8259 edges.

@@ -2,7 +2,7 @@
 //
 // From Open Rattle (https://github.com/openrattleorg/rattle), stack/json/src/encode.rs, commit
 // a0582d826dd6f805ca2345c12ac156852eceab3c, under Apache-2.0.
-// Modified by the Guizo project: this note was added, and pull request 346, by uo-old-player, changed it.
+// Modified by the Guizo project: this note was added, and pull request 389, by uo-old-player, changed it.
 
 //! Writing a `Value` as compact JSON text.
 //!
@@ -23,7 +23,8 @@ pub fn encode(value: &Value) -> String {
 /// Writes `value` with line breaks and `indent` spaces, as
 /// `JSON.stringify(value, null, indent)` does: empty arrays and objects
 /// stay on one line, a non-empty container puts each member on its own
-/// line, and a scalar keeps the text `encode` writes.
+/// line, and a scalar keeps the text `encode` writes. Two things differ:
+/// an `indent` of 0 still breaks the lines, and one above 10 is kept.
 pub fn encode_pretty(value: &Value, indent: usize) -> String {
     let mut out = String::new();
     write_pretty(value, &mut out, 0, indent);
