@@ -2,7 +2,7 @@
 //
 // From Open Rattle (https://github.com/openrattleorg/rattle), stack/ui-primitives/src/tests/calendar.rs, commit
 // a0582d826dd6f805ca2345c12ac156852eceab3c, under Apache-2.0.
-// Modified by the Guizo project: this note was added, and nothing else changed.
+// Modified by the Guizo project: this note was added, and pull request 337, by qsaiwolf, changed it.
 
 use super::{attr, nodes, with_role};
 use crate::calendar::{Calendar, Words};

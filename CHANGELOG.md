@@ -19,6 +19,7 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 
 ### Fixed
 
+- The calendar of `ui-primitives` stays in December of the last year that a date can have, and in January of the first. The count of months overflowed there. By qsaiwolf, in [pull request 337](https://github.com/cfigueiroa/guizo/pull/337).
 - `antt-core` refuses a size with a plus in front, as `antt check` does. By snowmanjy, in [pull request 334](https://github.com/cfigueiroa/guizo/pull/334).
 - The library `http` matches the names of charsets in an `Accept` header without regard to case, as RFC 9110 says. By saromanov, in [pull request 335](https://github.com/cfigueiroa/guizo/pull/335).
 - Without a network, `x86-run` takes an address of length zero as no address, as Linux does, and no longer refuses to send. By arry043, in [pull request 333](https://github.com/cfigueiroa/guizo/pull/333).
