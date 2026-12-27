@@ -33,6 +33,7 @@
 #              In the base's own list of known faults: FILE, line 12
 #              Upstream issue 12, or Upstream pull request 12
 #              Issue 12 of this repository
+#              The commit that corrected it in NAME (OWNER/REPOSITORY COMMIT)
 # author     who wrote the correction
 # from       the commits that it was taken from, and `patch_ids` those of `git patch-id --stable`; both
 #            are empty when it was written here
