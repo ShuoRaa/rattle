@@ -253,6 +253,21 @@ pub fn resolve(cx: &mut Cx, c: Name, ls: Ls) -> Use {
     Use { item: item(c, q), zeros: p, uniform: p != q, alevels: text.join(", ") }
 }
 
+/// The copies of c that serve it where some of its sort parameters are zero, for each choice of these; none where the generic item serves.
+pub fn at_prop(c: Name) -> Vec<ItemId> {
+    let s = sort_params(c);
+    if s.count_ones() > 10 { eprintln!("{} has more than 10 levels that may be zero, too many to check each choice", show(c)); std::process::exit(2) }
+    let (mut p, mut items, mut cx) = (s, vec![], Cx::default());
+    while p != 0 {
+        let q = item_zeros(&mut cx, c, p).0;
+        if q != 0 { items.push(item(c, q)) }
+        p = (p - 1) & s;
+    }
+    items.sort_unstable();
+    items.dedup();
+    items
+}
+
 // Uniformity: whether an item with a successor serves a use that has a zero there.
 
 /// Runs f on the thread's second Cx. Results that all threads share are computed there, so that the state of the first
