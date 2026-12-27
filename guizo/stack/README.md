@@ -63,7 +63,7 @@ The crates that waited for `std::process::Command`, or for the type of a functio
 | `server` | 16 of its tests fail, and 137 pass. In those whose output says why, a function panics and nothing can catch it, or the test starts itself again as in `jobs`. |
 | `log`, `metrics`, `middleware` | 2, 2 and 1 of their tests fail, because nothing can catch a panic. They use `server` too. |
 | `files` | All of its 50 tests pass, and it uses `server`. |
-| `gpu` | [No `extern "system"`](missing/extern_system.rs). |
+| `gpu` | [No `extern "system"`](missing/extern_system.rs) in v0.1.0-alpha.6. The sources of the compiler have it since, by zimkk, and the next one to download will. |
 | `foreign` | It is empty on Linux. |
 | `cbindgen`, `deploy`, `gpu-core` | They pass. They are for exporting to C, for cloud hosts and for `gpu`, and nothing here needs them yet. |
 
@@ -71,7 +71,7 @@ The crates that waited for `std::process::Command`, or for the type of a functio
 
 ## What the compiler lacks
 
-Each program in [`missing/`](missing) is the smallest one that shows something that `rustc` takes and Guizo doesn't. A test asks for the same answer each time, so the day that the compiler learns one, the test says so.
+Each program in [`missing/`](missing) is the smallest one that shows something that `rustc` takes and Guizo doesn't. A test asks for the same answer each time, so the day that the compiler to download learns one, the test says so.
 
 | Program | What Guizo says | What Open Rattle did |
 |---|---|---|
@@ -87,4 +87,4 @@ Each program in [`missing/`](missing) is the smallest one that shows something t
 | Licence | Apache-2.0, with the origin's [LICENSE](LICENSE). Copyright 2026 Open Rattle contributors. |
 | What was changed | Each source starts with a note of where it came from. In one file, `toml/src/tests.rs`, a comment stands after three example addresses, because a check of this project asks for it. |
 
-[`take.py`](take.py) writes the files from a checkout of the origin, with their notes. With `--check` it compares every file, and the workflow [`stack`](../../.github/workflows/stack.yml) does that on each run. To take a newer commit, change `COMMIT` there, run it, and run the tests.
+[`take.py`](take.py) writes the files from a checkout of the origin, with their notes. With `--check` it compares every file, and the workflow [`stack`](../../.github/workflows/stack.yml) does that on each run. A pull request may change a library here before the origin does, or in another way. [`ahead.txt`](ahead.txt) names those files with the pull request, `take.py --ahead` writes that, and such a file is not compared. To take a newer commit, change `COMMIT` there, run it, and run the tests.
