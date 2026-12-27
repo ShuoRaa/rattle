@@ -27,7 +27,9 @@
 schema = 1
 taken_in = [
   "guizo/registry/corrections.toml",
+  "guizo/registry/corrections/*.toml",
   "guizo/registry/policy.toml",
+  "guizo/registry/policy/*.toml",
   "guizo/registry/ports.toml",
 ]
 quiet = ["*.md", ".github/", "docs/", "rattle/docs/", "antt/docs/", "FORK-CHANGES.yaml", "CICD.yaml", "CONTRIBUTING.yaml", "FUNCTIONALITY-CHECKLIST.yaml"]
