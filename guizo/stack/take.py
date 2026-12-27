@@ -8,7 +8,11 @@ stays as it is. Nothing else is changed here, so `--check` can take the note awa
 with the origin, byte for byte. A change to a file is in EDITS, which this script makes, and the note of the
 file says it.
 
+A pull request may go ahead of the origin. ahead.txt names the files that one changed or brought, and `--ahead` writes
+such lines, and what the notes of the files say of it. Those files are left out of what is written and compared.
+
 Usage: python3 guizo/stack/take.py CHECKOUT_OF_OPEN_RATTLE [--commit COMMIT] [--check]
+       python3 guizo/stack/take.py --ahead NUMBER LOGIN FILE...
 """
 
 from __future__ import annotations
@@ -50,12 +54,43 @@ NOTE = """\
 
 """
 ONLY_THE_NOTE = "this note was added, and nothing else changed"
+MODIFIED = "Modified by the Guizo project: "
+AHEAD = "ahead.txt"
 
 
 def crates() -> list[str]:
     """The folders that crates.txt names."""
     lines = (HERE / "crates.txt").read_text(encoding="utf-8").splitlines()
     return [line.split(":")[0] for line in lines if line and not line.startswith("#")]
+
+
+def ahead(here: Path = HERE) -> dict[str, str]:
+    """The files that are ahead of the origin, each with its pull requests."""
+    lines = (here / AHEAD).read_text(encoding="utf-8").splitlines()
+    return dict(line.split(": ", 1) for line in lines if line and not line.startswith("#"))
+
+
+def go_ahead(here: Path, number: int, login: str, names: list[str]) -> None:
+    """Writes in ahead.txt, and in the note of each source, that this pull request changed the files or brought them."""
+    said, listed = f"pull request {number}, by {login}", ahead(here)
+    for name in names:
+        if said in listed.get(name, "").split("; "):
+            continue
+        listed[name] = "; ".join([it for it in [listed.get(name)] if it] + [said])
+        if not name.endswith(SOURCES):
+            continue
+        path = here / name
+        text = path.read_bytes().decode("utf-8")
+        line = next((it for it in text.split("\n\n")[0].split("\n") if MODIFIED in it), None)
+        if line is None:
+            text = f"// SPDX-License-Identifier: Apache-2.0\n//\n// Brought to the Guizo project by {said}.\n\n{text}"
+        else:
+            before = line.removesuffix(".").replace(ONLY_THE_NOTE, "this note was added")
+            text = text.replace(line, f"{before}, and {said}, changed it.", 1)
+        path.write_bytes(text.encode("utf-8"))
+    comments = [line for line in (here / AHEAD).read_text(encoding="utf-8").splitlines() if line.startswith("#")]
+    lines = [*comments, *(f"{name}: {listed[name]}" for name in sorted(listed))]
+    (here / AHEAD).write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
 
 
 def folders_of(name: str) -> list[str]:
@@ -85,30 +120,45 @@ def ours(name: str, data: bytes, commit: str) -> bytes:
     return note.encode("utf-8") + data
 
 
-def differences(files: dict[str, bytes], names: list[str]) -> list[str]:
-    """Where the folder and what this script would write do not agree."""
-    here = {path.relative_to(HERE).as_posix() for name in names for folder in folders_of(name)
-            for path in (HERE / name / folder).rglob("*") if path.is_file()}
-    found = [f"{name} is not in the origin" for name in sorted(here - set(files))]
-    found += [f"{name} is not here" for name in sorted(set(files) - here)]
-    return found + [f"{name} is not what the origin has" for name in sorted(here & set(files))
-                    if (HERE / name).read_bytes() != files[name]]
+def differences(files: dict[str, bytes], names: list[str], root: Path = HERE) -> list[str]:
+    """Where the folder and what this script would write do not agree. A file that is ahead has to be here, and to
+    differ: one that the origin has caught up with leaves the list."""
+    here = {path.relative_to(root).as_posix() for name in names for folder in folders_of(name)
+            for path in (root / name / folder).rglob("*") if path.is_file()}
+    front = ahead(root)
+    found = [f"{name} is not in the origin" for name in sorted(here - set(files) - set(front))]
+    found += [f"{name} is not here" for name in sorted((set(files) | set(front)) - here)]
+    found += [f"{name} is not what the origin has" for name in sorted((here & set(files)) - set(front))
+              if (root / name).read_bytes() != files[name]]
+    return found + [f"{name} is what the origin has, so {AHEAD} may not name it"
+                    for name in sorted(here & set(files) & set(front)) if (root / name).read_bytes() == files[name]]
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("checkout", type=Path)
+    parser.add_argument("checkout", type=Path, nargs="?")
     parser.add_argument("--commit", default=COMMIT, help="a full commit id")
     parser.add_argument("--check", action="store_true", help="write nothing, and compare")
+    parser.add_argument("--ahead", nargs="+", metavar="WORD", help="a number, a login and files: note a pull request in them")
     args = parser.parse_args()
+    if args.ahead:
+        number, login, *changed = args.ahead
+        go_ahead(HERE, int(number), login, changed)
+        return 0
+    if args.checkout is None:
+        parser.error("the checkout of Open Rattle is missing")
     names = crates()
     files = {name: ours(name, data, args.commit) for name, data in origin(args.checkout, args.commit, names).items()}
     if args.check:
         found = differences(files, names)
         print("\n".join(found) or f"{len(files)} files of {len(names)} libraries are those of the origin, but for the "
-              f"notes and the edits of {len(EDITS)} file(s)")
+              f"notes, the edits of {len(EDITS)} file(s) and the {len(ahead())} that are ahead")
         return 1 if found else 0
+    front = ahead()
     for name, data in files.items():
+        if name in front:
+            print(f"{name} is ahead, by {front[name]}: compare it by hand")
+            continue
         path = HERE / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)

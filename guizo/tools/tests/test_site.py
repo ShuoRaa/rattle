@@ -243,6 +243,14 @@ class Pages(unittest.TestCase):
                 with self.subTest(file=path.name):
                     self.assertNotIn("{{", path.read_text(encoding="utf-8"))
 
+    def test_the_first_link_of_the_page_for_a_missing_address_leads_to_its_message(self) -> None:
+        text = (self.output / "404.html").read_text(encoding="utf-8")
+        self.assertIn('<a class="skip" href="#content">', text)
+        content = re.search(r'<main [^>]*id="content"[^>]*>(.*?)</main>', text, re.S)
+        self.assertIsNotNone(content)
+        self.assertIn("<h1>Nothing at this address</h1>", content[1])
+        self.assertIn("The page may have moved.", content[1])
+
     def test_the_rattle_has_a_segment_for_every_five_faults(self) -> None:
         listed = [it["id"] for it in build.faults()]
         for name, prefix in {"index.html": "faults/#", "faults/index.html": "#", "404.html": HERE + "faults/#"}.items():

@@ -11,12 +11,14 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 
 ### Changed
 
+- The `Bag` example in the README of AnTT, and its two pictures, write the list the way `antt fmt` does. By YourWisemaker, in [pull request 291](https://github.com/cfigueiroa/guizo/pull/291).
 - The README of the language says how much memory a build of the compiler from nothing takes, as it was measured, and that a machine with 16 GiB is enough if fewer jobs run at once. By Fernand0Devel0per, who allowed it in [issue 261](https://github.com/cfigueiroa/guizo/issues/261).
 - Two test crates of the refinement carry the copyright and license header that the other sources have. By salch-cred, in [pull request 265](https://github.com/cfigueiroa/guizo/pull/265).
 - The sample of the AnTT primer names no import that it does not use, so a check of it prints no warning. By BeastAyyG, in [pull request 250](https://github.com/cfigueiroa/guizo/pull/250).
 
 ### Fixed
 
+- The grammar of four READMEs is right. By qiqing-77, in [pull request 319](https://github.com/cfigueiroa/guizo/pull/319).
 - The summary of AnTT's cross benchmarks says "no baseline" when the baseline is missing or has no successful run. It gave the raw time as if a baseline had been taken off. By ranjith053, in [pull request 289](https://github.com/cfigueiroa/guizo/pull/289).
 - The project of the proofs of floating point, `rattle/logic/floats`, names the extensions that its modules need, so AnTT can check the whole folder. By 404khai, in [pull request 269](https://github.com/cfigueiroa/guizo/pull/269).
 - `recheck.sh`, which checks a proof again without the compiler, shows only plain text, so a proof cannot write codes to the terminal. And it no longer takes two lists that could not be made for equal ones. Rishi Jindal wrote it, in rattlelang/rattle.
