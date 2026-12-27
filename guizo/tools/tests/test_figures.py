@@ -70,6 +70,10 @@ class FiguresTest(unittest.TestCase):
             with self.subTest(figure):
                 self.assertEqual(figures.value(self.root, figure), number)
 
+    def test_a_list_is_counted_with_the_files_of_its_folder(self) -> None:
+        self.write("list/368.toml", '[[change]]\nkind = "added"\n')
+        self.assertEqual(figures.value(self.root, COUNTED), 4)
+
     def test_the_numbers_of_several_places_are_added(self) -> None:
         places = [{"file": "list.toml", "at": "change"}, {"file": "list.toml", "at": "change", "where": {"kind": "added"}}]
         self.assertEqual(figures.value(self.root, {"name": "all", "places": places}), 4)

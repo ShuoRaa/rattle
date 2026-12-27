@@ -204,10 +204,17 @@ def cmd_leak_scan(args: argparse.Namespace) -> int:
     if args.commits:
         return _leak_scan_of_commits(args, document)
     domains = document.get("allowed_email_domains", [])
+    owned = tuple(document.get("owned", []))
     findings: list[str] = []
     names = _owned_files(args)
     for name in names:
-        findings += scan.scan_file(name, (args.root / name).read_bytes(), domains)
+        data = (args.root / name).read_bytes()
+        found = scan.scan_file(name, data, domains)
+        if found and b"\0" not in data and not provenance.is_owned(name, owned):
+            # A file of the base that the fork changed: what the base already said is not the fork's to take out.
+            base = _git_blob(args.root, document.get("base_commit", ""), name)
+            found = scan.scan_file(name, scan.without_lines_of(data, base), domains)
+        findings += found
     code = _fail("leak scan", findings)
     if code == 0:
         print(f"  {len(names)} file(s) scanned")
