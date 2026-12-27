@@ -2,7 +2,7 @@
 
 # What works today
 
-This page has 139 things that you may look for in a language. 106 work, 14 work in part, and 19 are not there yet.
+This page has 140 things that you may look for in a language. 107 work, 14 work in part, and 19 are not there yet.
 
 | State | What it takes |
 |---|---|
@@ -12,7 +12,7 @@ This page has 139 things that you may look for in a language. 106 work, 14 work 
 
 A test shows what it tried, and no more. The rarer methods and the corners of a thing may still be missing, and what is not on this page is not promised. [Known limitations](KNOWN_LIMITATIONS.md) has the faults that are open, and [What is guaranteed](GUARANTEES.md) says what is proved and what is only tested.
 
-Most of this is not our work. Of the 106 that work, 83 came with Rattle, which Anthropic wrote, 11 were made here, and 12 came from other projects. The column **From** says it for each row.
+Most of this is not our work. Of the 107 that work, 83 came with Rattle, which Anthropic wrote, 11 were made here, and 13 came from other projects. The column **From** says it for each row.
 
 `registry-check` compares this list with the tree on every change. It fails when a file that a row names is gone or no longer has the text that shows the thing, when the test is not among those that passed in the last record, and when something that is said to be missing has come in. The tests ran here:
 
@@ -22,7 +22,7 @@ Most of this is not our work. Of the 106 that work, 83 came with Rattle, which A
 | [antt-suite](https://github.com/cfigueiroa/guizo/actions/runs/51919171606) | The tests of AnTT, the checker. [Record](../measurements/antt-suite-run-51919171606.json) |
 | [programs](https://github.com/cfigueiroa/guizo/actions/runs/51729082800) | The programs of `guizo/programs`, proved and compared with others. [Record](../measurements/programs-run-51729082800.json) |
 | [toolchain](https://github.com/cfigueiroa/guizo/actions/runs/51988350178) | The compiler, installed and used as its page says. [Record](../measurements/toolchain-run-51988350178.json) |
-| [stack](https://github.com/cfigueiroa/guizo/actions/runs/52138419014) | The libraries of `guizo/stack`, tested and not proved. [Record](../measurements/stack-run-52138419014.json) |
+| [stack](https://github.com/cfigueiroa/guizo/actions/runs/52146551638) | The libraries of `guizo/stack`, tested and not proved. [Record](../measurements/stack-run-52146551638.json) |
 | [async](https://github.com/cfigueiroa/guizo/actions/runs/51833456690) | The runtime of `guizo/stack/runtime`. [Record](../measurements/async-run-51833456690.json) |
 | [cargo](https://github.com/cfigueiroa/guizo/actions/runs/51834811494) | The command of `guizo/cargo`. [Record](../measurements/cargo-run-51834811494.json) |
 
@@ -207,6 +207,7 @@ Most of this is not our work. Of the 106 that work, 83 came with Rattle, which A
 | TOML, read | works | [`toml::tests::the_specification_example_reads`](../../guizo/stack/toml/src/lib.rs) | [open-rattle](https://github.com/openrattleorg/rattle) | Tested, not proved. |
 | Dates, durations and time zones | works | [`datetime::tests::a_zone_file_and_its_rule_give_the_offset_at_each_instant`](../../guizo/stack/datetime/src/lib.rs) | [open-rattle](https://github.com/openrattleorg/rattle) | Tested, not proved. |
 | gzip, zlib and DEFLATE, both ways | works | [`compress::tests::every_input_comes_back_from_inflate`](../../guizo/stack/compress/src/lib.rs) | [open-rattle](https://github.com/openrattleorg/rattle) | Tested, not proved. |
+| Pictures in PNG, read, written and made smaller | works | [`image::png::tests::every_colour_type_depth_and_interlacing_reads_as_other_decoders_read_it`](../../guizo/stack/image/src/lib.rs) | [open-rattle](https://github.com/openrattleorg/rattle) | JPEG is not read. Tested, not proved. |
 | JSON Pointer and JSON Patch | works | [`json::patch::tests::a1_adding_an_object_member`](../../guizo/stack/json/src/lib.rs) | [open-rattle](https://github.com/openrattleorg/rattle) | Tested, not proved. |
 | A small SQL database in one file | works | [`db::stress_tests::index_is_rebuilt_after_commit_and_reopen`](../../guizo/stack/db/src/lib.rs) | [open-rattle](https://github.com/openrattleorg/rattle) | Tested, not proved. |
 | Typed queries, with a table as a struct | partly | [`orm::tests::suite::the_embedded_database_passes_the_suite`](../../guizo/stack/orm/src/lib.rs) | [open-rattle](https://github.com/openrattleorg/rattle) | It works with the database in one file, and not with PostgreSQL. Tested, not proved. |

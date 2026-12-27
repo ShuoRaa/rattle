@@ -1372,6 +1372,17 @@ note = "Tested, not proved."
 
 [[feature]]
 area = "programs"
+name = "Pictures in PNG, read, written and made smaller"
+state = "works"
+origin = "image"
+run = "stack"
+test = "image::png::tests::every_colour_type_depth_and_interlacing_reads_as_other_decoders_read_it"
+file = "guizo/stack/image/src/lib.rs"
+shows = "PNG read and written, and pictures made smaller"
+note = "JPEG is not read. Tested, not proved."
+
+[[feature]]
+area = "programs"
 name = "JSON Pointer and JSON Patch"
 state = "works"
 origin = "json"
