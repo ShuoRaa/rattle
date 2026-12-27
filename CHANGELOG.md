@@ -17,6 +17,7 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 
 ### Fixed
 
+- Where a record and a module that is given arguments have one name, AnTT took one or the other by the order of the lines (fault E190 of the record of soundness). manelsen wrote the correction, in the repository of Open Rattle.
 - The grammar of four READMEs is right. By qiqing-77, in [pull request 319](https://github.com/cfigueiroa/guizo/pull/319).
 - The summary of AnTT's cross benchmarks says "no baseline" when the baseline is missing or has no successful run. It gave the raw time as if a baseline had been taken off. By ranjith053, in [pull request 289](https://github.com/cfigueiroa/guizo/pull/289).
 - The project of the proofs of floating point, `rattle/logic/floats`, names the extensions that its modules need, so AnTT can check the whole folder. By 404khai, in [pull request 269](https://github.com/cfigueiroa/guizo/pull/269).
