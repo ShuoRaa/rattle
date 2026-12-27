@@ -30,9 +30,11 @@ HERE = Path(__file__).resolve().parent
 SOURCES = (".rs", ".rt")
 COMMIT = "a0582d826dd6f805ca2345c12ac156852eceab3c"
 # The libraries that the origin wrote later than that, each with the commit that it was taken from.
-LATER = {"orm": "36cabc6416eb132fd070071e7f00646da05bde2b"}
-# Files that stay in the origin: they are for PostgreSQL, whose client signs in with cryptography and is not here.
-LEFT_OUT = frozenset({"orm/src/backend/postgres.rs", "orm/src/tests/server.rs"})
+LATER = {"image": "f144776868b4908d77edc4db565615448bd2c98c", "orm": "36cabc6416eb132fd070071e7f00646da05bde2b"}
+# Files that stay in the origin. Two are for PostgreSQL, whose client signs in with cryptography and is not here. The
+# others are for JPEG: they follow the code of libjpeg and name no licence of it, so a person has to look first.
+LEFT_OUT = frozenset({"orm/src/backend/postgres.rs", "orm/src/tests/server.rs", "image/src/jpeg.rs",
+                      *(f"image/src/jpeg/{it}.rs" for it in ("color", "dct", "decode", "encode", "entropy", "meta", "tests"))})
 # Before a test that needs a panic to be caught, or the words that the test program of `rustc` knows.
 ONLY_RUSTC = '#[cfg(panic = "unwind")]\n'
 # What the tests of `files` ask of a server: one request on each connection, and its answer.
@@ -98,6 +100,36 @@ EDITS: dict[str, tuple[str, list[tuple[str | tuple[str, str], str]]]] = {
             ("std::thread::spawn(move || server::serve(listener, router));",
              "std::thread::spawn(move || listener.incoming().try_for_each(|stream| answer(stream?, &router)));"),
             ("/// One request, one answer: the head, and the body bytes after it.\n", ANSWER),
+        ],
+    ),
+    "image/src/lib.rs": (
+        "this note was added, and JPEG left out, so a file of that format is `Unsupported`",
+        [
+            ("//! `image`: PNG and JPEG read and written, and pictures made smaller, in\n", "//! `image`: PNG read and written, and pictures made smaller, in\n"),
+            ("//! PNG (`png`) and JPEG (`jpeg`), resampling (`resize`), and turning colours\n", "//! PNG (`png`), resampling (`resize`), and turning colours\n"),
+            ("other formats (AVIF, WebP, GIF)", "other formats (JPEG, AVIF, WebP, GIF)"),
+            ("//! The properties it keeps, tested in `tests.rs`, `png/tests.rs`,\n//! `jpeg/tests.rs` and `icc/tests.rs`:\n"
+             "//! - a picture reads as other decoders read it, exactly: a JPEG as\n//!   libjpeg-turbo, a PNG as Pillow and ImageMagick, checked against fixed\n"
+             "//!   files written by other encoders and, in `test.py`, against Pillow on\n//!   random files;\n"
+             "//! - what `png::encode` writes reads back as the same pixels, and what\n//!   `jpeg::encode` writes reads back close to them;\n",
+             "//! The properties it keeps, tested in `tests.rs`, `png/tests.rs`\n//! and `icc/tests.rs`:\n"
+             "//! - a picture reads as Pillow and ImageMagick read it, exactly, checked\n//!   against fixed files written by other encoders;\n"
+             "//! - what `png::encode` writes reads back as the same pixels;\n"),
+            ("one that uses a part of the format that is not read here (a CMYK JPEG,\n//!   a PNG with a gamma other than sRGB's) is `Unsupported`",
+             "one that uses a part of the format that is not read here (a PNG with\n//!   a gamma other than sRGB's), or is a JPEG, is `Unsupported`"),
+            ("pub mod jpeg;\n", ""),
+            ("/// The formats read and written here.\n", "/// The formats that are known by their first bytes. Only PNG is read and written here.\n"),
+            ("/// The picture in `bytes`, PNG or JPEG by its first bytes.\n", "/// The picture in `bytes`, if they are a PNG by the first of them.\n"),
+            ("jpeg::decode(bytes).map(|image| (Format::Jpeg, image))", "Err(Error::Unsupported(\"a JPEG\"))"),
+        ],
+    ),
+    "image/src/tests.rs": (
+        "this note was added, and the test of what a file is by its first bytes asks that a JPEG is refused",
+        [
+            ("use crate::{Error, Format, Image, MAX_PIXELS, decode, jpeg, png, resize};\n", "use crate::{Error, Format, Image, MAX_PIXELS, decode, png, resize};\n"),
+            ("    let as_jpeg = jpeg::encode(&image, 90).unwrap();\n", "    let as_jpeg = [0xFF, 0xD8, 0xFF, 0xE0];\n"),
+            ("    assert!(matches!(decode(&as_jpeg), Ok((Format::Jpeg, read)) if read.width() == 3 && read.height() == 2));\n",
+             "    assert!(matches!(decode(&as_jpeg), Err(Error::Unsupported(_))));\n"),
         ],
     ),
     "orm/src/lib.rs": (
