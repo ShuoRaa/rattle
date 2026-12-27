@@ -17,17 +17,17 @@ Each crate was built from one source with two compilers, the published one of th
 | [`toml`](toml/src/lib.rs) | A reader of TOML 1.0, for settings | 30 | 30 | PrivacyOnion |
 | [`datetime`](datetime/src/lib.rs) | Dates, times, time zones and durations, and the date formats of the web | 28 | 28 | PrivacyOnion, THEMAN, AlxcBTW, ABOY-lm, noler-projects |
 | [`compress`](compress/src/lib.rs) | DEFLATE, gzip and zlib, both ways, with a limit on the output | 57 | 57 | Farouk Umar, PrivacyOnion, noler-projects, David Niessen, AlxcBTW |
-| [`http`](http/src/lib.rs) | HTTP/1.1: reads requests, writes responses, and finds the function for a path. It opens no socket | 65 | 65 | AlxcBTW, noler-projects, Alec Fritsch, PrivacyOnion, David Niessen, ZeroTrustZein, ajvikram |
+| [`http`](http/src/lib.rs) | HTTP/1.1: reads requests, writes responses, and finds the function for a path. It opens no socket | 66 | 66 | AlxcBTW, noler-projects, Alec Fritsch, PrivacyOnion, David Niessen, ZeroTrustZein, ajvikram |
 | [`http2`](http2/src/lib.rs) | HTTP/2: header compression, frames, streams, and the server's side of a connection. It opens no socket | 36 | 36 | noler-projects, virp-mta, AlxcBTW |
 | [`files`](files/src/lib.rs) | Serves a folder: the kind of each file, `ETag`, requests that ask for a file only if it changed, and parts of a file. A path or a link never leads out of the folder. It opens no socket | 50 | 50 | noler-projects, AlxcBTW, ABOY-lm, Alec Fritsch, PrivacyOnion, David Niessen |
 | [`ws`](ws/src/lib.rs) | WebSocket (RFC 6455): the opening, frames, messages and compression, for both sides of a connection. It opens no socket | 156 | 156 | PrivacyOnion, Farouk Umar, AlxcBTW, noler-projects, Alec Fritsch |
 | [`db`](db/src/lib.rs) | A small SQL database in one file | 82 | 82 | ABOY-lm, tony-aikit, PrivacyOnion, noler-projects |
 | [`no-panic`](no-panic/src/lib.rs) | Finds the places in a source file that can panic | 15 | 15 | AlxcBTW |
 | [`ui`](ui/src/lib.rs) | Web pages as a tree of elements: HTML, the difference between two trees, styles | 85 | 96 | noler-projects, PrivacyOnion, THEMAN, AlxcBTW, David Niessen, virp-mta, ABOY-lm, Novatory, ethaenall |
-| [`ui-primitives`](ui-primitives/src/lib.rs) | The parts of a page, such as menus, dialogs and tables, with the keyboard and for screen readers | 140 | 140 | noler-projects, THEMAN, ABOY-lm, Fabian, David Niessen |
+| [`ui-primitives`](ui-primitives/src/lib.rs) | The parts of a page, such as menus, dialogs and tables, with the keyboard and for screen readers | 141 | 141 | noler-projects, THEMAN, ABOY-lm, Fabian, David Niessen |
 | [`ui-charts`](ui-charts/src/lib.rs) | Line, bar and pie charts as SVG, with a table for screen readers | 14 | 14 | noler-projects |
 
-These are the results of [run 51841229286](https://github.com/cfigueiroa/guizo/actions/runs/51841229286) on 2026-12-25, with Guizo v0.1.0-alpha.4 and `rustc` 1.99.0-nightly of 2026-08-14 (MEASURED). No test failed with either. The names are those of the commits that touched the `src` folder of each library, as the history of the origin has them, without its bots.
+These are the results of [run 52115448923](https://github.com/cfigueiroa/guizo/actions/runs/52115448923) on 2026-12-27, with Guizo v0.1.0-alpha.6 and `rustc` 1.99.0-nightly of 2026-08-14 (MEASURED). No test failed with either. The names are those of the commits that touched the `src` folder of each library, as the history of the origin has them, without its bots.
 
 The 11 tests of `ui` that only `rustc` runs carry a condition of the origin, `#[cfg(panic = "unwind")]`, which leaves them out of a build with Rattle. Seven start another program, which the library of Guizo could not do before `v0.1.0-alpha.6`. Three make a link to a folder, and one tests a helper of the others. No other test ends in another way, or exists in one build only.
 

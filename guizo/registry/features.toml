@@ -876,6 +876,17 @@ note = "The server's side of a connection, from bytes to bytes. It opens no sock
 
 [[feature]]
 area = "network"
+name = "Serving a folder of files"
+state = "partly"
+origin = "files"
+run = "stack"
+test = "files::tests::files_are_served_over_a_real_socket_with_etag_range_and_conditions"
+file = "guizo/stack/files/src/lib.rs"
+shows = "serve a folder of static files, with `ETag`, conditional"
+note = "It answers a request that was read, with parts of a file and with an answer that says that nothing changed. It opens no socket. Tested, not proved."
+
+[[feature]]
+area = "network"
 name = "WebSocket"
 state = "partly"
 origin = "ws"
