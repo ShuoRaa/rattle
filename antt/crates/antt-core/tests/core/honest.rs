@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: pull request 334, by snowmanjy.
 
 //! Texts and files that a check could have left.
 
