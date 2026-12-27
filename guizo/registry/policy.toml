@@ -1931,6 +1931,7 @@ reason = "Pull request 319 of this repository, by qiqing-77, who first proposed 
 paths = [
   "antt/crates/antt-elab/src/project/file.rs",
   "antt/crates/antt/tests/cli_project_of_the_working_directory.rs",
+  "antt/crates/antt/tests/common/mod.rs",
 ]
 kind = "modified"
 reason = "Correction E288 of guizo/registry/corrections.toml: a module that lies below another project file is refused, so a check of the folder and a command on the file read one text alike."
