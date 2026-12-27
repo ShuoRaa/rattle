@@ -1,4 +1,5 @@
 -- Modified by Anthropic, 2026-12-14
+-- Modified by the Guizo project: correction hint-before-literal of guizo/registry/corrections.toml.
 
 -- The grammar of expressions, statements, blocks and clauses.
 from Prim.Native.Nat use ℕ, ◌+◌

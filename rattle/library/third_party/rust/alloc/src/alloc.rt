@@ -1,4 +1,5 @@
 // Modified by Anthropic, 2026-12-14
+// Modified by the Guizo project: correction shrunk-to-nothing of guizo/registry/corrections.toml.
 
 //! The program's allocator. Where it has no room, `Global` gives `Err`, and every other caller aborts.
 

@@ -1,5 +1,6 @@
 -- Copyright 2026 Anthropic PBC
 -- SPDX-License-Identifier: Apache-2.0
+-- Modified by the Guizo project: correction shrunk-to-nothing of guizo/registry/corrections.toml.
 
 -- The methods of `Global`, and the two functions that do the same with plain bytes.
 from RattleGenerated.Prelude use ThisTarget
