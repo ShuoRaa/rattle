@@ -56,6 +56,10 @@ class ProvenanceTest(unittest.TestCase):
         problems = check(policy(("src/a.rs", "modified")), {"src/a.rs": "modified"}, head)
         self.assertTrue(any("lost the notice line" in problem for problem in problems), problems)
 
+    def test_the_sign_of_copyright_is_not_the_argument_of_a_call(self):
+        lost = provenance.lost_notice_lines("(C) 2026 Somebody\n#[repr(C)]\nlet a = f(c);\n", "fn a() {}\n")
+        self.assertEqual(lost, ["(C) 2026 Somebody"])
+
     def test_a_modified_file_without_the_marker_is_refused(self):
         head = {"src/a.rs": UPSTREAM["src/a.rs"] + "fn b() {}\n"}
         problems = check(policy(("src/a.rs", "modified")), {"src/a.rs": "modified"}, head)
