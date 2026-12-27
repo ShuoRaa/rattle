@@ -273,6 +273,16 @@ class Pages(unittest.TestCase):
         entries = [(attrs["id"], attrs["data-segment"]) for tag, attrs in self.pages["faults/index.html"].elements if tag == "article"]
         self.assertEqual(entries, [(it, listed[at // 5 * 5]) for at, it in enumerate(listed)])
 
+    def test_the_pictures_of_the_page_of_the_repository_are_on_the_site(self) -> None:
+        """They count the corrections, and are drawn again with each build."""
+        self.assertEqual({it.name: it.read_text(encoding="utf-8") for it in (self.output / "readme").iterdir()}, build.banner.pictures())
+
+    def test_the_page_of_the_evidence_says_how_large_each_trusted_part_is(self) -> None:
+        text = (self.output / "evidence/index.html").read_text(encoding="utf-8")
+        rows = re.findall(r'<tr><th scope="row">(.+?)</th><td>(Yes|No)</td><td>([\d,]+)</td><td>([\d,]+)</td></tr>', text)
+        parts, together = build.trusted_base.parts(ROOT)
+        self.assertEqual([(trusted == "Yes", files, lines) for _, trusted, files, lines in rows], [(it.trusted, f"{it.files:,}", f"{it.lines:,}") for it in [*parts, together]])
+
     def test_the_page_of_the_faults_lists_every_one(self) -> None:
         text = (self.output / "faults/index.html").read_text(encoding="utf-8")
         found = re.findall(r'<details class="names">\n<summary>(.*?)</summary>(.*?)</details>', text, re.S)
@@ -406,13 +416,15 @@ class Build(unittest.TestCase):
 @contextmanager
 def alone():
     """A stand-in for what the site reads outside guizo/: the history, the ways that upstream's record leaves open, the
-    changelog and SECURITY.md. The tests that the mutation gate runs need it, because the gate copies guizo/ alone."""
+    sizes of the trusted parts, the changelog and SECURITY.md. The tests that the mutation gate runs need it, because the
+    gate copies guizo/ alone."""
     def days(root: Path) -> dict[str, str]:
         return {it["id"]: "2026-12-23" for it in build.load(root / corrections.REGISTRY)["correction"]}
 
     history = mock.patch.multiple(corrections, days=days, within=lambda root, commit: ["one"], open_ways=lambda root: ["R1"])
     contact = mock.patch.object(build, "security_contact", lambda day_built: "")
-    with history, contact, mock.patch.multiple(changes, page=lambda: "", contents=lambda: ""):
+    sizes = mock.patch.object(build, "base_rows", lambda: "")
+    with history, contact, sizes, mock.patch.multiple(changes, page=lambda: "", contents=lambda: ""):
         yield
 
 

@@ -1,7 +1,7 @@
 # Copyright 2026 Caio Figueirôa
 # SPDX-License-Identifier: Apache-2.0
 
-"""Tests of guizo/site/written.py, which writes the page of the repository, its pictures and the table of STATUS.md.
+"""Tests of guizo/site/written.py, which writes the page of the repository and its pictures.
 
 The links from that page to those of the site are tested in test_site.py, where the site is built.
 """
@@ -21,8 +21,6 @@ sys.path.insert(0, str(ROOT / "guizo/site"))
 
 import build  # noqa: E402
 import written  # noqa: E402
-
-ENTRY = {"name": "A thing", "text": "It holds `a | b`.", "label": "MEASURED", "date": "2026-12-23", "runs": [7, 8], "records": ["x-run-7.json"]}
 
 
 class Repository(unittest.TestCase):
@@ -66,27 +64,9 @@ class Repository(unittest.TestCase):
         self.assertTrue(refused["goal"].startswith(goal.strip().removesuffix(" ...")), goal)
         self.assertTrue(goal.endswith("⟧ ..."), goal)
 
-    def test_the_table_has_a_row_for_each_entry(self) -> None:
-        table = self.files[written.STATUS].partition(written.BEGIN)[2].partition(written.END)[0]
-        rows = [re.split(r"(?<!\\)\|", it) for it in table.splitlines()]
-        self.assertEqual({len(it) for it in rows}, {6})
-        self.assertEqual([it[1].strip() for it in rows[2:]], [it["name"] for it in build.evidence()])
 
 
 class Pieces(unittest.TestCase):
-    def test_a_bar_in_a_text_ends_no_cell(self) -> None:
-        with mock.patch.object(build, "evidence", return_value=[ENTRY]):
-            row = written.table(ROOT).splitlines()[2]
-        self.assertEqual(row, "| A thing | It holds `a \\| b`. | MEASURED on 2026-12-23 | "
-                              f"[run 7]({build.FORGE}/actions/runs/7), [run 8]({build.FORGE}/actions/runs/8), [record](../measurements/x-run-7.json) |")
-
-    def test_the_table_stands_between_its_comments(self) -> None:
-        page = f"before\n{written.BEGIN}old\n{written.END}after\n"
-        self.assertEqual(written.with_table(page, "new\n"), f"before\n{written.BEGIN}new\n{written.END}after\n")
-        for broken in ("no place\n", f"{written.BEGIN}no end\n", f"{written.END}{written.BEGIN}"):
-            with self.subTest(broken), self.assertRaisesRegex(build.Unfit, "has no place for the table"):
-                written.with_table(broken, "new\n")
-
     def test_what_fell_behind_is_written_and_nothing_else(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
