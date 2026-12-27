@@ -2,7 +2,7 @@
 //
 // From Open Rattle (https://github.com/openrattleorg/rattle), stack/files/src/tests.rs, commit
 // a0582d826dd6f805ca2345c12ac156852eceab3c, under Apache-2.0.
-// Modified by the Guizo project: this note was added, and `answer` stands in for the crate `server`, which is not here.
+// Modified by the Guizo project: this note was added, and `answer` stands in for the crate `server`, which is not here, and pull request 370, by Sprayer115, changed it.
 
 //! Tests for each property named in the docs of the modules.
 
