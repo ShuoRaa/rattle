@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: the corrections of Onyx Box, from OnyxBoxApp/rattle.
 
 //! Universe levels. Lean's Sort u may be Prop, and the translation must know whether it is. So what is translated is an item: a constant,
 //! with each such parameter either zero or a successor. The generic item has no zeros, and an item with zeros is a copy.

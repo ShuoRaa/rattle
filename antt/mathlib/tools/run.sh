@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Copyright 2026 Anthropic PBC
 # SPDX-License-Identifier: Apache-2.0
+# Modified by the Guizo project: the corrections of Onyx Box, from OnyxBoxApp/rattle.
 
 # Translates compiled Lean to AnTT, checks the translation, and prints the verdict.
 #   run.sh grh     CHECKOUT WORK   the five theorems and grh/src; CHECKOUT is grh/ of grh-lean, after lake build

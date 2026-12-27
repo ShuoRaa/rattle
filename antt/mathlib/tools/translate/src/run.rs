@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: the corrections of Onyx Box, from OnyxBoxApp/rattle.
 
 //! The passes over all items. The first finds what signatures and bodies must unfold, and so which definitions are open everywhere.
 //! The second translates. The third drops what isn't used, names closed terms and writes the text. OUT gets one draft for each module (a JSON line for each declaration), asked.tsv, fail.tsv and changed.tsv.

@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: the corrections of Onyx Box, from OnyxBoxApp/rattle.
 // Parts follow Lean, Mathlib or other projects, whose authors NOTICE.md names.
 
 //! Lean's declarations, read from the dump that lean/Dump.lean writes. This is the first step: it also puts in the overrides of
