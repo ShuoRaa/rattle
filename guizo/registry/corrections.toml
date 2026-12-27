@@ -1419,7 +1419,7 @@ changed = "The two commits are one here. They ask the functions `look_at` and, i
 commit = "e3fe4e17aebe0d527865aad7c3d75c00adc9a615"
 asks = "cargo"
 tests = "-p antt --test cli_project_of_the_working_directory --test cli_source_alias"
-fails = ["a_folder_check_cannot_read_through_a_second_project_file", "a_link_to_the_projects_own_file_is_a_second_project_file", "a_link_to_a_source_root_must_not_hide_a_nearer_project"]
+fails = ["a_folder_check_cannot_read_through_a_second_project_file", "a_link_to_the_projects_own_file_is_a_second_project_file", "a_link_to_a_source_root_must_not_hide_a_nearer_project", "a_mounted_librarys_own_file_can_lie_below_its_source_root", "a_project_can_be_a_folder_of_links_to_anothers_file_and_sources"]
 
 [[correction]]
 id = "c-enums"
