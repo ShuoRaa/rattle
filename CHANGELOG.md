@@ -21,6 +21,7 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 
 ### Fixed
 
+- The library `files` ignores a byte range that runs backwards, however long its positions are. It answered one beyond 64 bits with a 416. By Sprayer115, in [pull request 370](https://github.com/cfigueiroa/guizo/pull/370).
 - Where a record and a module that is given arguments have one name, AnTT took one or the other by the order of the lines (fault E190 of the record of soundness). manelsen wrote the correction, in the repository of Open Rattle.
 - AnTT refuses a module that lies below a second project file. Such a file could mount another folder under a library's name, so a check of the folder and a command on the file read one text two ways (fault E288 of the record of soundness). By manelsen, in [pull request 332](https://github.com/cfigueiroa/guizo/pull/332).
 - The calendar of `ui-primitives` stays in December of the last year that a date can have, and in January of the first. The count of months overflowed there. By qsaiwolf, in [pull request 337](https://github.com/cfigueiroa/guizo/pull/337).
