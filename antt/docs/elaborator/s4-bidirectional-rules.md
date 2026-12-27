@@ -1,5 +1,7 @@
 *Part of the AnTT elaborator specification; [`README.md`](README.md) in this directory is the entry and indexes the chapters.*
 
+<!-- Modified by the Guizo project: correction unnamed-variable of guizo/registry/corrections.toml. -->
+
 ## 4. The bidirectional rules
 
 `e ⇐ A` checks, `e ⇒ A` synthesizes, `↝ t` is the kernel's term.

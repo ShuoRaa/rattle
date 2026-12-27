@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: correction unnamed-variable of guizo/registry/corrections.toml.
 
 //! The second reading of a body (s6 §6.8): in the context of the clause's statement (clauses.rs), or else where its leaf read it, and
 //! then it must meet the first. Calls, `where` functions and subjects are read here; tactics' terms, inner forms and constants are the

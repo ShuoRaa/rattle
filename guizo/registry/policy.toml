@@ -191,7 +191,7 @@ reason = "Correction E172 of guizo/registry/corrections.toml: whether two lines 
 [[divergence]]
 path = "antt/crates/antt-elab/src/scope/layers.rs"
 kind = "modified"
-reason = "Correction E172 of guizo/registry/corrections.toml: `Imports::clash` also finds an operator that is there already with another fixity."
+reason = "Correction E172 of guizo/registry/corrections.toml: `Imports::clash` also finds an operator that is there already with another fixity. Correction later-name of guizo/registry/corrections.toml: whether a block declares a name further down."
 
 [[divergence]]
 path = "antt/crates/antt-elab/tests/conflicting_import_fixities.rs"
@@ -1036,7 +1036,7 @@ paths = [
   "antt/crates/antt-values/src/globals/load.rs",
 ]
 kind = "modified"
-reason = "Correction 1462 of guizo/registry/corrections.toml: a number past 128 bits is refused."
+reason = "Correction 1462 of guizo/registry/corrections.toml: a number past 128 bits is refused. Correction 1456 of guizo/registry/corrections.toml: in the second file, a char literal that is not one char is refused."
 
 [[divergence]]
 paths = [
@@ -1686,7 +1686,7 @@ reason = "Correction E190 of guizo/registry/corrections.toml: its tests."
 [[divergence]]
 path = "antt/crates/antt-elab/src/tests/blocks_scope.rs"
 kind = "modified"
-reason = "Correction E307 of guizo/registry/corrections.toml: its tests."
+reason = "Correction E307 of guizo/registry/corrections.toml: its tests. Correction later-name of guizo/registry/corrections.toml: its tests."
 
 [[divergence]]
 path = "antt/docs/surface-syntax.md"

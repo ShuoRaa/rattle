@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: correction 1456 of guizo/registry/corrections.toml.
 
 //! The machine as the core meets it: items as bytes of the wire (docs/kernel/wire.md), values, blanks, limits.
 

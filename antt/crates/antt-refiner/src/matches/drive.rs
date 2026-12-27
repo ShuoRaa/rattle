@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: correction unnamed-variable of guizo/registry/corrections.toml.
 
 //! The drivers: functions by clauses, blocks, the local `elim`, and a clause's leaf (matches 9.7, 12, 16; s4 §4.10).
 

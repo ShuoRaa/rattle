@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: correction later-name of guizo/registry/corrections.toml.
 
 //! What a name with no dot refers to, and the refusal of one that is not in scope.
 
