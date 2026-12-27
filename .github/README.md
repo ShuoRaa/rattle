@@ -7,7 +7,7 @@
 </picture></a>
 </p>
 
-**Guizo is a language close to Rust in which a program carries its own proof, checked from the compiler's intermediate form down to a model of the machine code** ([what is trusted](../guizo/docs/TRUSTED_COMPUTING_BASE.md)). It is an independent fork of [Rattle](https://github.com/anthropics/rattle), which Anthropic published as a research preview and does not maintain. Guizo does: 75 faults corrected so far, and a compiler that installs with one command.
+**Guizo is a language close to Rust in which a program carries its own proof, checked from the compiler's intermediate form down to a model of the machine code** ([what is trusted](../guizo/docs/TRUSTED_COMPUTING_BASE.md)). It is an independent fork of [Rattle](https://github.com/anthropics/rattle), which Anthropic published as a research preview and does not maintain. Guizo does: 76 faults corrected so far, and a compiler that installs with one command.
 
 <p>
 <a href="https://guizo-lang.org/#statement"><picture><source media="(prefers-color-scheme: dark)" srcset="try-dark.svg"><img src="try.svg" height="42" alt="Try it in your browser"></picture></a>
@@ -116,7 +116,7 @@ A row counts as working only when a test in this repository uses it and passed i
 | **A clone on Windows** | It stops, and leaves an empty folder | [Every file comes out](https://guizo-lang.org/faults/#names-that-windows-refuses) |
 | **The next fault that you find** | ["Not maintained and not accepting contributions"](../README.md) | [It is read](../SECURITY.md), then corrected or listed as open |
 
-[Every correction](https://guizo-lang.org/faults/) has a test that fails without it, and the name of who wrote it. By Rattle's own record, ten of the faults let a false statement pass.
+[Every correction](https://guizo-lang.org/faults/) has a test that fails without it, and the name of who wrote it. By Rattle's own record, eleven of the faults let a false statement pass.
 
 ## Do not take our word for it
 
@@ -125,7 +125,7 @@ A row counts as working only when a test in this repository uses it and passed i
 - **A first tool of its own.** [A program proved in Guizo](../guizo/programs/README.md) reads the paths of the tree and names those that Windows cannot check out. The other checks are still in Python.
 - **Every claim has a receipt.** [The status](../guizo/docs/STATUS.md) gives its evidence and a label, down to "unknown".
 
-Right now: [![guizo-checks](https://github.com/cfigueiroa/guizo/actions/workflows/guizo-checks.yml/badge.svg?branch=main)](https://github.com/cfigueiroa/guizo/actions/workflows/guizo-checks.yml) The compiler to install is [v0.1.0-alpha.6](https://github.com/cfigueiroa/guizo/releases/tag/v0.1.0-alpha.6), of 26 December 2026, with 74 of the 75 corrections. The last correction came in on 26 December 2026.
+Right now: [![guizo-checks](https://github.com/cfigueiroa/guizo/actions/workflows/guizo-checks.yml/badge.svg?branch=main)](https://github.com/cfigueiroa/guizo/actions/workflows/guizo-checks.yml) The compiler to install is [v0.1.0-alpha.6](https://github.com/cfigueiroa/guizo/releases/tag/v0.1.0-alpha.6), of 26 December 2026, with 74 of the 76 corrections. The last correction came in on 26 December 2026.
 
 ## Fair questions
 

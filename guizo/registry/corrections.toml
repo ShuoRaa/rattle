@@ -1402,3 +1402,20 @@ commit = "8818876a94fc3c425031c0eeb5ae9c3ca3d35b42"
 asks = "bazel"
 tests = "//compiler/syntax/tests:syntax_tests_run"
 fails = ["//compiler/syntax/tests:syntax_tests_run FAILED  syntax_tests::literals::tabs_and_line_breaks_must_be_escaped: panicked"]
+
+[[correction]]
+id = "E288"
+fault = "Fault E288 of upstream's record (antt/docs/soundness-record.md:723)."
+unsound = true
+title = "A second project file below the first"
+part = "The checker"
+base = "A project file below the sources of another project could mount another folder under a library's name. So a check of the folder and a command on the file read one text two ways."
+here = "A module that lies below another project file is refused when it is imported, through links too. The project's own file may still lie below its sources."
+credit = "The correction and its tests are by manelsen, who brought them here."
+author = "manelsen"
+from = ["https://github.com/openrattleorg/rattle/commit/9e8d8637eb2c8e2fcf0aa1907b6e825f4aa7d46c", "https://github.com/openrattleorg/rattle/commit/387be3645494cd744c6a0009c926ebbd53d9ef20"]
+patch_ids = ["a830e0a257c6c99e15a505c088ebfdf9c4ddde83", "b2fb4027ced0c5d563e3c4511bc21dd88df76fb4"]
+commit = "e3fe4e17aebe0d527865aad7c3d75c00adc9a615"
+asks = "cargo"
+tests = "-p antt --test cli_project_of_the_working_directory --test cli_source_alias"
+fails = ["a_folder_check_cannot_read_through_a_second_project_file", "a_link_to_the_projects_own_file_is_a_second_project_file", "a_link_to_a_source_root_must_not_hide_a_nearer_project"]

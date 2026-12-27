@@ -210,7 +210,7 @@ reason = "Correction E291 of guizo/registry/corrections.toml: a module whose tex
 [[divergence]]
 path = "antt/crates/antt-elab/src/project.rs"
 kind = "modified"
-reason = "Corrections E291 and 223 of guizo/registry/corrections.toml: `a_file_of` says when it cannot tell what stands at a place, with a test of it, and a name that is refused is quoted with its control characters written out. Correction 1517 of guizo/registry/corrections.toml: a refusal quotes nothing of a text that a symbolic link leads to."
+reason = "Corrections E291 and 223 of guizo/registry/corrections.toml: `a_file_of` says when it cannot tell what stands at a place, with a test of it, and a name that is refused is quoted with its control characters written out. Correction 1517 of guizo/registry/corrections.toml: a refusal quotes nothing of a text that a symbolic link leads to. Correction E288 of guizo/registry/corrections.toml: a module that lies below another project file is refused, so a check of the folder and a command on the file read one text alike."
 
 [[divergence]]
 path = "antt/crates/antt-elab/src/session/tree.rs"
@@ -1655,10 +1655,14 @@ reason = "Correction R111 of guizo/registry/corrections.toml: its tests."
 [[divergence]]
 paths = [
   "antt/docs/elaborator/codes/Scope-d-l.md",
-  "antt/docs/packaging.md",
 ]
 kind = "modified"
 reason = "Correction R111 of guizo/registry/corrections.toml: what the page says of it."
+
+[[divergence]]
+path = "antt/docs/packaging.md"
+kind = "modified"
+reason = "Correction R111 of guizo/registry/corrections.toml: what the page says of it. Correction E288 of guizo/registry/corrections.toml: a module that lies below another project file is refused, so a check of the folder and a command on the file read one text alike."
 
 [[divergence]]
 path = "antt/crates/antt-elab/tests/mounted_behind_applied_module.rs"
@@ -1886,3 +1890,16 @@ paths = [
 ]
 kind = "modified"
 reason = "Pull request 319 of this repository, by qiqing-77, who first proposed it upstream as pull request 121: the grammar of four READMEs is right."
+
+[[divergence]]
+paths = [
+  "antt/crates/antt-elab/src/project/file.rs",
+  "antt/crates/antt/tests/cli_project_of_the_working_directory.rs",
+]
+kind = "modified"
+reason = "Correction E288 of guizo/registry/corrections.toml: a module that lies below another project file is refused, so a check of the folder and a command on the file read one text alike."
+
+[[divergence]]
+path = "antt/crates/antt/tests/cli_source_alias.rs"
+kind = "added"
+reason = "Correction E288 of guizo/registry/corrections.toml: a module that lies below another project file is refused, so a check of the folder and a command on the file read one text alike."
