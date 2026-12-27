@@ -317,6 +317,23 @@ cryptographic = false
 ported = "2026-12-25"
 compared = "2026-12-25"
 evidence = ["guizo/stack/README.md"]
+used_by = ["guizo/stack/orm"]
+
+[[port]]
+name = "orm"
+origin = "open-rattle"
+commit = "36cabc6416eb132fd070071e7f00646da05bde2b"
+licence = "Apache-2.0"
+licence_file = "guizo/stack/LICENSE"
+paths = ["guizo/stack/orm"]
+changes = "The folder src was taken, without backend/postgres.rs and tests/server.rs: the client of PostgreSQL signs in with cryptography and is not here. Each source starts with a note of where it came from. Four files are edited by guizo/stack/take.py, which writes the notes and compares every file: they leave out what is for PostgreSQL, and three tests are built with rustc only. Its page, its specifications and its proofs were not taken."
+level = "PORTED"
+property = "Nothing is proved. Its own tests pass, built with the compiler of this project and built with rustc, but for three that only rustc builds."
+classification = "EXPERIMENTAL"
+cryptographic = false
+ported = "2026-12-27"
+compared = "2026-12-27"
+evidence = ["guizo/stack/README.md"]
 used_by = []
 
 [[port]]
