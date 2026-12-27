@@ -11,6 +11,7 @@ http2:http2:
 files:files:http,datetime,no_panic
 ws:ws:http,compress
 db:db:
+orm:orm:db
 ui:ui:
 ui-primitives:ui_primitives:ui,datetime
 ui-charts:ui_charts:ui

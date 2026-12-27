@@ -12,6 +12,7 @@ A pull request may go ahead of the origin. ahead.txt names the files that one ch
 such lines, and what the notes of the files say of it. Those files are left out of what is written and compared.
 
 Usage: python3 guizo/stack/take.py CHECKOUT_OF_OPEN_RATTLE [--commit COMMIT] [--check]
+       python3 guizo/stack/take.py --commits
        python3 guizo/stack/take.py --ahead NUMBER LOGIN FILE...
 """
 
@@ -28,6 +29,12 @@ HERE = Path(__file__).resolve().parent
 # The files that get a note. The proved text of http's reader is an .rt file.
 SOURCES = (".rs", ".rt")
 COMMIT = "a0582d826dd6f805ca2345c12ac156852eceab3c"
+# The libraries that the origin wrote later than that, each with the commit that it was taken from.
+LATER = {"orm": "36cabc6416eb132fd070071e7f00646da05bde2b"}
+# Files that stay in the origin: they are for PostgreSQL, whose client signs in with cryptography and is not here.
+LEFT_OUT = frozenset({"orm/src/backend/postgres.rs", "orm/src/tests/server.rs"})
+# Before a test that needs a panic to be caught, or the words that the test program of `rustc` knows.
+ONLY_RUSTC = '#[cfg(panic = "unwind")]\n'
 # What the tests of `files` ask of a server: one request on each connection, and its answer.
 ANSWER = """\
 /// Reads one request, answers it, and closes the connection. It does not stop when the other side goes away.
@@ -62,7 +69,8 @@ fn answer(mut stream: TcpStream, router: &Router<serve::Handler>) -> std::io::Re
 /// One request, one answer: the head, and the body bytes after it.
 """
 # FILE: what the note says of the change, and the pairs of the text of the origin, which stands there once, and ours.
-EDITS: dict[str, tuple[str, list[tuple[str, str]]]] = {
+# Two texts in the place of the first are where a part begins and what stands behind it.
+EDITS: dict[str, tuple[str, list[tuple[str | tuple[str, str], str]]]] = {
     "toml/src/tests.rs": (
         "this note was added, and a comment after each address of the example, for leak-scan",
         [
@@ -90,6 +98,48 @@ EDITS: dict[str, tuple[str, list[tuple[str, str]]]] = {
             ("std::thread::spawn(move || server::serve(listener, router));",
              "std::thread::spawn(move || listener.incoming().try_for_each(|stream| answer(stream?, &router)));"),
             ("/// One request, one answer: the head, and the body bytes after it.\n", ANSWER),
+        ],
+    ),
+    "orm/src/lib.rs": (
+        "this note was added, and what it says of `postgres`, which is not here",
+        [
+            ("queries instead of SQL strings. It works with `db` and `postgres`, and\n", "queries instead of SQL strings. It works with `db`, and\n"),
+            ("has to do, with one adapter each for `db` and `postgres` (`backend`). Never\n", "has to do, with an adapter for `db` (`backend`). Never\n"),
+        ],
+    ),
+    "orm/src/backend.rs": (
+        "this note was added, and the adapter for `postgres` left out, which is not here",
+        [
+            ("mod postgres;\n", ""),
+            ("/// The error of the database's own client, as it came. To act on one, ask for its type:\n"
+             "    /// `error.downcast_ref::<postgres::Error>()`. `db` gives a text and no type.\n",
+             "/// The error of the database's own client, as it came. `db` gives a text and no type.\n"),
+        ],
+    ),
+    "orm/src/tests.rs": (
+        "this note was added, the tests of the adapter for `postgres` left out, and the one that catches a panic left to `rustc`",
+        [
+            ("mod server;\n", ""),
+            ("#[test]\nfn a_panic_in_a_transaction_rolls_it_back", ONLY_RUSTC + "#[test]\nfn a_panic_in_a_transaction_rolls_it_back"),
+        ],
+    ),
+    "orm/src/tests/suite.rs": (
+        "this note was added, what asks a server of PostgreSQL left out, and the two tests that catch a panic or start themselves again left to `rustc`",
+        [
+            ("impl Idle for postgres::Connection {\n    fn is_idle(&self) -> bool {\n"
+             "        self.tx_status() == postgres::TxStatus::Idle\n    }\n}\n\n", ""),
+            ("#[test]\nfn a_panic_in_a_transaction_of_the_embedded", ONLY_RUSTC + "#[test]\nfn a_panic_in_a_transaction_of_the_embedded"),
+            (("/// A connection to the scratch database that", "/// A panic ends a program built with Rattle"), ""),
+            ("#[test]\nfn a_program_that_dies", ONLY_RUSTC + "#[test]\nfn a_program_that_dies"),
+            ("            let Some(mut server) = server(\"orm_dies\") else { std::process::abort() };\n"
+             "            transaction(&mut server, |server| -> Result<(), Error> {\n"
+             "                delete_all(notes::table).execute(server)?;\n"
+             "                std::process::abort()\n            })\n", "            std::process::abort()\n"),
+            ("        let _ = transaction(&mut db, |db| {\n", "        let _ = transaction(&mut db, |db| -> Result<(), Error> {\n"),
+            ("    let mut server = server(\"orm_dies\");\n    if let Some(server) = &mut server {\n"
+             "        one_note(server);\n    }\n", ""),
+            ("    if let Some(server) = &mut server {\n        is_as_before(server);\n"
+             "        server.execute(\"DROP SCHEMA orm_dies CASCADE\", &[]).unwrap();\n    }\n", ""),
         ],
     ),
 }
@@ -151,21 +201,32 @@ def folders_of(name: str) -> list[str]:
     return ["src", *BESIDE.get(name, [])]
 
 
+def commit_of(name: str, commit: str) -> str:
+    return LATER.get(name, commit)
+
+
 def origin(checkout: Path, commit: str, names: list[str]) -> dict[str, bytes]:
-    """The files of those crates at the commit, by their path under stack/."""
-    folders = [f"stack/{name}/{folder}" for name in names for folder in folders_of(name)]
-    done = subprocess.run(["git", "-C", str(checkout), "archive", commit, *folders], capture_output=True, check=True)
-    with tarfile.open(fileobj=io.BytesIO(done.stdout)) as archive:
-        return {it.name.removeprefix("stack/"): archive.extractfile(it).read() for it in archive if it.isfile()}
+    """The files of those crates, each at the commit that it is from, by their path under stack/."""
+    found: dict[str, bytes] = {}
+    for at in sorted({commit_of(name, commit) for name in names}):
+        folders = [f"stack/{name}/{folder}" for name in names if commit_of(name, commit) == at for folder in folders_of(name)]
+        done = subprocess.run(["git", "-C", str(checkout), "archive", at, *folders], capture_output=True, check=True)
+        with tarfile.open(fileobj=io.BytesIO(done.stdout)) as archive:
+            found |= {it.name.removeprefix("stack/"): archive.extractfile(it).read() for it in archive if it.isfile()}
+    return {name: data for name, data in found.items() if name not in LEFT_OUT}
 
 
 def ours(name: str, data: bytes, commit: str) -> bytes:
     """A file of the origin as it is here."""
     changes, edits = EDITS.get(name, (ONLY_THE_NOTE, []))
     for old, new in edits:
-        if data.count(old.encode("utf-8")) != 1:
-            raise SystemExit(f"{name} of the origin does not have {old!r} once: look at EDITS")
-        data = data.replace(old.encode("utf-8"), new.encode("utf-8"))
+        texts = [it.encode("utf-8") for it in ((old,) if isinstance(old, str) else old)]
+        for text in texts:
+            if data.count(text) != 1:
+                raise SystemExit(f"{name} of the origin does not have {text.decode('utf-8')!r} once: look at EDITS")
+        begins = data.index(texts[0])
+        behind = begins + len(texts[0]) if len(texts) == 1 else data.index(texts[1])
+        data = data[:begins] + new.encode("utf-8") + data[behind:]
     if not name.endswith(SOURCES):
         return data
     note = NOTE.format(path=f"stack/{ONE_NOTE.get(name, name)}", commit=commit, changes=changes)
@@ -192,6 +253,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("checkout", type=Path, nargs="?")
     parser.add_argument("--commit", default=COMMIT, help="a full commit id")
+    parser.add_argument("--commits", action="store_true", help="say which commits of the origin this needs")
     parser.add_argument("--check", action="store_true", help="write nothing, and compare")
     parser.add_argument("--ahead", nargs="+", metavar="WORD", help="a number, a login and files: note a pull request in them")
     args = parser.parse_args()
@@ -199,10 +261,13 @@ def main() -> int:
         number, login, *changed = args.ahead
         go_ahead(HERE, int(number), login, changed)
         return 0
+    if args.commits:
+        print(*sorted({args.commit, *LATER.values()}))
+        return 0
     if args.checkout is None:
         parser.error("the checkout of Open Rattle is missing")
     names = crates()
-    files = {name: ours(name, data, args.commit) for name, data in origin(args.checkout, args.commit, names).items()}
+    files = {name: ours(name, data, commit_of(name.split("/")[0], args.commit)) for name, data in origin(args.checkout, args.commit, names).items()}
     if args.check:
         found = differences(files, names)
         print("\n".join(found) or f"{len(files)} files of {len(names)} libraries are those of the origin, but for the "
