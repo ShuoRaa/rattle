@@ -28,14 +28,14 @@
 
 <!-- A list, because a table of these cells is wider than the page. Each item starts with: Capability. -->
 
-- **Type theory: Π, records with η, paths, extension types, `coe`/`hcom`/`com`, V types, univalence that computes, indexed and higher inductive types**<br>**Status:** exists · **Classification:** DOCUMENTED UPSTREAM<br>**Evidence:** `antt/docs/overview.md:9`, `antt/docs/overview.md:22-23`<br>**Notes:** Rules specified in `antt/docs/kernel/` (21 files, about 800 KB)
-- **`Prop`, proof irrelevance, K/UIP, cumulativity, coercions, tactic scripts, macros, reflection, `with`, copatterns**<br>**Status:** missing by design · **Classification:** DOCUMENTED UPSTREAM · **Evidence:** `antt/docs/overview.md:37`
+- Type theory: Π, records with η, paths, extension types, `coe`/`hcom`/`com`, V types, univalence that computes, indexed and higher inductive types<br>**Status:** exists · **Classification:** DOCUMENTED UPSTREAM<br>**Evidence:** `antt/docs/overview.md:9`, `antt/docs/overview.md:22-23`<br>**Notes:** Rules specified in `antt/docs/kernel/` (21 files, about 800 KB)
+- `Prop`, proof irrelevance, K/UIP, cumulativity, coercions, tactic scripts, macros, reflection, `with`, copatterns<br>**Status:** missing by design · **Classification:** DOCUMENTED UPSTREAM · **Evidence:** `antt/docs/overview.md:37`
 - **Inductive-inductive and inductive-recursive types; tactics written in AnTT**<br>**Status:** missing · **Classification:** DOCUMENTED UPSTREAM · **Evidence:** `antt/docs/overview.md:38`
 - **Coinduction, general recursion, nested types**<br>**Status:** missing, with a way round · **Classification:** DOCUMENTED UPSTREAM · **Evidence:** `antt/docs/overview.md:39`<br>**Notes:** Coinduction by M-types, general recursion by well-founded recursion or fuel, nested types by a mutual copy or a fixed point from the library
 - **Surface language parser, layout, mixfix, scope checker, formatter**<br>**Status:** exists<br>**Classification:** VERIFIED (crate present), DOCUMENTED UPSTREAM (roles)<br>**Evidence:** `antt/crates/antt-elab/`, `antt/docs/layout.md:20-26`<br>**Notes:** 575 `.rs` files, 649,872 physical lines
 - **Elaborator core (bidirectional rules, unifier)**<br>**Status:** exists · **Classification:** DOCUMENTED UPSTREAM<br>**Evidence:** `antt/docs/layout.md:29`, `antt/docs/elaborator/crates.md:31-36`<br>**Notes:** "as new as the main kernel" (`antt/docs/overview.md:13`)
 - **Compiler of matches**<br>**Status:** exists · **Classification:** DOCUMENTED UPSTREAM · **Evidence:** `antt/docs/layout.md:31` · **Notes:** `crates/antt-matches`
-- **Tactics (`rw`, `simp`, `grw`, `cc`, `omega`, `search`, `grind`, `grind_qf`, `hlevel`, `assumption`, `reify`, `first_of`)**<br>**Status:** exists · **Classification:** DOCUMENTED UPSTREAM<br>**Evidence:** `antt/docs/elaborator/crates.md:39-41`<br>**Notes:** Tactics are terms, not scripts; nine of the twelve (all but `hlevel`, `assumption` and `reify`) are "newer still, with hours of attack behind them" (`antt/docs/overview.md:63`)
+- Tactics (`rw`, `simp`, `grw`, `cc`, `omega`, `search`, `grind`, `grind_qf`, `hlevel`, `assumption`, `reify`, `first_of`)<br>**Status:** exists · **Classification:** DOCUMENTED UPSTREAM<br>**Evidence:** `antt/docs/elaborator/crates.md:39-41`<br>**Notes:** Tactics are terms, not scripts; nine of the twelve (all but `hlevel`, `assumption` and `reify`) are "newer still, with hours of attack behind them" (`antt/docs/overview.md:63`)
 - **Main kernel (`antt-judge`)**<br>**Status:** exists<br>**Classification:** VERIFIED (crate, deps), DOCUMENTED UPSTREAM (behaviour)<br>**Evidence:** `antt/kernels/judge/Cargo.toml`, `antt/docs/kernel/judge.md:3-13`<br>**Notes:** Unproved; depends on `libc` and `num-bigint` only
 - **Proved kernel (`antt-proved`, 4 crates)**<br>**Status:** partial · **Classification:** DOCUMENTED UPSTREAM<br>**Evidence:** `antt/docs/kernel/proved.md:3-32`, `antt/docs/kernel/proved.md:55`, `antt/docs/overview.md:64`<br>**Notes:** Code published; the proof, the patches of the translators, the script that builds the proof and the check that the crates still match it are not published; Linux only
 - **Old kernel and reference checker**<br>**Status:** missing · **Classification:** DOCUMENTED UPSTREAM<br>**Evidence:** `antt/docs/overview.md:12`, `antt/docs/overview.md:118`<br>**Notes:** Named by many pages; not in the tree
@@ -78,30 +78,30 @@ VERIFIED: members are `crates/*`, `kernels/*` and `tools/agda2antt`; edition 202
 
 Roles below are DOCUMENTED UPSTREAM from `antt/docs/layout.md:11-49` and `antt/docs/elaborator/crates.md:10-41`. File and line counts are VERIFIED from the committed tree, with symbolic links followed (physical lines of `.rs` files, comments and tests included).
 
-| Crate | Role | `.rs` files / lines |
-|---|---|---|
-| `crates/antt` | the program `antt`, and the fixture gate (its `tests/` folder has 212 entries) | 221 / 102,174 |
-| `crates/antt-cli` | the commands of `antt`, as a library | 3 / 7,486 |
-| `crates/antt-elab` | surface language: lexer, layout rule, parser, scope checking with mixfix, the session, messages, formatter, editor front end, cache, plug-ins | 575 / 649,872 |
-| `crates/antt-refiner` | core of the elaborator: bidirectional rules, unifier, derived definitions | 88 / 60,068 |
-| `crates/antt-matches` | compiler of matches | 60 / 51,939 |
-| `crates/antt-tactics` | the tactics, each a function from a call's task to a term | 189 / 83,340 |
-| `crates/antt-values` | the elaborator's copy of the main kernel's evaluator and conversion, with blanks (metavariables) | 44 / 33,402 |
-| `crates/antt-tree` | data exchanged between front end, core, tactics and session | 14 / 6,214 |
-| `crates/antt-terms` | a session's terms, levels, declarations and tables; admits, names and orders items; no checker | 44 / 20,834 |
-| `crates/antt-text` | textual core format: parser, scope checker, printer, content hashes, and `door`, which hands items to a kernel | 66 / 63,914 |
-| `crates/antt-bytes` | byte formats of terms, names, sums, the kernels' interface | 11 / 3,026 |
-| `crates/antt-formats` | layouts of checked files, parts and interfaces | 8 / 3,759 |
-| `crates/antt-appendvec` | append-only reserved tables under the term arena; SHA-256 compression by CPU instructions; `unsafe` blocks checked under Miri | 6 / 1,674 |
-| `crates/antt-native` | native extensions `nat`, `list`, `char`, `string` | 8 / 2,767 |
-| `crates/antt-export` | export of a session's items as bytes for outside checkers | 18 / 4,161 |
-| `crates/antt-core` | the program `antt-core` (recheck without elaborator) | 17 / 4,143 |
-| `crates/antt-ide` | traits between a front end and the editor | 1 / 432 |
-| `crates/antt-lsp` | the language server | 6 / 3,637 |
-| `crates/antt-meter` | watch on the resident memory of the process (`--process-memory`) | 1 / 509 |
-| `crates/antt-process-sys` | system calls that std does not offer safely | 1 / 104 |
-| `kernels/judge` | main kernel `antt-judge` | 38 / 23,174 |
-| `kernels/proved` (+ `kernel`, `store`, `wide`) | proved kernel `antt-proved` | 75 / 20,751 |
+<!-- A list, because a table of these cells is wider than a phone. Each item starts with: Crate. -->
+
+- **`crates/antt`**<br>**Role:** the program `antt`, and the fixture gate (its `tests/` folder has 212 entries)<br>**`.rs` files / lines:** 221 / 102,174
+- **`crates/antt-cli`**<br>**Role:** the commands of `antt`, as a library<br>**`.rs` files / lines:** 3 / 7,486
+- **`crates/antt-elab`**<br>**Role:** surface language: lexer, layout rule, parser, scope checking with mixfix, the session, messages, formatter, editor front end, cache, plug-ins<br>**`.rs` files / lines:** 575 / 649,872
+- **`crates/antt-refiner`**<br>**Role:** core of the elaborator: bidirectional rules, unifier, derived definitions<br>**`.rs` files / lines:** 88 / 60,068
+- **`crates/antt-matches`**<br>**Role:** compiler of matches · **`.rs` files / lines:** 60 / 51,939
+- **`crates/antt-tactics`**<br>**Role:** the tactics, each a function from a call's task to a term<br>**`.rs` files / lines:** 189 / 83,340
+- **`crates/antt-values`**<br>**Role:** the elaborator's copy of the main kernel's evaluator and conversion, with blanks (metavariables)<br>**`.rs` files / lines:** 44 / 33,402
+- **`crates/antt-tree`**<br>**Role:** data exchanged between front end, core, tactics and session<br>**`.rs` files / lines:** 14 / 6,214
+- **`crates/antt-terms`**<br>**Role:** a session's terms, levels, declarations and tables; admits, names and orders items; no checker<br>**`.rs` files / lines:** 44 / 20,834
+- **`crates/antt-text`**<br>**Role:** textual core format: parser, scope checker, printer, content hashes, and `door`, which hands items to a kernel<br>**`.rs` files / lines:** 66 / 63,914
+- **`crates/antt-bytes`**<br>**Role:** byte formats of terms, names, sums, the kernels' interface<br>**`.rs` files / lines:** 11 / 3,026
+- **`crates/antt-formats`**<br>**Role:** layouts of checked files, parts and interfaces<br>**`.rs` files / lines:** 8 / 3,759
+- **`crates/antt-appendvec`**<br>**Role:** append-only reserved tables under the term arena; SHA-256 compression by CPU instructions; `unsafe` blocks checked under Miri<br>**`.rs` files / lines:** 6 / 1,674
+- **`crates/antt-native`**<br>**Role:** native extensions `nat`, `list`, `char`, `string`<br>**`.rs` files / lines:** 8 / 2,767
+- **`crates/antt-export`**<br>**Role:** export of a session's items as bytes for outside checkers<br>**`.rs` files / lines:** 18 / 4,161
+- **`crates/antt-core`**<br>**Role:** the program `antt-core` (recheck without elaborator)<br>**`.rs` files / lines:** 17 / 4,143
+- **`crates/antt-ide`**<br>**Role:** traits between a front end and the editor<br>**`.rs` files / lines:** 1 / 432
+- **`crates/antt-lsp`**<br>**Role:** the language server · **`.rs` files / lines:** 6 / 3,637
+- **`crates/antt-meter`**<br>**Role:** watch on the resident memory of the process (`--process-memory`)<br>**`.rs` files / lines:** 1 / 509
+- **`crates/antt-process-sys`**<br>**Role:** system calls that std does not offer safely<br>**`.rs` files / lines:** 1 / 104
+- **`kernels/judge`**<br>**Role:** main kernel `antt-judge` · **`.rs` files / lines:** 38 / 23,174
+- **`kernels/proved` (+ `kernel`, `store`, `wide`)**<br>**Role:** proved kernel `antt-proved` · **`.rs` files / lines:** 75 / 20,751
 
 - VERIFIED: `kernels/judge` depends on `libc` and `num-bigint` only; `kernels/proved` depends on its three sub-crates only, of which `wide` takes `num-bigint` (the `[dependencies]` tables of `antt/kernels/judge/Cargo.toml`, `antt/kernels/proved/Cargo.toml`, `antt/kernels/proved/wide/Cargo.toml`, `antt/kernels/proved/kernel/Cargo.toml`).
 - VERIFIED: `antt-core` links `antt-judge`, `antt-proved`, `antt-terms`, `antt-text`, `antt-native`, `antt-meter` and `mimalloc`, and no elaborator crate (`antt/crates/antt-core/Cargo.toml`). DOCUMENTED UPSTREAM: "It links no part of the elaborator, its cache or its loader; the gate holds it to that." (`antt/docs/core-checker.md:6`).
@@ -299,7 +299,7 @@ This is the path for a few definitions and theorems with no Rattle code. Every s
 ## Limitations and known holes relevant to this subsystem
 
 1. DOCUMENTED UPSTREAM: research preview, unmaintained, no contributions accepted (`antt/README.md:3`). Fixes to AnTT are therefore the fork's own work.
-2. DOCUMENTED UPSTREAM: eight open ways to a false statement (table above), two of them classes without an enumerated bound (C116, E280). Most concern axioms other than the built-in ones, interface files, hosts and stale builds; upstream's advice is to keep tactic calls out of statements and to write out what AnTT would fill in beneath an axiom (`antt/docs/overview.md:58`).
+2. DOCUMENTED UPSTREAM: eight open ways to a false statement (list above), two of them classes without an enumerated bound (C116, E280). Most concern axioms other than the built-in ones, interface files, hosts and stale builds; upstream's advice is to keep tactic calls out of statements and to write out what AnTT would fill in beneath an axiom (`antt/docs/overview.md:58`).
 3. DOCUMENTED UPSTREAM: the deciding kernel is unproved (`antt/docs/soundness-record.md:79`), "only days old" (`antt/docs/overview.md:12`), and "No person has read it line by line" (`antt/docs/overview.md:62`). It admitted four closed proofs of ⊥ within its first days (`antt/docs/soundness-record.md:63-66`).
 4. DOCUMENTED UPSTREAM: the proof for the second kernel is unpublished and cannot be audited from this tree; it is about rules that are looser in places than AnTT's and stricter elsewhere, gives no model under any axiom, and the kernel was ported from the main one (`antt/docs/kernel/proved.md:19-23`, `antt/docs/overview.md:64`).
 5. DOCUMENTED UPSTREAM: the elaborator decides which statement a text means, and no second program checks that (`antt/docs/overview.md:63`); 65 open rows are texts that "meant another term than it reads" (`antt/docs/overview.md:81`). Mitigation offered: read what `antt print --standalone` shows of a theorem and the statement that `antt-core --show` prints (`antt/docs/overview.md:58`, `antt/docs/overview.md:63`).

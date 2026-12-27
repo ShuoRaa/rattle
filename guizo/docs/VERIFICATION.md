@@ -45,13 +45,13 @@ A model of an anti-replay window: the memory with which a receiver of numbered m
 
 The statements are in `guizo/proofs/replay-window/src/Lib.antt`. `W` is the largest distance below the top that the window tolerates.
 
-| | Theorem | In words | Holds for |
-|---|---|---|---|
-| A | `once` | Right after a counter was offered, it is refused. | Every window |
-| B | `stays`, `stays_all` | A counter that is refused stays refused after any other counters are offered. | Every window |
-| A and B | `never_twice` | A counter that was offered is never accepted again, whatever arrives later. | Every window |
-| C | `exact` | After any counters were offered to both, the window answers every counter as a receiver that keeps the list of every counter it accepted and refuses a counter that is in the list or more than `W` below the largest in it. | Windows reached from the empty one |
-| D | `bounded` | Two windows with the same top and the same bits at the distances 0 to `W` give the same answers after any counters. | Every pair of such windows |
+<!-- A list, because a table of these cells is wider than a phone. -->
+
+- **A**<br>**Theorem:** `once`<br>**In words:** Right after a counter was offered, it is refused.<br>**Holds for:** Every window
+- **B**<br>**Theorem:** `stays`, `stays_all`<br>**In words:** A counter that is refused stays refused after any other counters are offered.<br>**Holds for:** Every window
+- **A and B**<br>**Theorem:** `never_twice`<br>**In words:** A counter that was offered is never accepted again, whatever arrives later.<br>**Holds for:** Every window
+- **C**<br>**Theorem:** `exact`<br>**In words:** After any counters were offered to both, the window answers every counter as a receiver that keeps the list of every counter it accepted and refuses a counter that is in the list or more than `W` below the largest in it.<br>**Holds for:** Windows reached from the empty one
+- **D**<br>**Theorem:** `bounded`<br>**In words:** Two windows with the same top and the same bits at the distances 0 to `W` give the same answers after any counters.<br>**Holds for:** Every pair of such windows
 
 A and B alone also hold for a window that refuses everything. C excludes that, and D shows that the top and `W + 1` bits are all the memory the answers depend on.
 

@@ -172,7 +172,7 @@
 - **`ProfileMonotone`**<br>**Proof:** `x86-model/x86/lean/X86/Proofs/Monotone.lean:107`
 - **`SubsetMonotone`**<br>**Proof:** `x86-model/x86/lean/X86/Proofs/Subset.lean:388`
 - **`InterpreterExact`**<br>**Proof:** `x86-model/x86/lean/X86/Proofs/Interp.lean:301`
-- **`EncodingsDecode`, `EncodeDecodes`, `EncodeComplete`, `PortableEncodingsDecode`, `EncodePortablyDecodes`, `EncodePortablyComplete`**<br>**Proof:** `x86-model/x86/lean/X86/Proofs/Encode/RoundTrip.lean:97-115`
+- `EncodingsDecode`, `EncodeDecodes`, `EncodeComplete`, `PortableEncodingsDecode`, `EncodePortablyDecodes`, `EncodePortablyComplete`<br>**Proof:** `x86-model/x86/lean/X86/Proofs/Encode/RoundTrip.lean:97-115`
 
 - VERIFIED. Process statements (`x86-model/x86-user/lean/X86User/Theorems.lean`): `ValidHostExists` (`x86-model/x86-user/lean/X86User/Proofs/ValidHost.lean:56`), `FairRunExists` (`x86-model/x86-user/lean/X86User/Proofs/Fair.lean:417`), `UserInterpreterExact` (`x86-model/x86-user/lean/X86User/Proofs/Interp.lean:307`), `StartExists` (`x86-model/x86-user/lean/X86User/Proofs/Load.lean:1350`), `SubsetSuffices` (`x86-model/x86-user/lean/X86User/Proofs/Subset.lean:329`), and `AnswerExists` (`Linux.answerExists`, `x86-model/x86-user/lean/X86User/Proofs/Fair.lean:102`).
 - VERIFIED. Demo and runner: `compilerCorrect` (`x86-model/x86-demo/X86Demo/Proofs/Correct.lean:221`) and `quickKernel_eq` (`x86-model/x86-run/X86Run/Run/Engine/Pick.lean:15`).

@@ -116,12 +116,12 @@ On 2026-12-22 the fork took the code and the two tests of pull request 1440, by 
 
 The fork changed one thing in that function. It takes the folder of parts, `carried`, out of the cache directory by a rename to a longer name beside it, and then deletes it. As its author wrote it, an error of the rename is an error of the function unless it says that the folder is not there or that the cache lies under a plain file. But a rename can fail before the system looks for the folder, and then its error says nothing about old parts. A script renamed such a folder in four kinds of place, on Linux 6.18:
 
-| The cache directory | No folder of parts in it | A folder of parts in it |
-|---|---|---|
-| Has the permissions 0555 | `ENOENT` | `EACCES` |
-| Is on a mount that is read-only | `EROFS` | `EROFS` |
-| Does not exist, on a mount that is read-only | `ENOENT` | |
-| Has a path of 4,080 bytes, so that the folder's name fits and the longer one does not | `ENAMETOOLONG` | `ENAMETOOLONG` |
+<!-- A list, because a table of these cells is wider than a phone. Each item starts with: The cache directory. -->
+
+- **Has the permissions 0555**<br>**No folder of parts in it:** `ENOENT` · **A folder of parts in it:** `EACCES`
+- **Is on a mount that is read-only**<br>**No folder of parts in it:** `EROFS` · **A folder of parts in it:** `EROFS`
+- **Does not exist, on a mount that is read-only**<br>**No folder of parts in it:** `ENOENT`
+- **Has a path of 4,080 bytes, so that the folder's name fits and the longer one does not**<br>**No folder of parts in it:** `ENAMETOOLONG` · **A folder of parts in it:** `ENAMETOOLONG`
 
 MEASURED once, at the level of the system call; the script is not in the repository. In the second and the fourth place the author's version answers an error with no old parts there. Every check that has a cache directory calls the function before it writes, not only the steps that leave parts (`antt/crates/antt-elab/src/session/checks.rs:1645`, `antt/crates/antt-elab/src/session/checks.rs:2257`, `antt/crates/antt-elab/src/session/entry.rs:1166`), so each of them would be refused there. VERIFIED in the code, not by a whole check. Upstream's manual says otherwise: "A directory that cannot be written (read-only, full, a file in the way) changes no verdict and no exit code" (`antt/docs/packaging.md:807`), and a path that comes near 4,096 bytes "is reported like any failed write" (`antt/docs/packaging.md:785`).
 
