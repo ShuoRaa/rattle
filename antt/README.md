@@ -1,4 +1,4 @@
-<!-- Modified by the Guizo project: pull request 205, by 4lxn. -->
+<!-- Modified by the Guizo project: pull request 205, by 4lxn, and pull request 291, by YourWisemaker. -->
 # AnTT
 
 Research preview. Not maintained and not accepting contributions.

@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="547" height="466" viewBox="0 0 547 466" role="img">
+<!-- Modified by the Guizo project: pull request 291, by YourWisemaker. -->
 <rect width="100%" height="100%" rx="6" fill="#f6f8fa"/>
 <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="13.6" fill="#1f2328">
 <text y="30.59"><tspan x="16 24.16 32.32 40.48" fill="#cf222e">from</tspan> <tspan x="56.8 64.96 73.12 81.28">std.</tspan><tspan x="89.44 97.6 105.76" fill="#953800">Nat</tspan> <tspan x="122.08 130.24 138.4" fill="#cf222e">use</tspan> <tspan x="154.72 162.88 171.04 179.2 187.36 195.52 203.68 211.84 220 228.16 236.32 244.48 252.64 260.8">add_left_comm,</tspan> <tspan x="277.12 285.28 293.44 301.6 309.76">zero,</tspan> <tspan x="326.08" fill="#953800">ℕ</tspan><tspan x="334.24">,</tspan> <tspan x="350.56 358.72 366.88" fill="#cf222e">◌+◌</tspan></text>
