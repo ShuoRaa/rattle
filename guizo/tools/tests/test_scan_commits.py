@@ -236,6 +236,20 @@ class TheCommand(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn(f"{changed}:message:3: github-token: ", errors)
 
+    def test_a_file_of_the_base_answers_only_for_the_lines_that_the_fork_added(self) -> None:
+        self.commit("a file of the base", {"theirs.txt": f"one\n{TOKEN}\n".encode()})
+        policy = (f'base_commit = "{self.git("rev-parse", "HEAD")}"\nowned = ["guizo/"]\n'
+                  '[[divergence]]\npath = "theirs.txt"\nkind = "modified"\n').encode()
+        self.commit("a change", {"policy.toml": policy, "theirs.txt": f"zero\none\r\n{TOKEN}\r\n".encode()})
+        self.assertEqual(self.scan(), (0, ""))
+        self.commit("a leak", {"theirs.txt": f"zero\none\n{TOKEN}\nand {TOKEN}\n".encode()})
+        code, errors = self.scan()
+        self.assertEqual((code, errors.count("github-token")), (1, 1), errors)
+        self.assertIn("  theirs.txt:4: github-token: ", errors)
+        # A file of the fork's own has no base to point at, even where the base has one of that name.
+        self.commit("the fork's own", {"policy.toml": policy.replace(b'["guizo/"]', b'["guizo/", "theirs.txt"]')})
+        self.assertEqual(self.scan()[1].count("github-token"), 2)
+
     def test_a_history_without_leaks_passes(self) -> None:
         self.commit("a change", {"guizo/a.rs": b"// nothing\n", "outside.png": b"\0"})
         self.assertEqual((self.scan(), self.scan_commits()), ((0, ""), (0, "")))
