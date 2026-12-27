@@ -8,6 +8,7 @@ toml:toml:
 compress:compress:
 http:http:
 http2:http2:
+files:files:http,datetime,no_panic
 ws:ws:http,compress
 db:db:
 ui:ui:
