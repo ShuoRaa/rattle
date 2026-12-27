@@ -61,11 +61,13 @@ impl Hold {
 /// The bytes of memory that this process holds resident, if the system says.
 /// It allocates nothing and takes no lock, so a host's `fork` on another thread cannot catch it holding one.
 pub fn resident() -> Option<u64> {
+    resident_of(File::open("/proc/self/status").ok()?)
+}
+
+/// The same, by what `status` says.
+fn resident_of(mut status: impl Read) -> Option<u64> {
     let mut text = [0u8; 4096];
-    let n = (std::fs::File::open("/proc/self/status")
-        .ok()?
-        .read(&mut text))
-    .ok()?;
+    let n = status.read(&mut text).ok()?;
     kib_after(&text[..n], b"VmRSS:")?.checked_mul(1024)
 }
 
@@ -299,6 +301,10 @@ pub fn run<T: Send + 'static>(
     }
     Ok(working.join())
 }
+
+#[cfg(test)]
+#[path = "tests.rs"]
+mod apart;
 
 #[cfg(test)]
 mod tests {
