@@ -101,7 +101,7 @@ To record a job of `antt-recheck`, take its log with `gh run view --job JOB_ID -
 - A workflow started by hand can wait long for a machine. On 2026-12-20 two of them waited 29 and 35 minutes, while runs started by a push or by a pull request began within seconds. A third, started by hand on 2026-12-21, began within seconds too (MEASURED, cause UNKNOWN).
 - `bootstrap-probe` takes the state that the last run of the same sources saved. After a complete run that is every stage: started without `clean`, it builds none of stages 1 to 5 and reports the checksum of the compiler it was handed (VERIFIED by reading `guizo/ci/bootstrap-resumable.sh`, no such run was made). To compare two builds, start the second with `clean` set.
 - A definition in AnTT is closed. A proof that computes through one names it in an `unfolding` clause, and outside the module of the definition that works only if it was declared `unfoldable pub` or `abbrev pub` (DOCUMENTED UPSTREAM, `skills/antt/SKILL.md`).
-- The compiler binary must exist at `rattle/build/rattle` before any Bazel command works, and building it takes hours. Check before you start. Continuous integration built one, which is among the files of run 50748933656, and later builds of the same sources gave the same bytes.
+- The compiler binary must exist at `rattle/build/rattle` before any Bazel command works. The installer gives a built compiler ([the toolchain page](../toolchain/README.md)), `guizo bazel CHECKOUT` puts it in a checkout at that path, and building it from source takes hours. Check before you start. Continuous integration built one, which is among the files of run 50748933656, and later builds of the same sources gave the same bytes.
 
 ## Decisions waiting for the owner
 
