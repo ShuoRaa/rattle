@@ -18,6 +18,7 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 
 ### Fixed
 
+- The library `http` matches the names of charsets in an `Accept` header without regard to case, as RFC 9110 says. By saromanov, in [pull request 335](https://github.com/cfigueiroa/guizo/pull/335).
 - Without a network, `x86-run` takes an address of length zero as no address, as Linux does, and no longer refuses to send. By arry043, in [pull request 333](https://github.com/cfigueiroa/guizo/pull/333).
 - The grammar of four READMEs is right. By qiqing-77, in [pull request 319](https://github.com/cfigueiroa/guizo/pull/319).
 - The summary of AnTT's cross benchmarks says "no baseline" when the baseline is missing or has no successful run. It gave the raw time as if a baseline had been taken off. By ranjith053, in [pull request 289](https://github.com/cfigueiroa/guizo/pull/289).

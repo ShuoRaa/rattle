@@ -2,7 +2,7 @@
 //
 // From Open Rattle (https://github.com/openrattleorg/rattle), stack/http/src/negotiate.rs, commit
 // a0582d826dd6f805ca2345c12ac156852eceab3c, under Apache-2.0.
-// Modified by the Guizo project: this note was added, and nothing else changed.
+// Modified by the Guizo project: this note was added, and pull request 335, by saromanov, changed it.
 
 //! Content negotiation: `Accept`, `Accept-Encoding` and `Accept-Language`
 //! (RFC 9110 sections 12.4 and 12.5).

@@ -2,7 +2,7 @@
 //
 // From Open Rattle (https://github.com/openrattleorg/rattle), stack/http/src/negotiate_tests.rs, commit
 // a0582d826dd6f805ca2345c12ac156852eceab3c, under Apache-2.0.
-// Modified by the Guizo project: this note was added, and nothing else changed.
+// Modified by the Guizo project: this note was added, and pull request 335, by saromanov, changed it.
 
 //! Tests for `negotiate`: the RFC's examples, the q-value grammar, the
 //! matching rules and the limits.
