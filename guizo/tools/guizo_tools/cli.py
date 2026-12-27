@@ -93,8 +93,9 @@ def cmd_registry_check(args: argparse.Namespace) -> int:
 
 def cmd_corrections(args: argparse.Namespace) -> int:
     try:
-        part = corrections.part_of(corrections.asked_of(corrections.load(args.root), corrections.CARGO), args.part)
-        results = corrections.measure(args.root, part, args.out, limit=args.limit)
+        registry = corrections.asked_of(corrections.load(args.root), corrections.CARGO)
+        part = corrections.part_of(registry, args.part)
+        results = corrections.measure(args.root, part, args.out, registry=registry, limit=args.limit)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         return _fail("corrections", [str(error)])
 

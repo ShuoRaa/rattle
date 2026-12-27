@@ -36,6 +36,8 @@
 # commit     the commit of the fork that holds it
 # asks       who runs its tests: `bazel` for the compiler, and otherwise `cargo`
 # tests      what `cargo test` is asked for, or the targets of Bazel
+# under      the later corrections that changed the same lines, from the last to the first. One of them has to
+#            go out before this one can, so the run without this correction is without them too
 # fails      the tests that must fail without the correction. Behind a target of Bazel stands what it
 #            says then. `is not refused` says that the compiler takes a program that it has to refuse
 #
@@ -88,6 +90,7 @@ from = [
 ]
 patch_ids = ["5d32cf398c4bcf53081afe77a668b4d35d186d5e", "125b884a115ccc46c65d6b7319841e41e10bb9e3"]
 commit = "9b31e5201e7aa87b404067383a8c3627c11e382d"
+under = ["E190"]
 tests = "-p antt-elab --test conflicting_import_fixities"
 fails = [
   "globs_with_conflicting_fixities_are_refused_in_either_order",
@@ -1266,6 +1269,7 @@ from = [
 patch_ids = ["7288aac25a21d5357fe40be6349507cbdccfaee5", "e344a4630f20cd597b0b25f7027828e4fe40a271"]
 changed = "The two commits are one here. The tests look at the words of the refusal and not at its kind, so that they still compile when the correction is taken out."
 commit = "0e7c65c23aaa6eea9622a3c332ee8073132eff7e"
+under = ["E190"]
 tests = "-p antt-elab --test glob_row_named_like_library"
 fails = [
   "f2_named_block_in_header_block_position_is_refused",
@@ -1402,6 +1406,34 @@ commit = "8818876a94fc3c425031c0eeb5ae9c3ca3d35b42"
 asks = "bazel"
 tests = "//compiler/syntax/tests:syntax_tests_run"
 fails = ["//compiler/syntax/tests:syntax_tests_run FAILED  syntax_tests::literals::tabs_and_line_breaks_must_be_escaped: panicked"]
+
+[[correction]]
+id = "E190"
+fault = "Fault E190 of upstream's record (antt/docs/soundness-record.md:625), a member of the open class E280."
+unsound = true
+title = "One name for a record and a module"
+anchor = "record-or-module"
+part = "The checker"
+base = "A record, and a module that a line gives arguments to, may have one name. Which of the two a later line meant went by the order of the lines, or by the first name in its list. So the same lines in another order meant something else."
+here = "A line waits for those that bring what its path and its arguments name, and each name of a list is looked up for itself. The record of Open Rattle keeps the fault open until somebody has tried to break this."
+credit = "The correction and its tests are by manelsen, of Open Rattle."
+author = "manelsen"
+from = [
+  "https://github.com/openrattleorg/rattle/commit/bca7bc006e9fbaf4bb12f10e24a16aeb7baf2ea0",
+  "https://github.com/openrattleorg/rattle/commit/9e199bf52d500b414283536dbf98711ce710f853",
+  "https://github.com/openrattleorg/rattle/commit/8907573d47d7e6737a13ae41b782e0d9518f581b",
+]
+patch_ids = ["72514bdbea84c29c2b481f748ace529cab4acadb", "dd3d088c10f8e27c78ffefde6aa2ce40212d08a8", "c5469237913d03af689941ed68b7c220a2771e38"]
+changed = "The three commits are one here, as Open Rattle joined them with the corrections R111 and R131, with one more test from there."
+commit = "245c1427d4346a2923d9e5eb7286b62aaec3b6a6"
+tests = "-p antt-elab --test record_and_applied_module"
+fails = [
+  "header_plain_record_and_applied_module_leaf_order_independent",
+  "header_applied_record_and_applied_module_all_line_and_leaf_orders",
+  "header_applied_record_and_plain_module_leaf_order_independent",
+  "header_waiting_line_depending_on_applied_record_order_independent",
+  "a_name_that_a_binders_type_leaves_free_orders_the_lines",
+]
 
 [[correction]]
 id = "E288"

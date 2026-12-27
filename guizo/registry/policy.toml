@@ -185,7 +185,7 @@ reason = "Correction E172 of guizo/registry/corrections.toml: two lines that bri
 [[divergence]]
 path = "antt/crates/antt-elab/src/scope/imports.rs"
 kind = "modified"
-reason = "Correction E172 of guizo/registry/corrections.toml: whether two lines bring one operator with two fixities is asked before the two are taken for one. Correction R101 of guizo/registry/corrections.toml: a `use` line that goes through a type's name brings a constructor by its own name alone. Correction R131 of guizo/registry/corrections.toml: a library that is mounted behind an applied name keeps the arguments of that name, and a use that lacks them is refused."
+reason = "Correction E172 of guizo/registry/corrections.toml: whether two lines bring one operator with two fixities is asked before the two are taken for one. Correction R101 of guizo/registry/corrections.toml: a `use` line that goes through a type's name brings a constructor by its own name alone. Correction R131 of guizo/registry/corrections.toml: a library that is mounted behind an applied name keeps the arguments of that name, and a use that lacks them is refused. Correction E190 of guizo/registry/corrections.toml: where a record and a module that is given arguments have one name, no order of the lines changes which of them is meant."
 
 [[divergence]]
 path = "antt/crates/antt-elab/src/scope/layers.rs"
@@ -1635,7 +1635,7 @@ reason = "Correction process-command of guizo/registry/corrections.toml: four te
 [[divergence]]
 path = "antt/crates/antt-elab/src/scope/late_lines.rs"
 kind = "modified"
-reason = "Correction R101 of guizo/registry/corrections.toml: a `use` line that goes through a type's name brings a constructor by its own name alone. Correction R111 of guizo/registry/corrections.toml: a `use` line below the header is refused when a line that brings every name covered its first name, and a library has that name."
+reason = "Correction R101 of guizo/registry/corrections.toml: a `use` line that goes through a type's name brings a constructor by its own name alone. Correction R111 of guizo/registry/corrections.toml: a `use` line below the header is refused when a line that brings every name covered its first name, and a library has that name. Correction E190 of guizo/registry/corrections.toml: where a record and a module that is given arguments have one name, no order of the lines changes which of them is meant."
 
 [[divergence]]
 path = "antt/crates/antt-elab/tests/use_through_type_name.rs"
@@ -1676,6 +1676,11 @@ reason = "Correction R111 of guizo/registry/corrections.toml: what the page says
 path = "antt/crates/antt-elab/tests/mounted_behind_applied_module.rs"
 kind = "added"
 reason = "Correction R131 of guizo/registry/corrections.toml: its tests."
+
+[[divergence]]
+path = "antt/crates/antt-elab/tests/record_and_applied_module.rs"
+kind = "added"
+reason = "Correction E190 of guizo/registry/corrections.toml: its tests."
 
 [[divergence]]
 path = "antt/crates/antt-elab/src/tests/blocks_scope.rs"
