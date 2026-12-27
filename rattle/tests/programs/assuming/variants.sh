@@ -170,3 +170,21 @@ check_assuming() {
     verdict_options=()
     fails assuming 'an ordinary verdict' foreign
 }
+
+# To antt, `-- {-` and `-- -}` are line comments, so the line between them is live. It is a check of its own,
+# so that between_comments.sh can run it alone.
+check_between_comments() {
+    local source=assuming/src/main.rt
+    local verdict_options=(--image "$here/assuming/assuming_image" --axiom assuming --axiom numbers)
+
+    # A verdict with axioms refuses core's pointers to C functions, so it needs a slice of core.
+    proving_step theorem core --sliced "$here/core/src/lib.rt" \
+        --contracts "$out/core.contracts" --then-typing $(antt_files core/proofs --antt)
+    cp "$out/core.theorem" "$out/core.typing"
+
+    local counted='#[repr(C)] #[derive(Drop)] struct Counted { id: u32, count: core::cell::Cell<u32> } unsafe extern "C" { #[total] #[link_name = "htons"] safe fn merge(a: &Counted, b: &Counted)'
+    local merging='exchange(&mut x, &mut y); let it = Counted { id: 1, count: core::cell::Cell::new(2) }; merge(&it, &it);'
+    edit $source 'fn main' "$counted requires {"$'\n-- {- the counts agree\na.now ≡ b.now\n-- -}\n'"}; } fn main"
+    edit $source 'exchange(&mut x, &mut y);' "$merging"
+    fails assuming 'an axiom that compares cells between line comments' 'nothing inside a cell'
+}
