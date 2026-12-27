@@ -315,3 +315,9 @@ text = "Without a network, `x86-run` takes an address of length zero as no addre
 files = [
   "x86-model/x86-run/confine.c",
 ]
+
+[[tests]]
+text = "`antt-core` refuses a size with a plus in front, as `antt check` does. By snowmanjy, in [pull request 334](https://github.com/cfigueiroa/guizo/pull/334)."
+files = [
+  "antt/crates/antt-core/tests/core/honest.rs",
+]

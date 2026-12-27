@@ -1323,7 +1323,7 @@ reason = "The load commands of the running executable on macOS, where the build 
 [[divergence]]
 path = "antt/crates/antt-core/src/lib.rs"
 kind = "modified"
-reason = "The proved kernel runs on macOS too. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/97e51207375a86ad5e0453062e8964858ff672b0, without its part for Windows."
+reason = "The proved kernel runs on macOS too. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/97e51207375a86ad5e0453062e8964858ff672b0, without its part for Windows. Pull request 334 of this repository, by snowmanjy: antt-core refuses a size with a plus in front, as antt check does."
 
 [[divergence]]
 path = "antt/kernels/proved/store/src/raw.rs"
@@ -1927,3 +1927,8 @@ reason = "Pull request 319 of this repository, by qiqing-77, who first proposed 
 path = "x86-model/x86-run/confine.c"
 kind = "modified"
 reason = "Pull request 333 of this repository, by arry043, who first proposed it upstream as pull request 180: x86-run takes an address of length zero as no address."
+
+[[divergence]]
+path = "antt/crates/antt-core/tests/core/honest.rs"
+kind = "modified"
+reason = "Pull request 334 of this repository, by snowmanjy: antt-core refuses a size with a plus in front, as antt check does."
