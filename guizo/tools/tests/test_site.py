@@ -165,6 +165,18 @@ class Pages(unittest.TestCase):
                 ids = page.values("id")
                 self.assertEqual(sorted(it for it in set(ids) if ids.count(it) > 1), [])
 
+    def test_copy_buttons_name_their_text(self) -> None:
+        for name, page in self.pages.items():
+            with self.subTest(page=name):
+                for target in page.values("data-copy", "button"):
+                    self.assertIn(target, page.values("id"))
+        install = self.pages["install/index.html"]
+        commands = [attrs for tag, attrs in install.elements
+                    if tag == "pre" and "code" in attrs.get("class", "").split()
+                    and "said" not in attrs.get("class", "").split()]
+        self.assertTrue(commands)
+        self.assertCountEqual([attrs.get("id") for attrs in commands], install.values("data-copy", "button"))
+
     def test_every_link_leads_somewhere(self) -> None:
         for name, page in self.pages.items():
             with self.subTest(page=name):
@@ -260,6 +272,16 @@ class Pages(unittest.TestCase):
                 self.assertEqual(segments, [prefix + it for it in reversed(listed[::5])])
         entries = [(attrs["id"], attrs["data-segment"]) for tag, attrs in self.pages["faults/index.html"].elements if tag == "article"]
         self.assertEqual(entries, [(it, listed[at // 5 * 5]) for at, it in enumerate(listed)])
+
+    def test_the_pictures_of_the_page_of_the_repository_are_on_the_site(self) -> None:
+        """They count the corrections, and are drawn again with each build."""
+        self.assertEqual({it.name: it.read_text(encoding="utf-8") for it in (self.output / "readme").iterdir()}, build.banner.pictures())
+
+    def test_the_page_of_the_evidence_says_how_large_each_trusted_part_is(self) -> None:
+        text = (self.output / "evidence/index.html").read_text(encoding="utf-8")
+        rows = re.findall(r'<tr><th scope="row">(.+?)</th><td>(Yes|No)</td><td>([\d,]+)</td><td>([\d,]+)</td></tr>', text)
+        parts, together = build.trusted_base.parts(ROOT)
+        self.assertEqual([(trusted == "Yes", files, lines) for _, trusted, files, lines in rows], [(it.trusted, f"{it.files:,}", f"{it.lines:,}") for it in [*parts, together]])
 
     def test_the_page_of_the_faults_lists_every_one(self) -> None:
         text = (self.output / "faults/index.html").read_text(encoding="utf-8")

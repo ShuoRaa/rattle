@@ -28,7 +28,8 @@ from pathlib import Path
 
 KINDS = frozenset({"added", "modified", "deleted"})
 _STATUS = {"A": "added", "M": "modified", "D": "deleted", "T": "modified"}
-_NOTICE_LINE = re.compile(r"copyright|spdx-license-identifier|\(c\)|©", re.IGNORECASE)
+# After a word, `(c)` is the argument of a call or of an attribute, as in `repr(C)`, and not the sign.
+_NOTICE_LINE = re.compile(r"copyright|spdx-license-identifier|(?<!\w)\(c\)|©", re.IGNORECASE)
 _CODES = re.compile(r"antt/docs/elaborator/codes/([A-Z][A-Za-z]+)(?:-[a-z]-[a-z])?\.md")
 _PROTECTED_NAME = re.compile(r"^(licen[cs]e|notice|copying|copyright|patents)([.-].*)?$", re.IGNORECASE)
 
@@ -137,6 +138,8 @@ def notice_of(path: str, text: Callable[[str], str], existed_at_base: Callable[[
         return text(f"antt/crates/antt-elab/src/matter/{kind}.rs")
     stem, end = posixpath.splitext(path)
     program = stem + ".rt"
+    if not existed_at_base(program) and existed_at_base(stem + ".rs"):
+        program = stem + ".rs"
     if path.endswith("/expected.txt"):
         program = posixpath.join(posixpath.dirname(path), "src/main.rt")
     check = posixpath.join(posixpath.dirname(path), "check.sh")

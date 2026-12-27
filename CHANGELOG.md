@@ -6,6 +6,8 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 
 ### Added
 
+- A program says how `rustc` looks up a method on a tuple of 13 fields, where Rattle answers otherwise. It has the mark `manual` until the two agree. By JAOUADERRADI, in [pull request 340](https://github.com/cfigueiroa/guizo/pull/340).
+- The compiler takes `#[repr(C)]` on an enum without fields, and `extern "system"`, which bindings to C use. By zimkk, in [pull request 318](https://github.com/cfigueiroa/guizo/pull/318). The compiler to download does not have it yet.
 - Scripts that check a program you downloaded, with its proof, against a promise that you choose. They use the checker AnTT and not the compiler that made the program. [The page](rattle/bootstrap/recheck/DOWNLOADS.md) says how, and what it does not show. They work from a checkout, for programs published with their proof, and there is none here yet. Rishi Jindal wrote them, in rattlelang/rattle.
 - A program can open a socket between a virtual machine and its host, `AF_VSOCK`, and have a verdict. The base has the family in its model of Linux, and refused it above ([record 0013](guizo/docs/DECISIONS/0013-sockets-of-virtual-machines.md)). The compiler to download does not have it yet.
 
@@ -19,6 +21,11 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 ### Fixed
 
 - Where a record and a module that is given arguments have one name, AnTT took one or the other by the order of the lines (fault E190 of the record of soundness). manelsen wrote the correction, in the repository of Open Rattle.
+- AnTT refuses a module that lies below a second project file. Such a file could mount another folder under a library's name, so a check of the folder and a command on the file read one text two ways (fault E288 of the record of soundness). By manelsen, in [pull request 332](https://github.com/cfigueiroa/guizo/pull/332).
+- The calendar of `ui-primitives` stays in December of the last year that a date can have, and in January of the first. The count of months overflowed there. By qsaiwolf, in [pull request 337](https://github.com/cfigueiroa/guizo/pull/337).
+- `antt-core` refuses a size with a plus in front, as `antt check` does. By snowmanjy, in [pull request 334](https://github.com/cfigueiroa/guizo/pull/334).
+- The library `http` matches the names of charsets in an `Accept` header without regard to case, as RFC 9110 says. By saromanov, in [pull request 335](https://github.com/cfigueiroa/guizo/pull/335).
+- Without a network, `x86-run` takes an address of length zero as no address, as Linux does, and no longer refuses to send. By arry043, in [pull request 333](https://github.com/cfigueiroa/guizo/pull/333).
 - The grammar of four READMEs is right. By qiqing-77, in [pull request 319](https://github.com/cfigueiroa/guizo/pull/319).
 - The summary of AnTT's cross benchmarks says "no baseline" when the baseline is missing or has no successful run. It gave the raw time as if a baseline had been taken off. By ranjith053, in [pull request 289](https://github.com/cfigueiroa/guizo/pull/289).
 - The project of the proofs of floating point, `rattle/logic/floats`, names the extensions that its modules need, so AnTT can check the whole folder. By 404khai, in [pull request 269](https://github.com/cfigueiroa/guizo/pull/269).

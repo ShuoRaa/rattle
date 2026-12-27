@@ -34,7 +34,7 @@ SHAPES = {
     "{version}": VERSION,
 }
 # What only a program can count or find, by the name that `counts` gives.
-COUNTS = {"open ways": lambda root: len(corrections.open_ways(root)), "last day": records.last_day}
+COUNTS = {"open ways": lambda root: len(corrections.open_ways(root))}
 
 
 class Said(NamedTuple):

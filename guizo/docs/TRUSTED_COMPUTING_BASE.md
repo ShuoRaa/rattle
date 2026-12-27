@@ -23,26 +23,7 @@ Not trusted, according to upstream: the borrow checker and the proof generator, 
 
 ### How large it is
 
-The lines of code of the parts above, counted in this tree, without comments and empty lines. A part that is not trusted is there for comparison: a mistake in it makes a proof fail, and lets no false one pass.
-
-<!-- Written by `python3 guizo/tools/run.py refresh` from guizo/registry/trusted-base.toml. -->
-| Part | Trusted | Files | Lines of code |
-|---|---|---|---|
-| AnTT: the kernel that decides | Yes | 31 | 17,552 |
-| AnTT: what reads the text of a statement, and the tactics | Yes | 692 | 435,092 |
-| The front end, from source to MIR | Yes | 810 | 202,991 |
-| What makes a statement of a contract | Yes | 182 | 48,187 |
-| The driver, the command line and the interface to AnTT | Yes | 186 | 36,930 |
-| What MIR means | Yes | 54 | 4,360 |
-| What a verdict claims, and how Linux's calls are described | Yes | 35 | 4,884 |
-| The contracts of the library | Yes | 393 | 29,280 |
-| The model of x86-64 and Linux | Yes | 492 | 71,736 |
-| The rules of the build | Yes | 21 | 1,454 |
-| The borrow checker | No | 82 | 25,216 |
-| What writes the proofs | No | 487 | 109,114 |
-| The backend, which has a theorem | No | 1,664 | 347,499 |
-| All that is trusted here | | 2,896 | 852,466 |
-<!-- End of what is written. -->
+[The site](https://guizo-lang.org/evidence/#trusted-base) counts the lines of code of the parts above at every merge, without comments and empty lines, from the files that [trusted-base.toml](../registry/trusted-base.toml) names. A part that is not trusted is there for comparison: a mistake in it makes a proof fail, and lets no false one pass.
 
 Read the sum with care:
 
