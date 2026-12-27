@@ -261,6 +261,13 @@ ol.lines .bad { background: var(--print); color: var(--paper); }
 .bars td > span { color: var(--quiet); }
 .bars:has([value="1"]:checked) [data-bars="2"], .bars:has([value="2"]:checked) [data-bars="1"] { display: none; }
 
+.sizes > p { max-width: 44rem; }
+.sizes table { width: 100%; max-width: 60rem; margin: 1.4rem 0; border-collapse: collapse; }
+.sizes th, .sizes td { padding: 0.5rem 0.6rem 0.5rem 0; border-bottom: 2px solid currentColor; text-align: left; vertical-align: top; }
+.sizes tbody th { width: 55%; font-weight: 400; }
+.sizes td:nth-child(n+3), .sizes thead th:nth-child(n+3) { padding-right: 0; padding-left: 0.5rem; text-align: right; }
+.sizes tbody tr:last-child > * { border-bottom: 0; font-weight: 600; }
+
 .version { max-width: 52rem; padding-top: 2.6rem; scroll-margin-top: 0; }
 .version:first-child { padding-top: 0; }
 .version h2 { overflow-wrap: anywhere; }
