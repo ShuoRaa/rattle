@@ -35,7 +35,7 @@ Never proved anything? Take [an everyday program](https://github.com/cfigueiroa/
    python3 guizo/tools/run.py check
    ```
 
-5. **Push it, and open the pull request into `main` of `cfigueiroa/guizo`.** Open it at the address below, with your account, the name of your fork (`guizo` or `rattle`) and your branch in it. If your fork is one of Rattle, the address that `git push` prints leads to Rattle, which takes no contributions.
+5. **Push it, and open the pull request into `main` of `cfigueiroa/guizo`.** Open it at the address below, with your account, the name of your fork (`guizo` or `rattle`) and your branch in it. If your fork is one of Rattle, the address that `git push` prints leads to Rattle, which takes no contributions. And if GitHub refuses the push because it wants the `workflow` scope, run `gh auth refresh -h github.com -s workflow` and push again: Rattle has no workflows, so ours are new to your fork.
 
    `https://github.com/cfigueiroa/guizo/compare/main...YOUR-NAME:FORK:my-change?expand=1`
 
