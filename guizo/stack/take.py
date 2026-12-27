@@ -28,6 +28,39 @@ HERE = Path(__file__).resolve().parent
 # The files that get a note. The proved text of http's reader is an .rt file.
 SOURCES = (".rs", ".rt")
 COMMIT = "a0582d826dd6f805ca2345c12ac156852eceab3c"
+# What the tests of `files` ask of a server: one request on each connection, and its answer.
+ANSWER = """\
+/// Reads one request, answers it, and closes the connection. It does not stop when the other side goes away.
+fn answer(mut stream: TcpStream, router: &Router<serve::Handler>) -> std::io::Result<()> {
+    let mut input = Vec::new();
+    let request = loop {
+        let mut piece = [0u8; 1024];
+        let read = stream.read(&mut piece)?;
+        if read == 0 {
+            return Ok(());
+        }
+        input.extend_from_slice(&piece[..read]);
+        match request::parse(&input) {
+            Ok(request::Parsed::Done(request, _)) => break request,
+            Ok(request::Parsed::Incomplete) => {}
+            Err(refused) => panic!("{refused:?}"),
+        }
+    };
+    let head_only = request.method == "HEAD";
+    let response = match router.find(if head_only { "GET" } else { &request.method }, &request.path) {
+        Found::Route(handler, _) => handler(&request),
+        Found::NotAllowed(methods) => Response::text(405, "").header("Allow", &methods.join(", ")).unwrap(),
+        Found::NotFound => Response::text(404, ""),
+    };
+    let mut sent = if head_only { stream.write_all(&response.to_head_bytes()) } else { stream.write_all(&response.to_bytes()) };
+    while let (Ok(()), false, Some(piece)) = (&sent, head_only, response.next_piece()) {
+        sent = piece.and_then(|piece| stream.write_all(&piece));
+    }
+    Ok(())
+}
+
+/// One request, one answer: the head, and the body bytes after it.
+"""
 # FILE: what the note says of the change, and the pairs of the text of the origin, which stands there once, and ours.
 EDITS: dict[str, tuple[str, list[tuple[str, str]]]] = {
     "toml/src/tests.rs": (
@@ -36,6 +69,27 @@ EDITS: dict[str, tuple[str, list[tuple[str, str]]]] = {
             ('  ip = "10.0.0.1"\n', '  ip = "10.0.0.1" # leakscan:allow private-ipv4\n'),  # leakscan:allow private-ipv4
             ('  ip = "10.0.0.2"\n', '  ip = "10.0.0.2" # leakscan:allow private-ipv4\n'),  # leakscan:allow private-ipv4
             ('Some("10.0.0.1"));\n', 'Some("10.0.0.1")); // leakscan:allow private-ipv4\n'),  # leakscan:allow private-ipv4
+        ],
+    ),
+    "files/src/serve.rs": (
+        "this note was added, and `mount` takes a router of its own kind of function, since the crate `server` is not here",
+        [
+            ("use server::{Call, Handler};\n", ""),
+            ("/// A folder, served under a prefix.\n",
+             "/// What a route of `Files::mount` calls. The origin takes it from its crate `server`, which is not here.\n"
+             "pub type Handler = Box<dyn Fn(&Request) -> Response + Send + Sync>;\n\n"
+             "/// A folder, served under a prefix.\n"),
+            ("move |call: &Call| files.respond(call.request)", "move |request: &Request| files.respond(request)"),
+        ],
+    ),
+    "files/src/tests.rs": (
+        "this note was added, and `answer` stands in for the crate `server`, which is not here",
+        [
+            ("use http::request::Request;\n", "use http::request::{self, Request};\n"),
+            ("use http::router::Router;\n", "use http::router::{Found, Router};\n"),
+            ("std::thread::spawn(move || server::serve(listener, router));",
+             "std::thread::spawn(move || listener.incoming().try_for_each(|stream| answer(stream?, &router)));"),
+            ("/// One request, one answer: the head, and the body bytes after it.\n", ANSWER),
         ],
     ),
 }
