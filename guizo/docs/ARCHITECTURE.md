@@ -52,7 +52,8 @@ Upstream documents six stages (INVENTORY, [inventory/03-backend-bootstrap-tcb.md
 | Path | Role |
 |---|---|
 | `guizo/docs/` | Charter, status, roadmap, decisions, policies, inventory and research. |
-| `guizo/registry/policy.toml` | The base commit, the owned paths and every declared divergence. |
+| `guizo/registry/policy.toml` | The base commit, the owned paths and every declared divergence, with the files of the folder `policy`. |
+| `guizo/changes` | What came in since the last version, a file for each change. `run.py changelog` moves it into `CHANGELOG.md`. |
 | `guizo/registry/upstreams.toml`, `guizo/registry/followed.toml` | The projects the fork follows. Those whose commits are read one by one, with what was read and not taken. |
 | `guizo/registry/snapshots/` | What the forge said about those projects at the last review, and how far their commits were read. |
 | `guizo/registry/corrections.toml`, `guizo/registry/ports.toml` | Where each correction, and each component from another project, was taken from. |

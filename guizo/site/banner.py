@@ -31,7 +31,6 @@ import os
 import random
 import re
 import sys
-import tomllib
 from html import escape
 from pathlib import Path
 from typing import NamedTuple
@@ -39,8 +38,9 @@ from typing import NamedTuple
 HERE = Path(__file__).resolve().parent
 # (the folder with woodcut.py and faults.toml, when this file is not in it)
 SITE = Path(os.environ.get("GUIZO_SITE", HERE))
-sys.path.insert(0, str(SITE))
+sys.path[:0] = [str(SITE), str(SITE.parent / "tools")]
 import woodcut  # noqa: E402
+from guizo_tools.lists import read  # noqa: E402
 
 LETTERS = json.loads((HERE / "letters.json").read_text(encoding="utf-8"))
 
@@ -213,8 +213,8 @@ COUNTING = ("banner", "verdicts", "tail")
 
 def corrected() -> int:
     """How many faults the site says are corrected: those of faults.toml, and those of the registry of corrections."""
-    lists = {SITE / "faults.toml": "fault", SITE.parent / "registry/corrections.toml": "correction"}
-    return sum(len(tomllib.loads(file.read_text(encoding="utf-8"))[name]) for file, name in lists.items())
+    kept = {SITE / "faults.toml": "fault", SITE.parent / "registry/corrections.toml": "correction"}
+    return sum(len(read(file)[name]) for file, name in kept.items())
 
 
 def pictures() -> dict[str, str]:

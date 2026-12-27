@@ -19,7 +19,7 @@ from pathlib import Path
 from types import ModuleType
 
 from . import (advisories, before_push, bootstrap_record, checkout, citations, compiler_corrections, corrections, everyday, features, figures,
-               follow, identity, mutation_gate, original_tests, outside_tests, ports, programs_record, provenance, recheck_record,
+               follow, identity, lists, mutation_gate, original_tests, outside_tests, ports, programs_record, provenance, recheck_record,
                records, registry, same_answers, same_digests, same_facts, same_limits, same_lines, sbom, scan, toolchain, upstream_tests, watch,
                windows_paths)
 
@@ -46,7 +46,7 @@ def _tracked(root: Path, prefixes: list[str], worktree: bool) -> list[str]:
 
 
 def _policy_document(path: Path) -> dict:
-    return tomllib.loads(path.read_text(encoding="utf-8"))
+    return lists.read(path)
 
 
 def cmd_check(args: argparse.Namespace) -> int:
@@ -249,6 +249,12 @@ def cmd_refresh(args: argparse.Namespace) -> int:
     changed = _written().write(args.root)
     print("\n".join(changed) if changed else "every page says what the repository says")
     return _fail("docs numbers", figures.problems(args.root, figures.load(args.root)))
+
+
+def cmd_changelog(args: argparse.Namespace) -> int:
+    taken = lists.fold(args.root)
+    print("\n".join(taken) if taken else f"{lists.CHANGES} has nothing to move")
+    return 0
 
 
 def cmd_newest(args: argparse.Namespace) -> int:
@@ -733,6 +739,9 @@ def main(argv: list[str] | None = None) -> int:
 
     sub = commands.add_parser("refresh", help="write the pages again that say what other files of the repository say first")
     sub.set_defaults(run=cmd_refresh)
+
+    sub = commands.add_parser("changelog", help=f"move what {lists.CHANGES} has into {lists.CHANGELOG}, for a new version")
+    sub.set_defaults(run=cmd_changelog)
 
     sub = commands.add_parser("newest", help="name the last record of a kind, or the run that it is of")
     sub.add_argument("kind", help="the kind, such as antt-suite")

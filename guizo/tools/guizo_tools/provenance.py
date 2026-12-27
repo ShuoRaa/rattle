@@ -26,6 +26,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
+from . import lists
+
 KINDS = frozenset({"added", "modified", "deleted"})
 _STATUS = {"A": "added", "M": "modified", "D": "deleted", "T": "modified"}
 # After a word, `(c)` is the argument of a call or of an attribute, as in `repr(C)`, and not the sign.
@@ -108,8 +110,8 @@ def parse_policy(document: object) -> tuple[Policy | None, list[str]]:
 
 def load_policy(path: Path) -> tuple[Policy | None, list[str]]:
     try:
-        document = tomllib.loads(path.read_text(encoding="utf-8"))
-    except (OSError, tomllib.TOMLDecodeError) as problem:
+        document = lists.read(path)
+    except (OSError, tomllib.TOMLDecodeError, lists.Unfit) as problem:
         return None, [f"{path.name}: {problem}"]
     return parse_policy(document)
 

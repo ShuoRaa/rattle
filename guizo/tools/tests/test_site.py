@@ -491,8 +491,8 @@ class Sources(unittest.TestCase):
     """What the site says of the faults and of the evidence, against what the repository declares and recorded."""
 
     def setUp(self) -> None:
-        self.listed = {name: tomllib.loads((SITE / name).read_text(encoding="utf-8")) for name in ("faults.toml", "evidence.toml")}
-        self.registry = tomllib.loads((ROOT / corrections.REGISTRY).read_text(encoding="utf-8"))
+        self.listed = {name: build.load(SITE / name) for name in ("faults.toml", "evidence.toml")}
+        self.registry = build.load(ROOT / corrections.REGISTRY)
         self.listed["corrections.toml"] = self.registry
         self.addCleanup(setattr, build, "load", build.load)
         own = build.load
@@ -654,7 +654,7 @@ class Programs(unittest.TestCase):
 
 class Changes(unittest.TestCase):
     def test_every_line_of_the_changelog_is_on_the_page(self) -> None:
-        text = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        text = changes.lists.changelog(ROOT)
         page = changes.page()
         self.assertEqual(page.count("<li>"), len(re.findall(r"^ *- ", text, re.M)))
         self.assertEqual(page.count("<article"), len(re.findall(r"^## ", text, re.M)))
