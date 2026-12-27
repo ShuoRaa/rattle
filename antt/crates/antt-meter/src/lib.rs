@@ -181,12 +181,14 @@ impl Group {
         let lately = (kept.as_deref().copied().flatten())
             .filter(|(_, at)| unused >= limit / 4 && at.elapsed() < a_while);
         let now = || {
+            let file = self.stat.as_ref()?;
             let mut stat = vec![0u8; 1 << 15];
-            let n = said(self.stat.as_ref()?, &mut stat)?;
+            let n = said(file, &mut stat)?;
             Some((given_up(&stat[..n], self.cached), Instant::now()))
         };
         let Some(given_up) = lately.or_else(now) else {
-            return least;
+            // Without statistics, count only the unused bytes below the group's limit.
+            return unused;
         };
         kept.iter_mut().for_each(|it| **it = Some(given_up));
         least.min(limit.saturating_sub(used.saturating_sub(given_up.0)))
