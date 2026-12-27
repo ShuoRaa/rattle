@@ -261,6 +261,16 @@ class Pages(unittest.TestCase):
         entries = [(attrs["id"], attrs["data-segment"]) for tag, attrs in self.pages["faults/index.html"].elements if tag == "article"]
         self.assertEqual(entries, [(it, listed[at // 5 * 5]) for at, it in enumerate(listed)])
 
+    def test_the_pictures_of_the_page_of_the_repository_are_on_the_site(self) -> None:
+        """They count the corrections, and are drawn again with each build."""
+        self.assertEqual({it.name: it.read_text(encoding="utf-8") for it in (self.output / "readme").iterdir()}, build.banner.pictures())
+
+    def test_the_page_of_the_evidence_says_how_large_each_trusted_part_is(self) -> None:
+        text = (self.output / "evidence/index.html").read_text(encoding="utf-8")
+        rows = re.findall(r'<tr><th scope="row">(.+?)</th><td>(Yes|No)</td><td>([\d,]+)</td><td>([\d,]+)</td></tr>', text)
+        parts, together = build.trusted_base.parts(ROOT)
+        self.assertEqual([(trusted == "Yes", files, lines) for _, trusted, files, lines in rows], [(it.trusted, f"{it.files:,}", f"{it.lines:,}") for it in [*parts, together]])
+
     def test_the_page_of_the_faults_lists_every_one(self) -> None:
         text = (self.output / "faults/index.html").read_text(encoding="utf-8")
         found = re.findall(r'<details class="names">\n<summary>(.*?)</summary>(.*?)</details>', text, re.S)

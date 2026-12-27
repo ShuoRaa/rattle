@@ -15,6 +15,7 @@ A page says what the repository says, and [build.py](build.py) stops when two so
 | The programs of the first page, their mistakes and what the compiler said | [demos.toml](demos.toml) names the function and the mistakes. The code is read from the tree, and the words of the compiler from the last record of the run | A mistake no longer applies to the function, or the last run did not refuse it with the words that its file asks for |
 | The page of the programs | The table of [guizo/programs](../programs/README.md), [programs.toml](programs.toml) for the groups, and [figures.toml](../registry/figures.toml) for the numbers | A program of the tree is in no group, or the mistakes of the groups are not all those of the last run |
 | The page of the changes | [CHANGELOG.md](../../CHANGELOG.md) | It has a line of a kind that the site does not know |
+| How large the part is that has to be right | The files that [trusted-base.toml](../registry/trusted-base.toml) names, whose lines are counted | A part has no file |
 | Every number that grows | [figures.toml](../registry/figures.toml), which says where each one is read | A page asks for a number that is not there |
 | What the two checkers print about the statement | [demo/ask.mjs](demo/ask.mjs), run in the same workflow | The base does not accept it, or the fork does not refuse it |
 | How far the checkers can be trusted in a browser | [checker/compare.mjs](checker/compare.mjs), run on the module that is published | An answer differs from that of the native checker of the same commit, or a false statement is accepted |
@@ -24,11 +25,13 @@ A page says what the repository says, and [build.py](build.py) stops when two so
 
 So a new correction is on the site as soon as the registry and a record of its tests have it, and the rattle grows by a segment with every fifth. A new record of a run changes what the site says of it. Nobody writes a number twice.
 
-The page of the repository, [.github/README.md](../../.github/README.md), speaks as the site does, and from the same sources. The site is built at every merge, but the forge shows that page as the tree has it. So it is written into the tree, from [pages/repository.txt](pages/repository.txt), with its pictures, the table of [STATUS.md](../docs/STATUS.md), the list of [FEATURES.md](../docs/FEATURES.md) from [features.toml](../registry/features.toml), and the numbers of the other pages of `guizo/docs`:
+The page of the repository, [.github/README.md](../../.github/README.md), speaks as the site does, and from the same sources. The site is built at every merge, but the forge shows that page as the tree has it. So it is written into the tree, from [pages/repository.txt](pages/repository.txt), with its pictures, the list of [FEATURES.md](../docs/FEATURES.md) from [features.toml](../registry/features.toml), and the numbers of the other pages of `guizo/docs`:
 
 ```bash
 python3 guizo/tools/run.py refresh
 ```
+
+A number that every correction changes does not go there. It stands on the site alone, and the pages of the tree lead to it, so that two corrections do not change the same line.
 
 [written.py](written.py) does it. `docs-check` runs on every change and fails when one of those files is not what this command writes.
 
