@@ -14,6 +14,7 @@ http:http:
 http2:http2:
 runtime:runtime::async.sh
 server:server:http,http2,runtime
+client:client:http,server
 files:files:http,server,datetime,no_panic
 ws:ws:http,compress
 db:db:

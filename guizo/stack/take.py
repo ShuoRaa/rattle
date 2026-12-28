@@ -31,10 +31,14 @@ SOURCES = (".rs", ".rt")
 COMMIT = "a0582d826dd6f805ca2345c12ac156852eceab3c"
 # The libraries that the origin wrote later than that, each with the commit that it was taken from.
 LATER = {"image": "f144776868b4908d77edc4db565615448bd2c98c", "orm": "36cabc6416eb132fd070071e7f00646da05bde2b"}
-# Files that stay in the origin. Two are for PostgreSQL, whose client signs in with cryptography and is not here. The
-# others are for JPEG: they follow the code of libjpeg and name no licence of it, so a person has to look first.
+# Files that stay in the origin. Two are for PostgreSQL, whose client signs in with cryptography and is not here.
+# Those of `image` are for JPEG: they follow the code of libjpeg and name no licence of it, so a person has to look first.
 LEFT_OUT = frozenset({"orm/src/backend/postgres.rs", "orm/src/tests/server.rs", "image/src/jpeg.rs",
-                      *(f"image/src/jpeg/{it}.rs" for it in ("color", "dct", "decode", "encode", "entropy", "meta", "tests"))})
+                      *(f"image/src/jpeg/{it}.rs" for it in ("color", "dct", "decode", "encode", "entropy", "meta", "tests")),
+                      # Of `client`: WebSocket, the pool of connections, cookies, and what tests TLS.
+                      *(f"client/src/{it}.rs" for it in ("cookie", "pool", "websocket", "tests/client_auth", "tests/cookie",
+                                                         "tests/pool", "tests/pooled_tls", "tests/secure", "tests/tls",
+                                                         "tests/websocket"))})
 # Libraries of crates.txt that are not from Open Rattle. guizo/stack/README.md says where each is from.
 OWN = frozenset({"normalization", "watch"})
 # Before a test that needs a panic to be caught, or the words that the test program of `rustc` knows.
@@ -128,6 +132,122 @@ EDITS: dict[str, tuple[str, list[tuple[str | tuple[str, str], str]]]] = {
              "        one_note(server);\n    }\n", ""),
             ("    if let Some(server) = &mut server {\n        is_as_before(server);\n"
              "        server.execute(\"DROP SCHEMA orm_dies CASCADE\", &[]).unwrap();\n    }\n", ""),
+        ],
+    ),
+    "client/src/lib.rs": (
+        "this note was added, and TLS, WebSocket, the pool of connections and the cookies left out",
+        [
+            (("//! `client`: an HTTP/1.1 client", "pub mod request;\n"),
+             "//! `client`: an HTTP/1.1 client over a plain `TcpStream`.\n"
+             "//!\n"
+             "//! There is no TLS here. `Request::new` refuses an `https://` URL, so what was\n"
+             "//! meant to be encrypted is never sent in the clear. `http://` is plain: anybody\n"
+             "//! on the way can read and change what goes and what comes back. Use it for\n"
+             "//! services on this machine or on a private network.\n"
+             "//!\n"
+             "//! Owns: `send`, which connects, writes one request and reads the answer,\n"
+             "//! and `open`, which gives the head and leaves the body to be read as it\n"
+             "//! arrives (a stream of events). Each uses one connection for one request,\n"
+             "//! with `Connection: close`. Redirects are not followed: where a 3xx answer\n"
+             "//! leads is for the caller to judge, and a client that follows blindly can be\n"
+             "//! sent to a place the caller never named.\n"
+             "//!\n"
+             "//! `send` sends a request that opts into `Expect: 100-continue` (RFC 9110\n"
+             "//! section 10.1.1, `Request::expect_continue`) in two parts: the head first,\n"
+             "//! then a wait for `100 Continue` with a short deadline (`CONTINUE_WAIT`,\n"
+             "//! never past the overall `Options.timeout`), then the body. A final status\n"
+             "//! instead of `100` is returned without the body being sent.\n"
+             "//!\n"
+             "//! What it decides is in modules without IO: `url` reads a URL, `request`\n"
+             "//! writes the request bytes, `response` reads the head and finds the end of\n"
+             "//! the body; chunks are decoded by `http::chunked`.\n"
+             "//!\n"
+             "//! What it keeps, tested in `tests.rs`: the answer is the same whether bytes\n"
+             "//! arrive all at once or one at a time; a body that ends early is an error,\n"
+             "//! never a short answer; the head and the fields have a limit; the error tells\n"
+             "//! a bad URL, a bad request, no connection, a timeout, a malformed answer and\n"
+             "//! an answer that is too large apart. For `send`, the body has a limit too, and\n"
+             "//! one deadline covers the whole exchange: looking up the host, connecting,\n"
+             "//! writing and reading. `open` is for an answer of any length: the deadline\n"
+             "//! covers it up to the head, then each read of the body waits at most that\n"
+             "//! long, and `max_body` refuses only a `Content-Length` above it.\n"
+             "\n"),
+            ("pub mod websocket;\n", ""),
+            ("use std::sync::Arc;\n", ""),
+            ("use tls::client::{ClientConfig, ServerName};\nuse tls::stream::TlsStream;\nuse x509::trust::RootVerifier;\n\n"
+             "pub use x509::trust::Roots;\n\n", "\n"),
+            (("    /// The certificates to trust for `https://`", "}\n\nimpl Default for Options"), ""),
+            ("max_body: 10 * 1024 * 1024, tls: None }", "max_body: 10 * 1024 * 1024 }"),
+            (("    /// The TLS handshake or channel failed", "}\n\nconst BODY_ENDED"), ""),
+            (" | Error::Tls(tls::stream::Error::Truncated))", ")"),
+            ("    // (a secure connection says goodbye with a `close_notify` when it is dropped here)\n", ""),
+            ("        Conn::set_deadline(self, deadline);\n", "        self.deadline = deadline;\n"),
+            (("/// One connection of this client, plain or secured", "/// Connects to the host of `url` by `deadline`, trying each address."),
+             "/// One connection of this client: what an exchange reads and writes.\n"
+             "type Conn = Within;\n\n"
+             "/// Connects to the host of `url` by `deadline`. `Request::new` lets no `https://` URL come this far.\n"
+             "fn dial(url: &Url, _options: &Options, deadline: Instant) -> Result<Conn, Error> {\n"
+             "    Ok(Within { stream: connect(url, deadline)?, deadline })\n"
+             "}\n\n"),
+            (("/// Says what an `io::Error` of a connection means.", "trait Explain {"),
+             "/// Says what an `io::Error` of a connection means.\n"),
+            (("impl Explain for TlsStream<TcpStream> {", "/// A reader that nothing is known about"), ""),
+            (("fn connect_failure(", "/// Reads more from `stream` onto `buf`"), ""),
+            ("pub(crate) struct Answered {", "#[allow(dead_code)] // The pool of the origin, which is not here, reads the last three.\npub(crate) struct Answered {"),
+        ],
+    ),
+    "client/src/request.rs": (
+        "this note was added, and `Request::new` refuses an `https://` URL",
+        [
+            ("        Ok(Request { method: method.to_string(), url: Url::parse(url)?, headers: Vec::new(), body: Vec::new(), expect_continue: false })\n",
+             "        let url = Url::parse(url)?;\n"
+             "        if url.secure {\n"
+             "            return Err(Error::BadUrl(\"https:// is refused: this client has no TLS, and sends nothing in the clear in its place\"));\n"
+             "        }\n"
+             "        Ok(Request { method: method.to_string(), url, headers: Vec::new(), body: Vec::new(), expect_continue: false })\n"),
+        ],
+    ),
+    "client/src/tests.rs": (
+        "this note was added, the tests of what is not here left out, one changed for `https://`, three added and comments for leak-scan",
+        [
+            ("    // An https URL is read; whether it may be used depends on `Options.tls` (see `tests/tls.rs`).\n"
+             "    assert!(Request::new(\"GET\", \"https://h/\").is_ok());\n",
+             "    // `Url` reads an https URL, and no request is made for one.\n"
+             "    assert!(matches!(Request::new(\"GET\", \"https://h/\"), Err(Error::BadUrl(_))));\n"),
+            (("mod secure;\n", "mod expect100;\n"),
+             "// The Guizo project added these three.\n\n"
+             "#[test]\n"
+             "fn a_request_for_an_https_url_cannot_be_made() {\n"
+             "    for text in [\"https://127.0.0.1/\", \"HTTPS://localhost:80/x\", \"hTtPs://[::1]:8080/\"] {\n"
+             "        let error = Request::new(\"GET\", text).unwrap_err();\n"
+             "        assert!(matches!(error, Error::BadUrl(why) if why.contains(\"no TLS\")), \"{text}: {error:?}\");\n"
+             "    }\n"
+             "}\n\n"
+             "#[test]\n"
+             "fn a_redirect_to_https_is_given_to_the_caller_and_cannot_be_followed() {\n"
+             "    let script = b\"HTTP/1.1 301 Moved\\r\\nLocation: https://h/\\r\\nContent-Length: 0\\r\\n\\r\\n\";\n"
+             "    let (address, thread) = peer(script.to_vec(), usize::MAX);\n"
+             "    let answer = send(&get(&format!(\"http://{address}/\")), &options()).unwrap();\n"
+             "    thread.join().unwrap();\n"
+             "    assert_eq!(answer.status, 301);\n"
+             "    let to = answer.header(\"location\").unwrap();\n"
+             "    assert!(matches!(Request::new(\"GET\", to), Err(Error::BadUrl(_))));\n"
+             "}\n\n"
+             "#[test]\n"
+             "fn a_bare_line_break_in_a_field_of_an_answer_is_refused() {\n"
+             "    for field in [\"X: a\\rSet-Cookie: b\", \"X: a\\nSet-Cookie: b\", \"X\\r: a\", \"X: a\\r\"] {\n"
+             "        let wire = format!(\"HTTP/1.1 200 OK\\r\\n{field}\\r\\nContent-Length: 0\\r\\n\\r\\n\");\n"
+             "        let answer = read(\"GET\", wire.as_bytes(), &options());\n"
+             "        assert!(matches!(answer, Err(Error::Malformed(_))), \"{field:?}\");\n"
+             "    }\n"
+             "}\n\n"),
+            ("mod cookie;\nmod websocket;\nmod pool;\nmod pooled_tls;\n", ""),
+            ('"http://192.168.0.1/", "http://0.0.0.0/", "http://[::]/", "http://[::ffff:192.0.2.1]/"] {\n',  # leakscan:allow private-ipv4
+             '"http://192.168.0.1/", "http://0.0.0.0/", "http://[::]/", "http://[::ffff:192.0.2.1]/"] { // leakscan:allow private-ipv4\n'),  # leakscan:allow private-ipv4
+            ('        "http://example.com@evil.test/",\n',  # leakscan:allow email
+             '        "http://example.com@evil.test/", // leakscan:allow email\n'),  # leakscan:allow email
+            ('"http://example.com@evil.test/"] {\n',  # leakscan:allow email
+             '"http://example.com@evil.test/"] { // leakscan:allow email\n'),  # leakscan:allow email
         ],
     ),
 }
