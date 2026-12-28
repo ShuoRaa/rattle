@@ -14,7 +14,7 @@ paths = [
   "antt/mathlib/tools/translate/src/run.rs",
 ]
 kind = "modified"
-reason = "The corrections of Onyx Box to the check of Mathlib, from OnyxBoxApp/rattle (https://github.com/OnyxBoxApp/rattle): commits 7a131e890f541eb2831f0d63a08083577d73f2d5, 4a93d09cdc031a221fcb7dc1a9e9b0d0e052bd61 (with the two that correct its tests), 081c2fb9f68c4e6bf01e38c64be9cdfeeb18035d and d23666f0537efaa2a6c3a67dba9e9b2e0e48ac90. The check passed false theorems: a name of a project could take the meaning of Mathlib's, a theorem over Sort u was not asked for in Prop, and the translator trusted tables that the project writes. No workflow of Guizo builds the translator or runs Lean, so its Rust, C, Lean and tests have not been built or run here. guizo/tools/tests/test_mathlib_check.py runs check.py alone, on drafts of its own."
+reason = "The corrections of Onyx Box to the check of Mathlib, from OnyxBoxApp/rattle (https://github.com/OnyxBoxApp/rattle): commits 7a131e890f541eb2831f0d63a08083577d73f2d5, 4a93d09cdc031a221fcb7dc1a9e9b0d0e052bd61 (with the two that correct its tests), 081c2fb9f68c4e6bf01e38c64be9cdfeeb18035d and d23666f0537efaa2a6c3a67dba9e9b2e0e48ac90. The check passed false theorems: a name of a project could take the meaning of Mathlib's, a theorem over Sort u was not asked for in Prop, and the translator trusted tables that the project writes. The workflow mathlib-tools compiles the translator and runs its tests with Lean, without Mathlib, so the targets of run.sh that need Mathlib are not run here. guizo/tools/tests/test_mathlib_check.py runs check.py alone, on drafts of its own."
 
 [[divergence]]
 paths = [
@@ -38,4 +38,9 @@ paths = [
   "antt/mathlib/tools/translate/tests/test_meaning.py",
 ]
 kind = "added"
-reason = "The corrections of Onyx Box to the check of Mathlib, from OnyxBoxApp/rattle (https://github.com/OnyxBoxApp/rattle): commits 7a131e890f541eb2831f0d63a08083577d73f2d5, 4a93d09cdc031a221fcb7dc1a9e9b0d0e052bd61 (with the two that correct its tests), 081c2fb9f68c4e6bf01e38c64be9cdfeeb18035d and d23666f0537efaa2a6c3a67dba9e9b2e0e48ac90. The check passed false theorems: a name of a project could take the meaning of Mathlib's, a theorem over Sort u was not asked for in Prop, and the translator trusted tables that the project writes. No workflow of Guizo builds the translator or runs Lean, so its Rust, C, Lean and tests have not been built or run here. guizo/tools/tests/test_mathlib_check.py runs check.py alone, on drafts of its own."
+reason = "The corrections of Onyx Box to the check of Mathlib, from OnyxBoxApp/rattle (https://github.com/OnyxBoxApp/rattle): commits 7a131e890f541eb2831f0d63a08083577d73f2d5, 4a93d09cdc031a221fcb7dc1a9e9b0d0e052bd61 (with the two that correct its tests), 081c2fb9f68c4e6bf01e38c64be9cdfeeb18035d and d23666f0537efaa2a6c3a67dba9e9b2e0e48ac90. The check passed false theorems: a name of a project could take the meaning of Mathlib's, a theorem over Sort u was not asked for in Prop, and the translator trusted tables that the project writes. The workflow mathlib-tools compiles the translator and runs its tests with Lean, without Mathlib, so the targets of run.sh that need Mathlib are not run here. guizo/tools/tests/test_mathlib_check.py runs check.py alone, on drafts of its own."
+
+[[divergence]]
+path = "antt/mathlib/tools/translate/README.md"
+kind = "modified"
+reason = "The corrections of Onyx Box to the check of Mathlib, from OnyxBoxApp/rattle: a section on the marks of base/MARKS.tsv, written by the fork."
