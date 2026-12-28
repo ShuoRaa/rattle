@@ -3,6 +3,7 @@
 # those that use it. guizo/ci/stack.sh, build.sh, record.py and take.py read this.
 no-panic:no_panic:
 normalization:normalization:
+watch:watch:
 datetime:datetime:
 json:json:
 csv:csv:

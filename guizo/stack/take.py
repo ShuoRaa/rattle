@@ -36,7 +36,7 @@ LATER = {"image": "f144776868b4908d77edc4db565615448bd2c98c", "orm": "36cabc6416
 LEFT_OUT = frozenset({"orm/src/backend/postgres.rs", "orm/src/tests/server.rs", "image/src/jpeg.rs",
                       *(f"image/src/jpeg/{it}.rs" for it in ("color", "dct", "decode", "encode", "entropy", "meta", "tests"))})
 # Libraries of crates.txt that are not from Open Rattle. guizo/stack/README.md says where each is from.
-OWN = frozenset({"normalization"})
+OWN = frozenset({"normalization", "watch"})
 # Before a test that needs a panic to be caught, or the words that the test program of `rustc` knows.
 ONLY_RUSTC = '#[cfg(panic = "unwind")]\n'
 # FILE: what the note says of the change, and the pairs of the text of the origin, which stands there once, and ours.
