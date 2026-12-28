@@ -1433,6 +1433,17 @@ note = "HTTP/1.1 and HTTP/2, without TLS. A function that panics ends the whole 
 
 [[feature]]
 area = "programs"
+name = "An HTTP client"
+state = "partly"
+origin = "client"
+run = "stack"
+test = "client::tests::the_client_talks_to_the_stack_server"
+file = "guizo/stack/client/src/lib.rs"
+shows = "an HTTP/1.1 client over a plain `TcpStream`"
+note = "HTTP/1.1 only. There is no TLS, so an address that starts with https is refused. Tested, not proved."
+
+[[feature]]
+area = "programs"
 name = "A web framework"
 state = "not yet"
 absent = ["guizo/stack/app"]
