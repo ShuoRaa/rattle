@@ -216,7 +216,7 @@ reason = "Corrections E291 and 223 of guizo/registry/corrections.toml: `a_file_o
 [[divergence]]
 path = "antt/crates/antt-elab/src/session/tree.rs"
 kind = "modified"
-reason = "Correction E291 of guizo/registry/corrections.toml: a module that may stand where the system cannot look counts as there, so nothing else takes its place. Correction 1517 of guizo/registry/corrections.toml: a refusal quotes nothing of a text that a symbolic link leads to. Correction E291-unreadable of guizo/registry/corrections.toml: a mount over a name in a module that does not parse is refused."
+reason = "Correction E291 of guizo/registry/corrections.toml: a module that may stand where the system cannot look counts as there, so nothing else takes its place. Correction 1517 of guizo/registry/corrections.toml: a refusal quotes nothing of a text that a symbolic link leads to. Correction e291-unreadable of guizo/registry/corrections.toml: a mount over a name in a module that does not parse is refused."
 
 [[divergence]]
 path = "antt/crates/antt/tests/cli_interface.rs"

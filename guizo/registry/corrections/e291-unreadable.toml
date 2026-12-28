@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 [[correction]]
-id = "E291-unreadable"
+id = "e291-unreadable"
 fault = "A part of fault E291 of upstream's record (antt/docs/soundness-record.md:726): a library was mounted over a block of a module whose body does not parse."
 unsound = true
 title = "A block that was not seen"
