@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: see guizo/registry/policy/path-orders.toml.
 
 //! Equality between two forms of text, and the order of two forms of an `OsStr` or a path. `==` needs these
 //! only for two `Cow`s, and for the elements of lists.

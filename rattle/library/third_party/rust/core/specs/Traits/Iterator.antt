@@ -1,4 +1,5 @@
 -- Modified by Anthropic, 2026-12-14
+-- Modified by the Guizo project: see guizo/registry/policy/next-if-map.toml.
 
 -- What an iterator yields. `steps` is an impl's `next_gives` or `next_back_gives`.
 -- The sections on several calls and on a list that is left are adapted from the earlier Rattle's core.

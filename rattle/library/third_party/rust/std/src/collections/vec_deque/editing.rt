@@ -1,4 +1,5 @@
 // Modified by Anthropic, 2026-12-14
+// Modified by the Guizo project: see guizo/registry/policy/lending-pushes.toml.
 
 //! The methods that move elements. Each moves those on the shorter side.
 

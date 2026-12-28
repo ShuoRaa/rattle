@@ -1,4 +1,5 @@
 // Modified by Anthropic, 2026-12-14
+// Modified by the Guizo project: see guizo/registry/policy/next-if-map.toml.
 
 //! Adapters that yield the same items, but change when or from which end.
 

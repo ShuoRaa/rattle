@@ -1,5 +1,6 @@
 -- Copyright 2026 Anthropic PBC
 -- SPDX-License-Identifier: Apache-2.0
+-- Modified by the Guizo project: see guizo/registry/policy/ref-mut-filter-map.toml.
 
 -- The guards' `map` and `filter_map`, which lend the value for as long as their atom lives.
 from RattleGenerated.Prelude use ThisTarget

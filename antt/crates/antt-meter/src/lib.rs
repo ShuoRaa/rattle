@@ -1,6 +1,8 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: correction unread-statistics of guizo/registry/corrections.toml.
 
+// Modified by the Guizo project: correction long-groups-line of guizo/registry/corrections.toml.
 //! One limit on what the PROCESS holds. antt's own limits count what a task
 //! counts for itself: steps, the bytes of its values. What the elaborator's tables, the scope checker,
 //! the formatter and the allocator hold beside that, nothing counted, so a small text could take all

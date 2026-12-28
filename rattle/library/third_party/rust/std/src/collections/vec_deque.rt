@@ -1,4 +1,5 @@
 // Modified by Anthropic, 2026-12-14
+// Modified by the Guizo project: see guizo/registry/policy/lending-pushes.toml.
 
 //! A queue. A contract sees the list of its elements, from the front.
 
