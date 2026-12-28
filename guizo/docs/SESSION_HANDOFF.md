@@ -2,7 +2,7 @@
 
 For whoever picks the work up next, person or agent. It says where things stand and what to do first. [STATUS.md](STATUS.md) is the source of truth for the state. This page is the short path into it.
 
-Last update: 2026-12-24. Dates and times are UTC.
+Last update: 2026-12-27. Dates and times are UTC.
 
 ## Where things stand
 
@@ -88,6 +88,7 @@ To record a job of `antt-recheck`, take its log with `gh run view --job JOB_ID -
 
 ## Things that will bite you
 
+- The preview skips the first page’s retry test. To run it, use the [site build with both checkers](../site/README.md#building-it). The [browser test](../site/test/e2e.mjs) makes the first worker fail once, then asks both checkers again (VERIFIED).
 - On Windows, 1,281 symbolic links become files of text unless git may make links: clone with `git clone -c core.symlinks=true`, in the developer mode of Windows or as an administrator. `python guizo/tools/run.py checkout-check` says whether a checkout is whole. Use Linux for anything that builds or checks a proof.
 - A partial checkout that is meant to check a proof needs `antt/lib` and the five folders `antt/third_party/*/lib` that its symbolic links point into: `batteries`, `cubical`, `lean4`, `mathlib` and `redtt`.
 - A commit from before correction 42 has four paths that Windows refuses. On Windows, a work tree of such a commit can start with them staged as deleted. Take them out of the index before the first commit. The provenance guard reports them.

@@ -37,21 +37,21 @@ One hole is left. When `run_with_limit` itself gets a signal, it ends, and the c
 
 ## What is proved
 
-| In the contract | In words |
-|---|---|
-| `result ≡ rules.next limits ended sent now` | What comes next is what [Rules.antt](specs/Rules.antt) says, for every two times, every moment and everything that was sent so far. |
-| `asks_after_the_limit`, `forces_after_the_grace` | It says to ask the command to end only when the limit is up, nothing was sent yet and nobody has waited for it. It says to end it only when it was asked before and the time in between has passed. |
-| `finishes_after_the_child`, `waits_for_a_child` | It says to finish only when it is known how the command ended, and to wait only while that is not known. |
-| `result ≡ rules.status sent end`, `rules.not_started error`, `rules.end_of word` | The status is the one of the table above, and the word of `waitpid` is read as its manual page says. |
-| `result ≡ rules.request arguments.now` | The arguments mean what the rules make of them. A word that is no time, a time of 0 and a missing command are refused. |
-| `#![total]` | Every function of the library ends, and none panics. It may abort when memory runs out. |
-| `still_runs`, on `signal` in [child.rt](../run_with_limit/src/child.rt) | A signal goes to the child only while the last answer of `waitpid` that the program noted was 0. That is what it says of a child that still runs. |
-| `specs.Reads`, on `look` | How long the child has run is what Linux said when it was asked for the time just then, in milliseconds, less what was noted at the start. |
-| `specs.MaySend`, on the same function | `SIGTERM`, and the `SIGCONT` after it, go out once the limit is up and nothing was sent. `SIGKILL` goes out only after them, and after the time in between. No other signal goes out. |
-| `child <ℤ pos 0 -ℤ pos 1`, on `kill` | Each signal goes to one group of processes, and never to -1, which stands for all that the user has. |
-| `waited_for`, on `finish` | It gives the status of the rules, and only for a child that was waited for. A `Child` can't be dropped, and no other function takes one away, so there is no other way out. |
-| `specs.IsExpected`, on `main` | What the program itself asks of Linux is this and nothing else: it opens the file that `--alone` names, takes its lock, reads the clock, watches a process, waits, and writes to standard error. It opens no other file, and none when `--alone` is not there. This holds at every moment. |
-| `#![never_panics]` | It never panics. It may abort when memory runs out. |
+<!-- A list, because a table of these cells is wider than a phone. Each item starts with: In the contract. -->
+
+- **`result ≡ rules.next limits ended sent now`**<br>What comes next is what [Rules.antt](specs/Rules.antt) says, for every two times, every moment and everything that was sent so far.
+- **`asks_after_the_limit`, `forces_after_the_grace`**<br>It says to ask the command to end only when the limit is up, nothing was sent yet and nobody has waited for it. It says to end it only when it was asked before and the time in between has passed.
+- **`finishes_after_the_child`, `waits_for_a_child`**<br>It says to finish only when it is known how the command ended, and to wait only while that is not known.
+- **`result ≡ rules.status sent end`, `rules.not_started error`, `rules.end_of word`**<br>The status is the one of the table above, and the word of `waitpid` is read as its manual page says.
+- **`result ≡ rules.request arguments.now`**<br>The arguments mean what the rules make of them. A word that is no time, a time of 0 and a missing command are refused.
+- **`#![total]`**<br>Every function of the library ends, and none panics. It may abort when memory runs out.
+- **`still_runs`, on `signal` in [child.rt](../run_with_limit/src/child.rt)**<br>A signal goes to the child only while the last answer of `waitpid` that the program noted was 0. That is what it says of a child that still runs.
+- **`specs.Reads`, on `look`**<br>How long the child has run is what Linux said when it was asked for the time just then, in milliseconds, less what was noted at the start.
+- **`specs.MaySend`, on the same function**<br>`SIGTERM`, and the `SIGCONT` after it, go out once the limit is up and nothing was sent. `SIGKILL` goes out only after them, and after the time in between. No other signal goes out.
+- **`child <ℤ pos 0 -ℤ pos 1`, on `kill`**<br>Each signal goes to one group of processes, and never to -1, which stands for all that the user has.
+- **`waited_for`, on `finish`**<br>It gives the status of the rules, and only for a child that was waited for. A `Child` can't be dropped, and no other function takes one away, so there is no other way out.
+- **`specs.IsExpected`, on `main`**<br>What the program itself asks of Linux is this and nothing else: it opens the file that `--alone` names, takes its lock, reads the clock, watches a process, waits, and writes to standard error. It opens no other file, and none when `--alone` is not there. This holds at every moment.
+- **`#![never_panics]`**<br>It never panics. It may abort when memory runs out.
 
 ## The axioms
 

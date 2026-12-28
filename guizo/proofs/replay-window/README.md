@@ -6,14 +6,14 @@ It is a model. It has no input, no output and no code that runs. Nothing in the 
 
 ## State
 
-| What | State | Label |
-|---|---|---|
-| Statement and proof | [src/Lib.antt](src/Lib.antt), 47 declarations, no hole, no axiom | VERIFIED |
-| Accepted by a checker restored from the cache | [Run 50681585201](https://github.com/cfigueiroa/guizo/actions/runs/50681585201): 47 declarations admitted, 0 rejected, 0 with holes. The checker had been built from the same sources by an earlier run. | MEASURED, 2026-12-20 |
-| Accepted by a checker built from source in the same run | [Run 50681582448](https://github.com/cfigueiroa/guizo/actions/runs/50681582448) built the checker and then checked the proof with it: 47 declarations admitted, 0 rejected, 0 with holes. By the project's definition the statements are FORMALLY PROVEN, about the model. [VERIFICATION.md](../../docs/VERIFICATION.md#the-evidence) keeps the record. | MEASURED, 2026-12-20 |
-| A false twin is refused for the right reason | [false-twin](false-twin/src/Lib.antt), refused in the same step of both runs above, with a type mismatch that names its statement | MEASURED, 2026-12-20 |
-| Broken versions of the model are refused | [Eight](#the-broken-versions), each for the reason its file names, in [run 50741560487](https://github.com/cfigueiroa/guizo/actions/runs/50741560487), which built the checker from source, and before it in [run 50740726708](https://github.com/cfigueiroa/guizo/actions/runs/50740726708) with a checker restored from the cache. Every run of `antt-build` tries them. | MEASURED, 2026-12-21 |
-| Review of the statements | By their author, and on 2026-12-21 by [a second reader](#the-second-reading) that tried to refute them: an AI agent of the same kind as the author, which wrote none of them. It found no false statement. No person has read them, and no agent of another kind. | VERIFIED |
+<!-- A list, because a table of these cells is wider than a phone. Each item starts with: What. -->
+
+- **Statement and proof**<br>**State:** [src/Lib.antt](src/Lib.antt), 47 declarations, no hole, no axiom<br>**Label:** VERIFIED
+- **Accepted by a checker restored from the cache**<br>**State:** [Run 50681585201](https://github.com/cfigueiroa/guizo/actions/runs/50681585201): 47 declarations admitted, 0 rejected, 0 with holes. The checker had been built from the same sources by an earlier run.<br>**Label:** MEASURED, 2026-12-20
+- **Accepted by a checker built from source in the same run**<br>**State:** [Run 50681582448](https://github.com/cfigueiroa/guizo/actions/runs/50681582448) built the checker and then checked the proof with it: 47 declarations admitted, 0 rejected, 0 with holes. By the project's definition the statements are FORMALLY PROVEN, about the model. [VERIFICATION.md](../../docs/VERIFICATION.md#the-evidence) keeps the record.<br>**Label:** MEASURED, 2026-12-20
+- **A false twin is refused for the right reason**<br>**State:** [false-twin](false-twin/src/Lib.antt), refused in the same step of both runs above, with a type mismatch that names its statement<br>**Label:** MEASURED, 2026-12-20
+- **Broken versions of the model are refused**<br>**State:** [Eight](#the-broken-versions), each for the reason its file names, in [run 50741560487](https://github.com/cfigueiroa/guizo/actions/runs/50741560487), which built the checker from source, and before it in [run 50740726708](https://github.com/cfigueiroa/guizo/actions/runs/50740726708) with a checker restored from the cache. Every run of `antt-build` tries them.<br>**Label:** MEASURED, 2026-12-21
+- **Review of the statements**<br>**State:** By their author, and on 2026-12-21 by [a second reader](#the-second-reading) that tried to refute them: an AI agent of the same kind as the author, which wrote none of them. It found no false statement. No person has read them, and no agent of another kind.<br>**Label:** VERIFIED
 
 ## The model
 
@@ -39,13 +39,13 @@ The ideal receiver is the specification. It keeps the list of every counter that
 
 ## What is proved
 
-| | Name | In words | Holds for |
-|---|---|---|---|
-| A | `once` | Right after a counter was offered, it is refused, whether it had been accepted or not. | Every window, also one that no sequence of counters reaches. |
-| B | `stays`, `stays_all` | A counter that is refused stays refused after any other counters are offered. | Every window. |
-| A and B | `never_twice` | A counter that was offered is never accepted again, whatever arrives later. | Every window. |
-| C | `exact` | After any counters were offered to both, the window answers every counter as the ideal receiver does. | Windows reached from `fresh`. |
-| D | `bounded` | Two windows with the same `top` and the same bits at the distances 0 to `W` give the same answers after any counters. | Every pair of such windows. |
+<!-- A list, because a table of these cells is wider than a phone. -->
+
+- **A**<br>**Name:** `once`<br>**In words:** Right after a counter was offered, it is refused, whether it had been accepted or not.<br>**Holds for:** Every window, also one that no sequence of counters reaches.
+- **B**<br>**Name:** `stays`, `stays_all`<br>**In words:** A counter that is refused stays refused after any other counters are offered.<br>**Holds for:** Every window.
+- **A and B**<br>**Name:** `never_twice`<br>**In words:** A counter that was offered is never accepted again, whatever arrives later.<br>**Holds for:** Every window.
+- **C**<br>**Name:** `exact`<br>**In words:** After any counters were offered to both, the window answers every counter as the ideal receiver does.<br>**Holds for:** Windows reached from `fresh`.
+- **D**<br>**Name:** `bounded`<br>**In words:** Two windows with the same `top` and the same bits at the distances 0 to `W` give the same answers after any counters.<br>**Holds for:** Every pair of such windows.
 
 The four are needed together. A and B alone also hold for a window that refuses every counter, and for a window that never forgets a counter. C rules out the first: the ideal receiver accepts a new counter that is near enough. D rules out the need for the second: `top` and `W + 1` bits are all the memory that the answers depend on.
 

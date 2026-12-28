@@ -4,10 +4,10 @@ Guizo follows other projects on purpose and continuously. The list is [registry/
 
 ## The two priority upstreams
 
-| Upstream | Role | How it is followed |
-|---|---|---|
-| Rattle, `anthropics/rattle` | The base of the fork. | Branch `upstream-main` mirrors its `main` and only moves forward. The tag `rattle-base-3237c149` marks the commit the fork started from. `upstream-watch` fails the day its head moves. |
-| Rust, `rust-lang/rust` and the repositories around it | The language Rattle is a dialect of. | Releases, accepted RFCs and work on MIR, the borrow checker and the formal models are reviewed for changes that Guizo should adopt, adapt or decline. |
+<!-- A list, because a table of these cells is wider than a phone. Each item starts with: Upstream. -->
+
+- **Rattle, `anthropics/rattle`**<br>**Role:** The base of the fork.<br>**How it is followed:** Branch `upstream-main` mirrors its `main` and only moves forward. The tag `rattle-base-3237c149` marks the commit the fork started from. `upstream-watch` fails the day its head moves.
+- **Rust, `rust-lang/rust` and the repositories around it**<br>**Role:** The language Rattle is a dialect of.<br>**How it is followed:** Releases, accepted RFCs and work on MIR, the borrow checker and the formal models are reviewed for changes that Guizo should adopt, adapt or decline.
 
 ## Fields of the registry
 

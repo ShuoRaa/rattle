@@ -173,7 +173,7 @@ class FiguresTest(unittest.TestCase):
         root = Path(__file__).resolve().parents[3]
         page = (root / "guizo/docs/KNOWN_LIMITATIONS.md").read_text(encoding="utf-8")
         [row] = [line for line in page.splitlines() if "ways to a false statement that upstream's record lists are open here" in line]
-        named = re.findall(r"\b[A-Z]\d+\b", row.split("|")[1])
+        named = re.findall(r"\b[A-Z]\d+\b", row.split("<br>")[0])
         self.assertEqual(sorted(named), sorted(corrections.open_ways(root)))
 
 

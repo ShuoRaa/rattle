@@ -2,14 +2,14 @@
 
 Guizo is a fork of [Rattle](../README.md). Read this page before changing anything, then the page that matches your task.
 
-| To do | Read |
-|---|---|
-| Understand what the project is and what it may never do | [docs/PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md) |
-| See what exists, what was measured and what is blocked | [docs/STATUS.md](docs/STATUS.md) |
-| Continue the work of the last session | [docs/SESSION_HANDOFF.md](docs/SESSION_HANDOFF.md) |
-| Write Rattle or AnTT | The two skills named in [the root instructions](../AGENTS.md) |
-| Change an upstream file | [docs/DIVERGENCES.md](docs/DIVERGENCES.md) |
-| Take code from another project | [docs/PORTING_POLICY.md](docs/PORTING_POLICY.md) and [docs/LICENSE_POLICY.md](docs/LICENSE_POLICY.md) |
+<!-- A list, because a table of these cells is wider than a phone. Each item starts with: To do. -->
+
+- **Understand what the project is and what it may never do**<br>[docs/PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md)
+- **See what exists, what was measured and what is blocked**<br>[docs/STATUS.md](docs/STATUS.md)
+- **Continue the work of the last session**<br>[docs/SESSION_HANDOFF.md](docs/SESSION_HANDOFF.md)
+- **Write Rattle or AnTT**<br>The two skills named in [the root instructions](../AGENTS.md)
+- **Change an upstream file**<br>[docs/DIVERGENCES.md](docs/DIVERGENCES.md)
+- **Take code from another project**<br>[docs/PORTING_POLICY.md](docs/PORTING_POLICY.md) and [docs/LICENSE_POLICY.md](docs/LICENSE_POLICY.md)
 
 ## Rules
 

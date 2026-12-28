@@ -243,14 +243,14 @@ ride v0.1.0 (/work/ride)
 
 ## What was left out
 
-| What | Why |
-|---|---|
-| `cargo-rattle.cmd` and `windows/launcher.rs` | There is no compiler of Guizo for Windows |
-| `GUIDE.md` | It is about the package index of Open Rattle |
-| `README.md` | This page takes its place |
-| `tests/test_index_round_trip.py` | It asks the validator of that index, which is not here |
-| The class `Package` of `tests/test_real_compiler.py` | It is about how Open Rattle packs its compiler. [`try.sh`](../toolchain/try.sh) asks that of the toolchain of Guizo |
-| Two tests, in `test_publish.py` and `test_search.py` | They say which index is asked by default, and here there is none |
+<!-- A list, because a table of these cells is wider than a phone. Each item starts with: What. -->
+
+- **`cargo-rattle.cmd` and `windows/launcher.rs`**<br>There is no compiler of Guizo for Windows
+- **`GUIDE.md`**<br>It is about the package index of Open Rattle
+- **`README.md`**<br>This page takes its place
+- **`tests/test_index_round_trip.py`**<br>It asks the validator of that index, which is not here
+- **The class `Package` of `tests/test_real_compiler.py`**<br>It is about how Open Rattle packs its compiler. [`try.sh`](../toolchain/try.sh) asks that of the toolchain of Guizo
+- **Two tests, in `test_publish.py` and `test_search.py`**<br>They say which index is asked by default, and here there is none
 
 The tests for Windows came along, and the run skips them. The files in `tests/fixtures`, and `tests/resolver.json`, came as they were and have no note, because they are data.
 
