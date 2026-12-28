@@ -216,7 +216,7 @@ reason = "Corrections E291 and 223 of guizo/registry/corrections.toml: `a_file_o
 [[divergence]]
 path = "antt/crates/antt-elab/src/session/tree.rs"
 kind = "modified"
-reason = "Correction E291 of guizo/registry/corrections.toml: a module that may stand where the system cannot look counts as there, so nothing else takes its place. Correction 1517 of guizo/registry/corrections.toml: a refusal quotes nothing of a text that a symbolic link leads to."
+reason = "Correction E291 of guizo/registry/corrections.toml: a module that may stand where the system cannot look counts as there, so nothing else takes its place. Correction 1517 of guizo/registry/corrections.toml: a refusal quotes nothing of a text that a symbolic link leads to. Correction e291-unreadable of guizo/registry/corrections.toml: a mount over a name in a module that does not parse is refused."
 
 [[divergence]]
 path = "antt/crates/antt/tests/cli_interface.rs"
@@ -803,10 +803,14 @@ reason = "Correction constant-patterns of guizo/registry/corrections.toml: its t
 [[divergence]]
 paths = [
   "rattle/compiler/elaborate/src/walk.rt",
-  "rattle/compiler/elaborate/src/walk/calls.rt",
 ]
 kind = "modified"
 reason = "Correction transmuted-signatures of guizo/registry/corrections.toml: a `transmute` is refused that changes how a call passes a struct."
+
+[[divergence]]
+path = "rattle/compiler/elaborate/src/walk/calls.rt"
+kind = "modified"
+reason = "Correction transmuted-signatures of guizo/registry/corrections.toml: a `transmute` is refused that changes how a call passes a struct. Correction lent-closure-arguments of guizo/registry/corrections.toml: the arguments of a closure are lent as those of a function are."
 
 [[divergence]]
 paths = [
@@ -923,11 +927,9 @@ kind = "modified"
 reason = "Correction lossy-casts of guizo/registry/corrections.toml: `as` keeps the low bits in a build that makes no proof."
 
 [[divergence]]
-paths = [
-  "rattle/bazel/proofs.bzl",
-]
+path = "rattle/bazel/proofs.bzl"
 kind = "modified"
-reason = "Correction lossy-casts of guizo/registry/corrections.toml: `as` keeps the low bits in a build that makes no proof. Correction untyped-theorems of guizo/registry/corrections.toml: the theorem of a library asks for `--then-typing`."
+reason = "Correction lossy-casts of guizo/registry/corrections.toml: `as` keeps the low bits in a build that makes no proof. Correction untyped-theorems of guizo/registry/corrections.toml: the theorem of a library asks for `--then-typing`. Correction one-equals of guizo/registry/corrections.toml: a file of the logic cannot have an equals sign in its path."
 
 [[divergence]]
 path = "rattle/compiler/resolve/src/collect/options.rt"
@@ -1440,12 +1442,16 @@ paths = [
   "rattle/compiler/cli/src/disk.rt",
   "rattle/compiler/cli/src/lib.rt",
   "rattle/compiler/driver/files/specs/Allows.antt",
-  "rattle/compiler/driver/files/src/disk.rt",
   "rattle/compiler/driver/files/src/lib.rt",
   "rattle/library/std/specs/Allows.antt",
 ]
 kind = "modified"
 reason = "Correction edited-sources of guizo/registry/corrections.toml: a step reads its files again before it answers."
+
+[[divergence]]
+path = "rattle/compiler/driver/files/src/disk.rt"
+kind = "modified"
+reason = "Correction edited-sources of guizo/registry/corrections.toml: a step reads its files again before it answers. By AlxcBTW, of the Rattle Foundation, commit 5e4eded2ac5599c3f13a62d70219694c4853e85e there: two statics start empty in a way that the first compiler of a bootstrap can compute."
 
 [[divergence]]
 path = "rattle/tests/prover/swapped.sh"
@@ -1723,7 +1729,7 @@ reason = "Correction older-editions of guizo/registry/corrections.toml: a file o
 [[divergence]]
 path = "rattle/compiler/cli/src/arguments.rt"
 kind = "modified"
-reason = "Correction lossy-casts of guizo/registry/corrections.toml: `as` keeps the low bits in a build that makes no proof. Correction untyped-theorems of guizo/registry/corrections.toml: the theorem of a library asks for `--then-typing`. Correction older-editions of guizo/registry/corrections.toml: a file of an older edition gets the captures, the `into_iter()`, the prelude and the type of a jump of that edition."
+reason = "Correction lossy-casts of guizo/registry/corrections.toml: `as` keeps the low bits in a build that makes no proof. Correction untyped-theorems of guizo/registry/corrections.toml: the theorem of a library asks for `--then-typing`. Correction older-editions of guizo/registry/corrections.toml: a file of an older edition gets the captures, the `into_iter()`, the prelude and the type of a jump of that edition. Correction one-equals of guizo/registry/corrections.toml: a word NAME=PATH has one equals sign."
 
 [[divergence]]
 path = "rattle/compiler/resolve/src/names/ages.rt"

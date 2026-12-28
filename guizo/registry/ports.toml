@@ -88,14 +88,14 @@ commit = "a0582d826dd6f805ca2345c12ac156852eceab3c"
 licence = "Apache-2.0"
 licence_file = "guizo/stack/runtime/LICENSE"
 paths = ["guizo/stack/runtime"]
-changes = "Each file taken starts with a note of where it came from, and changes.patch has all that differs after it. UDP sockets, the macro select!, their tests, the example and the page are ours. The queue and the counts of the executor are a module of their own, ready, whose contracts and proofs are ours too. Nothing was translated: the origin is in the Rust dialect of Rattle."
+changes = "Each file taken starts with a note of where it came from, and changes.patch has all that differs after it. UDP and Unix sockets, waiting on a descriptor, programs under a limit, the macro select!, their tests, the example and the page are ours. The queue and the counts of the executor are a module of their own, ready, whose contracts and proofs are ours too. Nothing was translated: the origin is in the Rust dialect of Rattle."
 level = "PORTED"
 property = "Only the module ready has a proof: no turn that a task asked for is lost, the turns come in the order in which they were asked for, and no turn of a task that has ended is live again. That no wake is lost between threads is proved of a model that was written by hand, and not of the code. That the executor uses the module as it should, and all that the sockets and the clocks do, is tested and not proved. One of the 27 tests of the origin fails with the compiler of this project, since a panic ends the whole program."
 classification = "EXPERIMENTAL"
 cryptographic = false
 ported = "2026-12-25"
 compared = "2026-12-25"
-evidence = ["guizo/stack/runtime/README.md", "guizo/measurements/async-run-51833456690.json"]
+evidence = ["guizo/stack/runtime/README.md", "guizo/measurements/async-run-52208858147.json"]
 used_by = ["guizo/stack/server"]
 
 [[port]]
@@ -252,6 +252,23 @@ evidence = ["guizo/stack/README.md"]
 used_by = []
 
 [[port]]
+name = "client"
+origin = "open-rattle"
+commit = "a0582d826dd6f805ca2345c12ac156852eceab3c"
+licence = "Apache-2.0"
+licence_file = "guizo/stack/LICENSE"
+paths = ["guizo/stack/client"]
+changes = "The part of the folder src that speaks over a TcpStream was taken: not TLS, WebSocket, the pool of connections or the cookies, nor their tests. Each source starts with a note of where it came from. guizo/stack/take.py edits three files: a request for an https address is refused, one test was changed for that, three were added, and three lines of the tests have a comment for leak-scan. It writes the notes and compares every file. Its page was not taken."
+level = "PORTED"
+property = "Nothing is proved. Its own tests pass, built with the compiler of this project and built with rustc."
+classification = "EXPERIMENTAL"
+cryptographic = false
+ported = "2026-12-27"
+compared = "2026-12-27"
+evidence = ["guizo/stack/README.md"]
+used_by = []
+
+[[port]]
 name = "http"
 origin = "open-rattle"
 commit = "a0582d826dd6f805ca2345c12ac156852eceab3c"
@@ -266,7 +283,7 @@ cryptographic = false
 ported = "2026-12-25"
 compared = "2026-12-25"
 evidence = ["guizo/stack/README.md"]
-used_by = ["guizo/stack/ws", "guizo/stack/server", "guizo/stack/files", "guizo/stack/examples"]
+used_by = ["guizo/stack/ws", "guizo/stack/server", "guizo/stack/client", "guizo/stack/files", "guizo/stack/examples"]
 
 [[port]]
 name = "http2"
@@ -300,7 +317,7 @@ cryptographic = false
 ported = "2026-12-27"
 compared = "2026-12-27"
 evidence = ["guizo/stack/README.md"]
-used_by = ["guizo/stack/files", "guizo/stack/examples"]
+used_by = ["guizo/stack/client", "guizo/stack/files", "guizo/stack/examples"]
 
 [[port]]
 name = "ws"

@@ -447,6 +447,28 @@ note = "One thread. It is tested, and only its queue of tasks is proved. A task 
 
 [[feature]]
 area = "async"
+name = "Unix sockets, and waiting on any descriptor"
+state = "works"
+origin = "runtime"
+run = "async"
+test = "runtime::tests::unix::one_thread_serves_two_connections_and_a_clock_at_once"
+file = "guizo/stack/runtime/src/net/unix.rs"
+shows = "pub struct UnixListener"
+note = "Written here, for that runtime. Tested, not proved."
+
+[[feature]]
+area = "async"
+name = "Running a program under a limit of time and of output"
+state = "works"
+origin = "runtime"
+run = "async"
+test = "unproved"
+file = "guizo/stack/runtime/src/process.rs"
+shows = "pub async fn run"
+note = "Written here, for that runtime. Linux only, in a build with `--unproved`. The program that passes a limit is killed, and those that it started are not."
+
+[[feature]]
+area = "async"
 name = "`async` closures that lend what they hold"
 state = "not yet"
 file = "rattle/docs/REFERENCE.md"
@@ -1408,6 +1430,17 @@ test = "server::tests::h2::a_get_gets_its_response_over_http2"
 file = "guizo/stack/server/src/lib.rs"
 shows = "The same port speaks HTTP/2 with prior knowledge"
 note = "HTTP/1.1 and HTTP/2, without TLS. A function that panics ends the whole program. Tested, not proved."
+
+[[feature]]
+area = "programs"
+name = "An HTTP client"
+state = "partly"
+origin = "client"
+run = "stack"
+test = "client::tests::the_client_talks_to_the_stack_server"
+file = "guizo/stack/client/src/lib.rs"
+shows = "an HTTP/1.1 client over a plain `TcpStream`"
+note = "HTTP/1.1 only. There is no TLS, so an address that starts with https is refused. Tested, not proved."
 
 [[feature]]
 area = "programs"
