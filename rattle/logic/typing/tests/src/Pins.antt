@@ -1,5 +1,6 @@
 -- Copyright 2026 Anthropic PBC
 -- SPDX-License-Identifier: Apache-2.0
+-- Modified by the Guizo project: correction pinned-copy-fields of guizo/registry/corrections.toml.
 
 -- `struct Wrapper<F>(pin F, u8)`, around a type that has a pinned state, as a started future does.
 mod Pins {𝓁} where

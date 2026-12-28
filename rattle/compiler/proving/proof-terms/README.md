@@ -1,3 +1,4 @@
+<!-- Modified by the Guizo project: correction pinned-copy-fields of guizo/registry/corrections.toml. -->
 # Proof terms
 
 This crate turns a function's derivation into its goals, and a proof of the function from their answers. AnTT checks that proof, so nothing here is trusted.

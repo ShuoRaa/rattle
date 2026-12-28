@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: correction cells-between-comments of guizo/registry/corrections.toml.
 
 //! A scalar constant is an item of its crate's `types`, so that a clause or a spec can name it.
 //!
