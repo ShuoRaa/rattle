@@ -252,6 +252,23 @@ evidence = ["guizo/stack/README.md"]
 used_by = []
 
 [[port]]
+name = "client"
+origin = "open-rattle"
+commit = "a0582d826dd6f805ca2345c12ac156852eceab3c"
+licence = "Apache-2.0"
+licence_file = "guizo/stack/LICENSE"
+paths = ["guizo/stack/client"]
+changes = "The part of the folder src that speaks over a TcpStream was taken: not TLS, WebSocket, the pool of connections or the cookies, nor their tests. Each source starts with a note of where it came from. guizo/stack/take.py edits three files: a request for an https address is refused, one test was changed for that, three were added, and three lines of the tests have a comment for leak-scan. It writes the notes and compares every file. Its page was not taken."
+level = "PORTED"
+property = "Nothing is proved, and its tests are not measured yet."
+classification = "EXPERIMENTAL"
+cryptographic = false
+ported = "2026-12-27"
+compared = "2026-12-27"
+evidence = ["guizo/stack/README.md"]
+used_by = []
+
+[[port]]
 name = "http"
 origin = "open-rattle"
 commit = "a0582d826dd6f805ca2345c12ac156852eceab3c"
@@ -266,7 +283,7 @@ cryptographic = false
 ported = "2026-12-25"
 compared = "2026-12-25"
 evidence = ["guizo/stack/README.md"]
-used_by = ["guizo/stack/ws", "guizo/stack/server", "guizo/stack/files", "guizo/stack/examples"]
+used_by = ["guizo/stack/ws", "guizo/stack/server", "guizo/stack/client", "guizo/stack/files", "guizo/stack/examples"]
 
 [[port]]
 name = "http2"
@@ -300,7 +317,7 @@ cryptographic = false
 ported = "2026-12-27"
 compared = "2026-12-27"
 evidence = ["guizo/stack/README.md"]
-used_by = ["guizo/stack/files", "guizo/stack/examples"]
+used_by = ["guizo/stack/client", "guizo/stack/files", "guizo/stack/examples"]
 
 [[port]]
 name = "ws"

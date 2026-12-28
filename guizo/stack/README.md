@@ -1,10 +1,10 @@
 # Libraries for programs
 
-These libraries are tested, not proved. They read and write common formats, one of pictures among them, read and write HTTP and serve it, keep a small database and ask it with typed queries, and make web pages. All of them come from [Open Rattle](https://github.com/openrattleorg/rattle), another fork of Rattle, and its contributors wrote them.
+These libraries are tested, not proved. They read and write common formats, one of pictures among them, read and write HTTP, serve it and ask for it, keep a small database and ask it with typed queries, and make web pages. All of them come from [Open Rattle](https://github.com/openrattleorg/rattle), another fork of Rattle, and its contributors wrote them.
 
 They are ordinary Rust, in the part of the language that the compiler of Guizo takes, and use only the standard library. A program that uses one is built and not proved: nothing here has a contract, and `guizo prove` takes one crate. Where a comment in a source says that something is proved, it speaks of the origin, and nobody checked that here. For JSON with a proof, see [coilson](../programs/coilson/README.md).
 
-They are EXPERIMENTAL. No person of this project has audited them, and `http`, `http2`, `server`, `files` and `ws` read what strangers send.
+They are EXPERIMENTAL. No person of this project has audited them, and `http`, `http2`, `server`, `client`, `files` and `ws` read what strangers send.
 
 ## What is here
 
@@ -21,6 +21,7 @@ Each crate was built from one source with two compilers, the published one of th
 - **[`http`](http/src/lib.rs)**<br>**What it does:** HTTP/1.1: reads requests, writes responses, and finds the function for a path. It opens no socket<br>**Tests that pass with Guizo:** 66 · **With `rustc`:** 66<br>**Who wrote it:** AlxcBTW, noler-projects, Alec Fritsch, PrivacyOnion, David Niessen, ZeroTrustZein, ajvikram
 - **[`http2`](http2/src/lib.rs)**<br>**What it does:** HTTP/2: header compression, frames, streams, and the server's side of a connection. It opens no socket<br>**Tests that pass with Guizo:** 36 · **With `rustc`:** 36<br>**Who wrote it:** noler-projects, virp-mta, AlxcBTW
 - **[`server`](server/src/lib.rs)**<br>**What it does:** A web server for HTTP/1.1 and HTTP/2: limits on what a request may take, answers sent in pieces, a clean stop, and a mode for many connections on a few threads, which speaks HTTP/1.1 alone. There is no TLS. **A function that panics ends the whole program**: see below<br>**Tests that pass with Guizo:** 137 · **With `rustc`:** 154<br>**Who wrote it:** noler-projects, AlxcBTW, Alec Fritsch, ABOY-lm, PrivacyOnion, Novatory, David Niessen, Simon.Driescher
+- **[`client`](client/src/lib.rs)**<br>**What it does:** Asks an HTTP/1.1 server for something and reads the answer, with a time limit and limits on its size. **There is no TLS**: see below<br>**Tests:** not measured yet. It is newer than the run named below<br>**Who wrote it:** noler-projects, AlxcBTW, Alec Fritsch, PrivacyOnion, Farouk Umar, Schnuffel356, Simon.Driescher, ajvikram
 - **[`files`](files/src/lib.rs)**<br>**What it does:** Serves a folder: the kind of each file, `ETag`, requests that ask for a file only if it changed, and parts of a file. A path or a link never leads out of the folder. `server` sends its answers<br>**Tests that pass with Guizo:** 50 · **With `rustc`:** 50<br>**Who wrote it:** noler-projects, AlxcBTW, ABOY-lm, Alec Fritsch, PrivacyOnion, David Niessen
 - **[`ws`](ws/src/lib.rs)**<br>**What it does:** WebSocket (RFC 6455): the opening, frames, messages and compression, for both sides of a connection. It opens no socket<br>**Tests that pass with Guizo:** 156 · **With `rustc`:** 156<br>**Who wrote it:** PrivacyOnion, Farouk Umar, AlxcBTW, noler-projects, Alec Fritsch
 - **[`db`](db/src/lib.rs)**<br>**What it does:** A small SQL database in one file<br>**Tests that pass with Guizo:** 82 · **With `rustc`:** 82<br>**Who wrote it:** ABOY-lm, tony-aikit, PrivacyOnion, noler-projects
@@ -37,6 +38,14 @@ The 11 tests of `ui` that only `rustc` runs carry a condition of the origin, `#[
 ## A panic ends the server
 
 With `rustc`, a function of `server` that panics costs one request: the client gets a 500, and the server goes on. In a program built with Guizo [nothing can catch a panic](missing/catch_unwind.rs), so one request that makes a function panic ends the program for everybody. Write each function to return an error, and give it to `server::fallible`, which answers 500 and keeps the server up. An index out of bounds, an `unwrap` and an overflow panic too. [`no-panic`](no-panic/src/lib.rs) finds such places in a source file. Have something start the program again if it ends.
+
+## A client without TLS
+
+`client` is the part of the client of the origin that speaks over a `TcpStream`. It asks `http://` addresses, which anybody on the way can read and change, so use it for a service on the same machine or on a private network. A request for an `https://` address is an error, and nothing is sent. A redirect is not followed: the caller gets the answer and decides.
+
+`send` holds the whole answer, with one time limit for all of it and a limit for the size of the head and of the body. `open` is for an answer of any length: its time limit covers the exchange up to the head, then each read waits at most that long, and a body sent in chunks, or until the server closes, has no limit of size.
+
+Cut out: TLS and `x509`, so `https://` and `wss://`, the client of WebSocket, the pool of connections, and the jar of cookies, with their tests. They can come back after [issue 22](https://github.com/cfigueiroa/guizo/issues/22). Its tests start a `server`, so a program built with `client` is built with `server` too.
 
 ## Using them
 
@@ -100,6 +109,6 @@ Each program in [`missing/`](missing) is the smallest one that shows something t
 - **Origin**<br>[openrattleorg/rattle](https://github.com/openrattleorg/rattle), folder `stack`
 - **Commit**<br>`a0582d826dd6f805ca2345c12ac156852eceab3c`, and `36cabc6416eb132fd070071e7f00646da05bde2b` for `orm`, and `f144776868b4908d77edc4db565615448bd2c98c` for `image`
 - **Licence**<br>Apache-2.0, with the origin's [LICENSE](LICENSE). Copyright 2026 Open Rattle contributors.
-- **What was changed**<br>Each source starts with a note of where it came from. In `toml/src/tests.rs`, a comment stands after three example addresses, because a check of this project asks for it, and one stands in `server/src/tests/h2.rs` too. In `server`, 16 tests are left to `rustc`, and `server/src/lib.rs` says that the crate `https` is not here. `orm` came without its files for PostgreSQL, and three of its tests are left to `rustc`. Its proof of the text of the SQL was not taken: `orm/src/sql.rt` is here because a test compares it with the code. `image` came without its files for JPEG, and one of its tests asks that such a file is refused.
+- **What was changed**<br>Each source starts with a note of where it came from. In `toml/src/tests.rs`, a comment stands after three example addresses, because a check of this project asks for it, and one stands in `server/src/tests/h2.rs` too. In `server`, 16 tests are left to `rustc`, and `server/src/lib.rs` says that the crate `https` is not here. `orm` came without its files for PostgreSQL, and three of its tests are left to `rustc`. Its proof of the text of the SQL was not taken: `orm/src/sql.rt` is here because a test compares it with the code. `image` came without its files for JPEG, and one of its tests asks that such a file is refused. `client` came without what is listed under [A client without TLS](#a-client-without-tls); its `Request::new` refuses `https://`, one of its tests was changed for that, and three were added.
 
 [`take.py`](take.py) writes the files from a checkout of the origin, with their notes. With `--check` it compares every file, and the workflow [`stack`](../../.github/workflows/stack.yml) does that on each run. A pull request may change a library here before the origin does, or in another way. [`ahead.txt`](ahead.txt) names those files with the pull request, `take.py --ahead` writes that, and such a file is not compared. To take a newer commit, change `COMMIT` there, or the commit of one library in `LATER`, run it, and run the tests.
