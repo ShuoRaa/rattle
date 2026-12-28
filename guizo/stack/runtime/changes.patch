@@ -157,7 +157,7 @@
  use std::pin::Pin;
 --- a/src/lib.rs
 +++ b/src/lib.rs
-@@ -11,15 +11,18 @@
+@@ -11,15 +11,21 @@
  //! `yield_now`), `future` (`join`, `join_all`, `select`, `select_all` and
  //! `Either`), `time` (`sleep`, `sleep_until` and `timeout`), `reactor`
  //! (waiting for the next timer, a readable or writable socket, or a wake
@@ -165,11 +165,15 @@
 -//! listeners and streams, on Unix and Windows). Never absorbs: several worker threads
 +//! from another thread, in one `poll(2)`), `net` (non-blocking TCP
 +//! listeners and streams, and UDP sockets, on Unix and Windows, and Unix
-+//! sockets on Unix), `fd` (waiting on any other descriptor, on Unix) and
++//! sockets on Unix), `fd` (waiting on any other descriptor, on Unix),
++//! `process` (programs under a limit of time and of output, on Linux) and
 +//! `branches` (the macro `select!`). Never absorbs: several worker threads
  //! stealing tasks, files, or protocols on top of the sockets; those belong
  //! to the crates that use it. No crates; `unsafe` only for the one
- //! `poll(2)` call (`WSAPoll` on Windows), in `reactor`.
+-//! `poll(2)` call (`WSAPoll` on Windows), in `reactor`.
++//! `poll(2)` call (`WSAPoll` on Windows), in `reactor`, and in `process`
++//! to take the descriptor of `pidfd_open`, which rustc's build calls
++//! through `syscall`.
  //!
  //! The properties, tested in `tests/`: every spawned task runs to its end,
  //! is cancelled by `abort` or when `block_on` returns, and its handle says
@@ -179,7 +183,7 @@
  //! a timer or a ready socket ends the wait, and nothing else polls a task;
  //! timers fire in deadline order and a dropped one leaves nothing behind;
  //! many sockets make progress at once on the one thread; `join` and
-@@ -27,11 +30,15 @@
+@@ -27,11 +33,17 @@
  //! `select` and `select_all` return the first winner, alternate poll order,
  //! and drop every loser.
  
@@ -190,6 +194,8 @@
  pub mod future;
  #[cfg(any(unix, windows))]
  pub mod net;
++#[cfg(target_os = "linux")]
++pub mod process;
  mod reactor;
 +mod ready;
  pub mod time;
@@ -245,9 +251,9 @@
  pub(crate) struct Notify {
 --- a/src/tests.rs
 +++ b/src/tests.rs
-@@ -5,8 +5,15 @@
+@@ -5,8 +5,18 @@
  // stack/runtime/src/tests.rs, commit a0582d826dd6f805ca2345c12ac156852eceab3c, under Apache-2.0.
- // Modified by the Guizo project: this note was added, and it has the tests of `branches`, `fd`, `udp` and `unix`.
+ // Modified by the Guizo project: this note was added, and it has the tests of `branches`, `fd`, `process`, `udp` and `unix`.
  
 +mod branches;
  mod executor;
@@ -256,6 +262,9 @@
  mod future;
  #[cfg(any(unix, windows))]
  mod net;
++// Rattle links `std::process` only in `build --unproved`, so under it guizo/main.rs has these cases.
++#[cfg(all(target_os = "linux", not(target_env = "")))]
++mod process;
  mod time;
 +#[cfg(any(unix, windows))]
 +mod udp;
