@@ -16,4 +16,4 @@ patch_ids = ["9cdd6e57f6167157b5909fb0c1e9f54d5fd7e763"]
 commit = "fc2c8fffe6000f8fcd9108aa3248023893c69244"
 asks = "bazel"
 tests = "//compiler/syntax/tests:syntax_tests_run //tests/errors:messages/misplaced_test //tests/errors:messages/misplaced_ghost_test //tests/language/lexical:lexical_test"
-fails = ["//compiler/syntax/tests:syntax_tests_run a_hint_can_stand_before_a_literal", "//tests/errors:messages/misplaced_test differ", "//tests/errors:messages/misplaced_ghost_test differ", "//tests/language/lexical:lexical_test error"]
+fails = ["//compiler/syntax/tests:syntax_tests_run a_hint_can_stand_before_a_literal", "//tests/errors:messages/misplaced_test error: expected another", "//tests/errors:messages/misplaced_ghost_test error: expected a", "//tests/language/lexical:lexical_test error"]
