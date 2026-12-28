@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: correction 312 of guizo/registry/corrections.toml.
 
 //! Finds where a fragment such as `$x:expr` ends, mostly by asking the parser.
 
