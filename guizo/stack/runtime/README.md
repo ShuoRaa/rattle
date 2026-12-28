@@ -1,6 +1,6 @@
 # An async runtime on one thread
 
-The library `runtime` runs tasks that wait: for a clock, for a TCP or UDP socket, for each other, or for another thread. It is a port of the runtime of [Open Rattle](https://github.com/openrattleorg/rattle/tree/a0582d826dd6f805ca2345c12ac156852eceab3c/stack/runtime). This project added UDP sockets, the macro `select!` and the proof of one part.
+The library `runtime` runs tasks that wait: for a clock, for a socket, a pipe or a program, for each other, or for another thread. It is a port of the runtime of [Open Rattle](https://github.com/openrattleorg/rattle/tree/a0582d826dd6f805ca2345c12ac156852eceab3c/stack/runtime). This project added UDP and Unix sockets, waiting on any descriptor, programs under a limit, the macro `select!` and the proof of one part.
 
 It is EXPERIMENTAL. **The runtime is tested, and it is not proved.** Only its queue, and the counts that tell an old task from a new one, are proved, and [what the scheduler promises](#what-the-scheduler-promises) says what that leaves open.
 
@@ -26,6 +26,9 @@ select! {
 - **`reactor`**<br>**What it has:** One `poll` for the next clock, every socket and a wake from another thread<br>**Who wrote it:** noler-projects, Alec Fritsch
 - **`net`**<br>**What it has:** `TcpListener` and `TcpStream`<br>**Who wrote it:** noler-projects, AlxcBTW, Alec Fritsch
 - **`net/udp`**<br>**What it has:** `UdpSocket`: `bind`, `connect`, `send`, `send_to`, `recv`, `recv_from`<br>**Who wrote it:** This project
+- **`net/unix`**<br>**What it has:** `UnixListener` and `UnixStream`, with the functions of the TCP ones. Unix only<br>**Who wrote it:** This project, after `net`
+- **`fd`**<br>**What it has:** `AsyncFd`: `readable` and `writable` for any descriptor, such as the one of `Signals`. Unix only<br>**Who wrote it:** This project
+- **`process`**<br>**What it has:** `run`, a program under a limit of time and of output, and `Child`, whose streams and end a task can wait for. Linux only<br>**Who wrote it:** This project
 - **`branches`**<br>**What it has:** `select!`, for any number of futures of different kinds<br>**Who wrote it:** This project
 - **`ready`**<br>**What it has:** The queue of the executor and the count of the tasks of each place, taken out of `executor`<br>**Who wrote it:** This project, after noler-projects
 
@@ -33,12 +36,30 @@ The names are those of the commits of the origin. Each file that comes from ther
 
 The library is in the Rust dialect, so rustc builds the same sources.
 
+## Programs
+
+`run` gives the status and the output of a program, or says which limit it passed. The program that passed one is killed and waited for. The programs that it started are not.
+
+```rust
+use runtime::process::{run, RunError};
+
+match run(Command::new("git").arg("log"), Duration::from_secs(10), 1 << 20).await {
+    Ok(output) => show(&output.stdout),
+    Err(RunError::TimedOut | RunError::TooMuchOutput) => give_up(),
+    Err(RunError::Io(error)) => report(error),
+}
+```
+
+No proof covers `std::process`, so a program that uses `process` is built with `--unproved`. [guizo/programs.rs](guizo/programs.rs) is a program that uses it, and `Signals` too. Each pipe of a child has a thread of its own, since the `std` of this compiler gives no descriptor for it. The end of a child is a descriptor that the reactor waits on.
+
 ## What ran
 
 | Compiler | Tests of the origin | Tests of UDP and `select!` | The example |
 |---|---|---|---|
 | Rattle, of the published version of this project | 26 of 27 pass | 14 of 14 pass | Prints what it should |
 | rustc 1.100.1 | 27 of 27 pass | 14 of 14 pass | Prints what it should |
+
+The tests of `fd`, of Unix sockets and of `process` are newer than this table, and no number for them is written here yet. The tests of `process` run with rustc only; with this compiler, [guizo/programs.rs](guizo/programs.rs) has their cases. They are tested, not proved.
 
 That was [run 51833456690](https://github.com/cfigueiroa/guizo/actions/runs/51833456690) on 2026-12-25, on x86-64 Linux, with v0.1.0-alpha.4 of the compiler ([record](../../measurements/async-run-51833456690.json), MEASURED).
 
