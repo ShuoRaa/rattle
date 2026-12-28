@@ -2,7 +2,7 @@
 
 # What works today
 
-This page has 141 things that you may look for in a language. 107 work, 15 work in part, and 19 are not there yet.
+This page has 143 things that you may look for in a language. 109 work, 15 work in part, and 19 are not there yet.
 
 | State | What it takes |
 |---|---|
@@ -12,7 +12,7 @@ This page has 141 things that you may look for in a language. 107 work, 15 work 
 
 A test shows what it tried, and no more. The rarer methods and the corners of a thing may still be missing, and what is not on this page is not promised. [Known limitations](KNOWN_LIMITATIONS.md) has the faults that are open, and [What is guaranteed](GUARANTEES.md) says what is proved and what is only tested.
 
-Most of this is not our work. Of the 107 that work, 83 came with Rattle, which Anthropic wrote, 11 were made here, and 13 came from other projects. **From** says it for each row.
+Most of this is not our work. Of the 109 that work, 83 came with Rattle, which Anthropic wrote, 11 were made here, and 15 came from other projects. **From** says it for each row.
 
 `registry-check` compares this list with the tree on every change. It fails when a file that a row names is gone or no longer has the text that shows the thing, when the test is not among those that passed in the last record, and when something that is said to be missing has come in. The tests ran here:
 
@@ -23,7 +23,7 @@ Most of this is not our work. Of the 107 that work, 83 came with Rattle, which A
 | [programs](https://github.com/cfigueiroa/guizo/actions/runs/51729082800) | The programs of `guizo/programs`, proved and compared with others. [Record](../measurements/programs-run-51729082800.json) |
 | [toolchain](https://github.com/cfigueiroa/guizo/actions/runs/51988350178) | The compiler, installed and used as its page says. [Record](../measurements/toolchain-run-51988350178.json) |
 | [stack](https://github.com/cfigueiroa/guizo/actions/runs/52168286299) | The libraries of `guizo/stack`, tested and not proved. [Record](../measurements/stack-run-52168286299.json) |
-| [async](https://github.com/cfigueiroa/guizo/actions/runs/51833456690) | The runtime of `guizo/stack/runtime`. [Record](../measurements/async-run-51833456690.json) |
+| [async](https://github.com/cfigueiroa/guizo/actions/runs/52208858147) | The runtime of `guizo/stack/runtime`. [Record](../measurements/async-run-52208858147.json) |
 | [cargo](https://github.com/cfigueiroa/guizo/actions/runs/51834811494) | The command of `guizo/cargo`. [Record](../measurements/cargo-run-51834811494.json) |
 
 ## The language
@@ -70,6 +70,8 @@ Most of this is not our work. Of the 107 that work, 83 came with Rattle, which A
 - **`Waker`**: works<br>**Shown by:** [`//tests/library/values:waker_test`](../../rattle/tests/library/values/waker.rt)<br>**From:** [Rattle](https://github.com/anthropics/rattle)
 - **Futures in boxes, run by a small executor**: works<br>**Shown by:** [`//tests/dialect/executor:executor_test`](../../rattle/tests/dialect/executor/src/main.rs)<br>**From:** [Rattle](https://github.com/anthropics/rattle)
 - **A runtime with timers and sockets**: works<br>**Shown by:** [`reconnect`](../../guizo/stack/runtime/examples/reconnect/main.rs)<br>**From:** [open-rattle](https://github.com/openrattleorg/rattle)<br>One thread. It is tested, and only its queue of tasks is proved. A task that panics ends the whole program.
+- **Unix sockets, and waiting on any descriptor**: works<br>**Shown by:** [`runtime::tests::unix::one_thread_serves_two_connections_and_a_clock_at_once`](../../guizo/stack/runtime/src/net/unix.rs)<br>**From:** [open-rattle](https://github.com/openrattleorg/rattle)<br>Tested, not proved.
+- **Running a program under a limit of time and of output**: works<br>**Shown by:** [`unproved`](../../guizo/stack/runtime/src/process.rs)<br>**From:** [open-rattle](https://github.com/openrattleorg/rattle)<br>Linux only, in a build with `--unproved`. The program that passes a limit is killed, and those that it started are not.
 - **`async` closures that lend what they hold**: not yet<br>**Shown by:** [what says so](../../rattle/docs/REFERENCE.md)
 
 ## Collections, text and numbers

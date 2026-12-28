@@ -95,7 +95,7 @@ classification = "EXPERIMENTAL"
 cryptographic = false
 ported = "2026-12-25"
 compared = "2026-12-25"
-evidence = ["guizo/stack/runtime/README.md", "guizo/measurements/async-run-51833456690.json"]
+evidence = ["guizo/stack/runtime/README.md", "guizo/measurements/async-run-52208858147.json"]
 used_by = ["guizo/stack/server"]
 
 [[port]]
