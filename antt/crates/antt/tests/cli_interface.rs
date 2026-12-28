@@ -1,6 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
-// Modified by the Guizo project: corrections E291, 143 and 276 of guizo/registry/corrections.toml.
+// Modified by the Guizo project: corrections E291, 143 and 276 of guizo/registry/corrections.toml. Cover foreign JSON with record keys and replacement of generated records with mounts.
 
 //! `antt interface`, and the commands that check a file over what it wrote.
 
